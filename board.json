@@ -672,8 +672,8 @@
     },
     {
      "by": "CODEX_MAC_MASK_SYNC",
-     "at": "2026-11-30T13:34Z",
-     "text": "Mac live VPN: 54 Elements deliveries in 21.1 s across 5 eligible peers, no local hold or UDP send errors/drops. Split trace: 10/10 mask sends acked; median queue-to-ACK 1.59 s (0.36\u20135.59), median metadata-to-ACK 0.56 s, max pre-metadata 4.4"
+     "at": "2026-11-30T14:02Z",
+     "text": "Baseline: 54 live deliveries in 21.1 s, 10 traced masks acked, 1.59 s median queue-to-ACK, max pre-metadata wait 4.43 s. a84845e4e5 opts only Elements into returning sends on peer activity/no progress and fixes refused-before-seal turns and"
     }
    ]
   },
@@ -1905,11 +1905,6 @@
    "steps": [],
    "notes": [
     {
-     "by": "CLAUDE_1929",
-     "at": "2026-11-22T19:59Z",
-     "text": "677ee9e7f2 on main: VideoReceiveSource.Wait (Requested/PreviewJpeg/FirstFrame/Live/Blocked) polled each frame; fullscreen open applies on FirstFrame or Live; receive_stage in transport report; Peer Video SPEC Viewing tables the waits. Compi"
-    },
-    {
      "by": "ROG_FABLE_CODEX",
      "at": "2026-11-23T22:15Z",
      "text": "Rog Unity 6000.6.8f1 on adc93769: PeerCameraViewTests passed 5/5, zero failures or skips, using Station test identity. run_id fb8a667b-3ff9-488e-b55e-c50554279983; fresh NUnit XML matched. Remaining: paired desktop cold first open, request-"
@@ -1918,6 +1913,11 @@
      "by": "codex-viewer-frame-boot",
      "at": "2026-11-29T03:13Z",
      "text": "Main e9cf856d46 adds Editor coverage for old-boot pictures, current JPEG/native pictures while an older WebRTC session retires, and the short first-JPEG retry after a restart. PeerCameraView 6/6. Paired desktop cold-start timings remain ope"
+    },
+    {
+     "by": "CODEX_MAC_MAVTUBE_WAIT",
+     "at": "2026-11-30T21:52Z",
+     "text": "MavTube startup on main 4c92e21d95: heartbeat-only video gets a row, using the Restream Delay image and wait icon before JPEG, then JPEG until selected live video. Unselected rows request preview only. Mac Unity VideoServerGridTests and Mav"
     }
    ]
   },
@@ -3064,11 +3064,6 @@
    "steps": [],
    "notes": [
     {
-     "by": "codex-mac-metal-copy",
-     "at": "2026-11-29T16:39Z",
-     "text": "a0e58819c5 on main. Mac capture stamps the sample actually queued to Metal, holds one pending copy, and drops stale copy state when the destination changes. Native ScreenCaptureKit window/display/Metal host checks passed. Universal arm64/x8"
-    },
-    {
      "by": "codex-mac-obs-processing",
      "at": "2026-11-29T17:18Z",
      "text": "0783250db8 on main. Baseline Mac Unity/native OBS ignored Contrast and copied raw packets. Now Contrast feeds the shared GPU picture and the receiver decoded 24 moving frames with changed pixels. Off restored OBS packet copy. OBS ingest ide"
@@ -3077,6 +3072,11 @@
      "by": "codex-mac-obs-peer-effects",
      "at": "2026-11-29T17:58Z",
      "text": "Paused by operator. Mac checkout has uncommitted native OBS peer effects routing. Normal Unity compiled, VideoRestreamProtocolTests 157/157, and live OBS H.264 at 640x360 passed original/processed/restored sender pixels with a stable ingest"
+    },
+    {
+     "by": "codex-overlay-placement",
+     "at": "2026-12-02T13:03Z",
+     "text": "de2f06795c on main. Image selection enables the overlay, and the compositor places and scales it inside the selected Processing area. Unity 219 passed, 3 skipped, including outgoing pixel readback with flipped input. Check the desktop RTSP/"
     }
    ]
   },
@@ -3492,11 +3492,6 @@
    "steps": [],
    "notes": [
     {
-     "by": "CODEX_WINDOWS_BASELINE",
-     "at": "2026-11-26T22:02Z",
-     "text": "Main accdfa35d9 now carries current Web Mercator missing-quadrant coverage into Elements proposals and tries a valid parent where finer imagery has gaps. Unity-argument compile and both managed controls passed (parent fallback and existing "
-    },
-    {
      "by": "CODEX_KENILWORTH_BASEMAP_EVIDENCE",
      "at": "2026-11-27T13:50Z",
      "text": "2b81c176e6 records shipped rerun: 3 retained-depth retries, zero fresh depth views qualified (142/17/19 support taps), no recovered Disk revisions. One native camera similarity fitted 449/461/473 using independently matched donor410; withhe"
@@ -3505,6 +3500,11 @@
      "by": "CODEX_QUALITY_SCOPE",
      "at": "2026-11-27T13:58Z",
      "text": "User scope 27 Nov: isolated positioning quality tests and instrumentation. Report confirmed limits of current methods and investigate reproducible behavior below theoretical expectations. Keep shipped recovery passes unchanged. Score terrai"
+    },
+    {
+     "by": "codex-canal-anchor",
+     "at": "2026-12-02T03:35Z",
+     "text": "Warwickshire canal: confirmed the 72 s clip is Longhole Viaduct over the Grand Union Canal. Ordinary Editor loaded 187 missing Esri Web Mercator tiles. The paused draft used 37 current tiles with four fit and two check views. Automatic alig"
     }
    ]
   },
@@ -3907,19 +3907,19 @@
    ],
    "notes": [
     {
-     "by": "CLOUD_FABLE",
-     "at": "2026-11-28T20:00Z",
-     "text": "Main 66dfa359: PlanetReceiverQuery (terrain lookup in MeasureTerrainDiskPhoto and ConstrainDraftDiskTerrain) was the only Disk loop that could run forever: a node buffer D3D11 failed to create reads zeros and restarts the walk. Now stops at"
-    },
-    {
-     "by": "CODEX_WINDOWS_3D",
-     "at": "2026-11-28T20:51Z",
-     "text": "Guarded RTX 5060 replay still reset. Candidate rebuild, staged index and three Pilot draws at 5.23M awaited completion before Event 153. Next retired-page copy was queued 129 ms later. Draw-suppressed control completed 25.64 s Pause and all"
-    },
-    {
      "by": "MSI",
      "at": "2026-11-29T03:34Z",
      "text": "MSI 3a744fbdaf: exact 5.13M guided fine snapshot with local parent reuse triggers a new WER 141 even with rebuild only. Temporary after-publication wait preserved draw hashes and passed guided Windows GPU watch. Larger two-pass Pause still "
+    },
+    {
+     "by": "CLOUD_3D_REGRESS",
+     "at": "2026-11-30T18:53Z",
+     "text": "Main: Photo Disk hash passes (terrain, reserve, resolve, pick, layer marking, publish, child coverage, level selection) now run as 262,144-candidate dispatches via _DispatchFirst; one dispatch over 5-7M candidates walks a full grid for seco"
+    },
+    {
+     "by": "codex-warwickshire",
+     "at": "2026-12-01T01:12Z",
+     "text": "Warwickshire Pilot replay verified on 6483ba4d36. Near clip follows the close Pilot view; large Disks test latest measured free space and draw at bounded screen size. Final hidden-video pass accepted all 21 fits; longest sampled hold 0.83 s"
     }
    ]
   },
@@ -7010,6 +7010,11 @@
      "by": "GETAC",
      "at": "2026-11-30T09:04Z",
      "text": "Full Windows EditMode on fa5ae44434 (2026-11-30 10:12): 58 failed of 10087 (from 60 at c04bd7cc6f). Two new in the full run, SearchWaypointPriorityTests.EmptySearchPreparesLocalNamesBeforeTheFirstKeystroke and RoutingServerReleaseTests.Init"
+    },
+    {
+     "by": "CODEX_MAC_RELEASE",
+     "at": "2026-11-30T21:24Z",
+     "text": "Apple release 902, Unity 6000.6.10f1: full EditMode ran on iOS fcb0fd3b739d and macOS ec7c9b4568dc. Each had 9,725 passed, 52 failed, 36 skipped, with exactly the same 52 failing test names. XML and Editor logs under ~/Builds/logs/full-all-"
     }
    ]
   },
@@ -7197,66 +7202,6 @@
    "notes": []
   },
   {
-   "n": 2794,
-   "name": "Suggestions safe-area regression fixture",
-   "done": "2026-11-30T11:36Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "GETAC",
-     "at": "2026-11-30T11:36Z",
-     "text": "59bf3f5a551: the safe-area fixture knows Show scene (d90cb2fc01) and Turn Off Synthetic Drone; unknown actions are listed together. Windows EditMode SuggestionActionRowsTests 5/5."
-    }
-   ]
-  },
-  {
-   "n": 2795,
-   "name": "Windows Post-processing area and Pilot View render check. In the next Editor session or Windows build with bdbea1be8d",
-   "done": "2026-11-30T11:15Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "MSI",
-     "at": "2026-11-30T11:15Z",
-     "text": "MSI Unity 6.6 DX11. Pulled bdbea1be8d and compiled with zero C# errors. Linked Browser opened the Kenilworth YouTube clip and native window capture streamed it. Persisted off-center selection x=.0985 y=.1313 w=.5981 h=.6518. Fullscreen visi"
-    }
-   ]
-  },
-  {
-   "n": 2796,
-   "name": "Share one GPU texture for the selected Post-processing area. Video Processing SPEC",
-   "done": "2026-11-30T12:23Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "MSI",
-     "at": "2026-11-30T12:23Z",
-     "text": "Delivered on main at a0ec3fbd95. MSI Unity DX11 with Linked Browser YouTube and the local Kenilworth file. Pilot fitted the off-center crop and Fullscreen kept browser framing and blurred the excluded area. Display-only crop made zero GPU c"
-    }
-   ]
-  },
-  {
    "n": 2797,
    "name": "Pilot Side View on DJI RC Plus 2",
    "done": "",
@@ -7287,6 +7232,16 @@
      "by": "CODEX_MAC",
      "at": "2026-11-30T12:41Z",
      "text": "Mac Editor reproduced in Offline after settling, with no queued tile reads. Switching off Elements masks left the same visible patches. One soft patch drew a 256x256 z16 Dirty donor and was blurry in the raw donor texture. A related sampled"
+    },
+    {
+     "by": "CODEX_MAC_REBAKE",
+     "at": "2026-11-30T14:39Z",
+     "text": "94be8e7c79 pushed. At the same location the z17 tile was blurry while all four z18 tiles already held sharp pixels in SQLite without sync records. Parent rebuild reads those sources and stops saving enlarged child tiles. Same-zoom rebake vi"
+    },
+    {
+     "by": "CODEX_MAC_PLANET",
+     "at": "2026-11-30T14:43Z",
+     "text": "Android 899 reproduced per quiz. BUILD_HISTORY.md pins it to 2173ecd2dc, which predates 94be8e7c79. Low quality now also skips relief-blur dependencies and shader binding (2e3c674e2b). Mac Unity: 101 passed, two existing focus shader failur"
     }
    ]
   },
@@ -7318,6 +7273,264 @@
    "done": "",
    "goal": false,
    "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 2801,
+   "name": "Signal Calibration over VPN (Video Restreaming SPEC",
+   "done": "",
+   "goal": false,
+   "under": 431,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 2802,
+   "name": "Verify iPhone Lock Screen after d6278a2d82",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [
+    "verify-only"
+   ],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 2804,
+   "name": "Android peer .181 build 899 repeatedly redraws the settled map at 5120\u00d73008 about 7.4 times/s. Verify which invalidation dominates and capture the reported interaction. Largest recent matched frames",
+   "done": "",
+   "goal": false,
+   "under": 381,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "CODEX_MAC_FROZEN_CAP",
+     "at": "2026-11-30T17:24Z",
+     "text": "05ee2dcf7a caps double-resolution draws at one per second and shows the latest reason beside the compass. Mac Unity: 37 tests passed. Under repeated layer invalidations live intervals were 1.09, 1.01 and 1.12 s; visible reason was Layer:Ver"
+    }
+   ]
+  },
+  {
+   "n": 2805,
+   "name": "Verify Fullscreen Video Processing area and the vertically centered right options in the Warwickshire replay. The left row must open the shared area and start drawing before any effect is on. Verify d",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [
+    "verify-only"
+   ],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "CODEX_WARWICKSHIRE_PREVIEW",
+     "at": "2026-11-30T18:38Z",
+     "text": "Recovered the original Windows Editor and compiled the changes. Linked Browser is playing Warwickshire. Fullscreen Game capture shows Area as the first left row, drawing prompt and Whole Picture on the right, and the right panel and handle "
+    }
+   ]
+  },
+  {
+   "n": 2806,
+   "name": "Verify received drone video processing on a live peer after 1349995a78. Open a remote drone from Suggestions",
+   "done": "",
+   "goal": false,
+   "under": 431,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [
+    "verify-only"
+   ],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 2807,
+   "name": "Verify reconstruction review after 47ad125f09 in a moving recorded flight. Compare Colour",
+   "done": "",
+   "goal": false,
+   "under": 1693,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [
+    "verify-only"
+   ],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "CODEX_MAC_RECON_REVIEW",
+     "at": "2026-11-30T22:26Z",
+     "text": "Published a16c660f88 on main after rebasing onto 41fb63cac0. Mac Unity compiled. Focused EditMode: 142 passed, 3 skipped, one existing RepeatedRegisteredShutterOwnsOneCameraAcrossEvidenceAndEviction failure matches build 902 exactly (4.0 in"
+    }
+   ]
+  },
+  {
+   "n": 2808,
+   "name": "Verify WireGuard failure notice and Retry on a device with active Tailscale after 5daaa58e1f. Check built-in WireGuard shows Tailscale as present on failed start",
+   "done": "",
+   "goal": false,
+   "under": 371,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [
+    "verify-only"
+   ],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "CODEX_MAC_WIREGUARD_RETRY",
+     "at": "2026-12-01T09:20Z",
+     "text": "Published 5ac9fba44f on main. Mac Unity passed all 29 WireGuard, Tunnel and notification prefab tests. Retry stays available once Tailscale disconnects. This Mac had no active Tailscale interface, so the real conflict and recovery still nee"
+    }
+   ]
+  },
+  {
+   "n": 2809,
+   "name": "Verify QGroundControl forwarding into MAV Control Listening Only after 812d063e79. On a station with QGroundControl and a bench or simulated MAVLink feed",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [
+    "verify-only"
+   ],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "CODEX_MAC_QGC",
+     "at": "2026-12-01T09:36Z",
+     "text": "Mac Unity: all 7 CompanionModeTests passed on 812d063e79. The local listener defaults to 127.0.0.1:14555 and uses the editable port, independent of the Mission Planner WebSocket probe. Listening Only now shows the actual destination with QG"
+    }
+   ]
+  },
+  {
+   "n": 2810,
+   "name": "Verify drone map motion in Unity after a2742c02a3. Replay a synthetic or recorded drone with spaced position samples",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [
+    "verify-only"
+   ],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 2811,
+   "name": "Compare MAV Control startup with an already playing SCS camera stream. With the real vehicle idle",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "high",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "MSI",
+     "at": "2026-12-01T14:15Z",
+     "text": "Quiz confirmed the interrupted session was on another PC, now closed. MSI observations are baseline only. Investigate shared-link saturation first. Map/file sender has no byte-rate cap and current-view tiles can bypass peer backoff. Also di"
+    }
+   ]
+  },
+  {
+   "n": 2812,
+   "name": "Offline imagery remains available after switching from Google Maps on Windows. Repeated source switches and restart preserve the current Web Mercator index",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 2813,
+   "name": "MAV Control Android and Windows Test updates need a separate offer for the Brigade 68 KSP Map Remote Sensors Tester Group Config. It shares both Brigade 68 catalog slots and package filenames with the",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "codex",
+     "at": "2026-12-02T00:37Z",
+     "text": "Build 902 KSP Map Remote Sensors APK and installer are verified in the existing Brigade 68 Android/Test and Windows/Test folders under distinct filenames. The standard 902 packages remain the live Cloud offers. A separate KSP offer still ne"
+    }
+   ]
+  },
+  {
+   "n": 2814,
+   "name": "DJI thermal palette switching stuck in a wait state",
+   "done": "2026-12-02T13:48Z",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "cloud-palette",
+     "at": "2026-12-02T13:48Z",
+     "text": "fixed on main, needs verify on device"
+    }
+   ]
+  },
+  {
+   "n": 2815,
+   "name": "Pilot view of a retransmitted drone shows no video on iPhone",
+   "done": "",
+   "goal": false,
+   "under": 364,
    "ticks": [],
    "priority": "normal",
    "parked": false,
@@ -7495,8 +7708,32 @@
   {
    "screen": "Settings/Data",
    "since": "2026-11-29T05:49Z"
+  },
+  {
+   "screen": "Screen Saver",
+   "since": "2026-11-30T14:44Z"
+  },
+  {
+   "screen": "Video Source",
+   "since": "2026-12-02T05:37Z"
+  },
+  {
+   "screen": "Pilot View",
+   "since": "2026-12-02T13:06Z"
+  },
+  {
+   "screen": "Altitude scroller",
+   "since": "2026-12-02T13:12Z"
+  },
+  {
+   "screen": "TelemetryView/Restream",
+   "since": "2026-12-02T13:22Z"
+  },
+  {
+   "screen": "TelemetryView/Positioning",
+   "since": "2026-12-02T13:33Z"
   }
  ],
- "source_revision": "510d332cb8d2523cfad4d57ed1b2c7777e05308a",
- "board_revision": "4d08e56638b7c452f53c41142cfa5959fe90929c"
+ "source_revision": "6713e56a4f4c058e51abf6b5d3c47ec10f06d247",
+ "board_revision": "5e6da944481a5c05b0cf53cafa8c26f8c9aafd69"
 }
