@@ -7527,7 +7527,7 @@
   },
   {
    "n": 2815,
-   "name": "Pilot view of a retransmitted drone shows no video on iPhone",
+   "name": "Pilot view of a retransmitted drone shows no video on the latest iPhone build",
    "done": "",
    "goal": false,
    "under": 364,
@@ -7536,7 +7536,20 @@
    "parked": false,
    "flags": [],
    "held": [],
-   "steps": [],
+   "steps": [
+    {
+     "t": "Prepared: Copilot SPEC states the expected behaviour",
+     "x": true
+    },
+    {
+     "t": "Find why Pilot view gets no picture from the retransmitted frame on iPhone (Singleton_Controller.UpdatePilotVideoFrame, display frame request for a retransmitted drone, Pilot video surface). Not the C",
+     "x": false
+    },
+    {
+     "t": "Fix, bump Need for verify",
+     "x": false
+    }
+   ],
    "notes": []
   }
  ],
@@ -7735,5 +7748,5 @@
   }
  ],
  "source_revision": "6713e56a4f4c058e51abf6b5d3c47ec10f06d247",
- "board_revision": "5e6da944481a5c05b0cf53cafa8c26f8c9aafd69"
+ "board_revision": "7c21c55b93bbb9519a78e36735da8c344985f209"
 }
