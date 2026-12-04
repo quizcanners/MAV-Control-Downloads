@@ -959,66 +959,6 @@
    ]
   },
   {
-   "n": 1178,
-   "name": "Wake Android Unity on pending map touch at the 8 FPS idle cap (Bootstrap SPEC",
-   "done": "2026-12-03T08:33Z",
-   "goal": false,
-   "under": 381,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "ROG",
-     "at": "2026-11-15T21:13Z",
-     "text": "2da9f25896 adds Android Dev performance.pacing_wake. It times the worker, Android UI and Unity main callback separately without changing pacing or injecting input. CPU.md lists paired 8/30 FPS runs on Strong. Roslyn e/a/p/m passed. Local si"
-    },
-    {
-     "by": "GETAC",
-     "at": "2026-11-16T21:34Z",
-     "text": "Published CPU.md 008a4f1059. Strong signed Dev 851, 48 matched probes at the same FrozenDouble pose."
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:33Z",
-     "text": "Board review 2026-12-03: this points at a frame of an old test build (Dev 845-866); the code has changed since, and its last note asks for a fresh capture. Closed as stale; the next measured cost on a current build is the work of its goal. "
-    }
-   ]
-  },
-  {
-   "n": 1192,
-   "name": "Reduce main-thread map sync receive work in VPN Chat (Network AGENTS",
-   "done": "2026-12-03T08:34Z",
-   "goal": false,
-   "under": 381,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "HEAVY",
-     "at": "2026-11-16T02:37Z",
-     "text": "Published cf211d5869. Direct USB Web Mercator JSON decode and tile checksums now run on the cable reader."
-    },
-    {
-     "by": "ROG",
-     "at": "2026-11-16T11:35Z",
-     "text": "Published 86227c327e: Geometry hash requests and replies avoid cloning their DTO before synchronous wire preparation, and new Geometry zones reuse their key. Windows Unity: 72 plain payload comparisons matched after source mutation and enco"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:34Z",
-     "text": "Board review 2026-12-03: this points at a frame of an old test build (Dev 845-866); the code has changed since, and its last note asks for a fresh capture. Closed as stale; the next measured cost on a current build is the work of its goal. "
-    }
-   ]
-  },
-  {
    "n": 1363,
    "name": "Integrate geometry refinement and posed keyframe photos into MAV Control. See Street View SPEC",
    "done": "",
@@ -1352,86 +1292,6 @@
    ]
   },
   {
-   "n": 1589,
-   "name": "Remove the small-message receiver stall seen on Lenovo 6a6fe6c16b Dev859",
-   "done": "2026-12-03T08:34Z",
-   "goal": false,
-   "under": 429,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "GETAC",
-     "at": "2026-11-23T12:32Z",
-     "text": "Lenovo HA1PGQ44 cold start on debug 877 (33f4e3b518, includes ddfcc4b25e), first 300 frames: no ReadIncoming<Crypto_PersonalInfo> stall in the 14 retained lags or 64 spikes; Crpt_ReleaseKey1 one spike 124.5 ms (was 824). Not reproduced unde"
-    },
-    {
-     "by": "GETAC_LENOVO",
-     "at": "2026-11-23T14:55Z",
-     "text": "Lenovo debug f3d6433b1b (has ddfcc4b25e), cold start (peers resend keys and Personal Info), elevation cells arriving. vpn.update frames 30-172: Crypto_ReleaseKey 100 calls 106 ms, max 23.7 ms (859: 823.8); WorkerEnvelopeAdoption 175 calls 0"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:34Z",
-     "text": "Board review 2026-12-03: this points at a frame of an old test build (Dev 845-866); the code has changed since, and its last note asks for a fresh capture. Closed as stale; the next measured cost on a current build is the work of its goal. "
-    }
-   ]
-  },
-  {
-   "n": 1590,
-   "name": "Elements Mask control replies",
-   "done": "2026-12-03T08:34Z",
-   "goal": false,
-   "under": 1558,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "GETAC",
-     "at": "2026-11-19T10:43Z",
-     "text": "Dev 864 now confirms exact cached root agreement on both physical tablets. Strong registered a Mask reply hash-preparation spike with GC after the cold window; the full frame tree was unavailable. CPU.md (96deb07e5f) retains the bounded col"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:34Z",
-     "text": "Board review 2026-12-03: this points at a frame of an old test build (Dev 845-866); the code has changed since, and its last note asks for a fresh capture. Closed as stale; the next measured cost on a current build is the work of its goal. "
-    }
-   ]
-  },
-  {
-   "n": 1591,
-   "name": "Grid Geometry background",
-   "done": "2026-12-03T08:34Z",
-   "goal": false,
-   "under": 1558,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "GETAC",
-     "at": "2026-11-19T11:39Z",
-     "text": "a171b0d19e records the native paired timing on the signed 7cd7bdcb7f candidate. PendingAnswers cost fell on both during idle, and normal hash traffic continued in the first window. The old 1.108 s stall did not recur in sampled startup fram"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:34Z",
-     "text": "Board review 2026-12-03: this points at a frame of an old test build (Dev 845-866); the code has changed since, and its last note asks for a fresh capture. Closed as stale; the next measured cost on a current build is the work of its goal. "
-    }
-   ]
-  },
-  {
    "n": 1629,
    "name": "Remove periodic Unity Editor stalls during live 3D generation. Attribute the native frame spikes",
    "done": "",
@@ -1458,36 +1318,6 @@
      "by": "codex-canal-motion",
      "at": "2026-12-03T17:30Z",
      "text": "Canal Editor investigation, 45a32a01a5. 34.17\u201334.27 s camera advanced 0.36 m but Pilot image shrank 14.9%, fixed-lens control grew 0.45%. Independent photo forecasts at 36.13/37.87 s changed target +31/-37 m; flow weights zero; camera surge"
-    }
-   ]
-  },
-  {
-   "n": 1679,
-   "name": "Web Mercator view offers drive sustained index-page turnover on repaired Dev861. Reduce repeated page work in the existing view cursor (Web Mercator SPEC",
-   "done": "2026-12-03T08:34Z",
-   "goal": false,
-   "under": 1558,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "GETAC",
-     "at": "2026-11-20T07:49Z",
-     "text": "ff9b3cee21 on main: scoped view wakes pass 287 Unity tests. Matched Dev 869 tile revisions had 380 repeats before and 78 after, with unchanged median bodyless completion. Cold frame peaks rose. Strong frame 32 attributes the WM peak to Map "
-    },
-    {
-     "by": "CODEX",
-     "at": "2026-11-24T03:23Z",
-     "text": "Lenovo Dev 878 with no queued peer receives and local Raster active: resident index pages fell 2,389 to 1,123 and rose to 2,105 over 285 s. A triggered 60 s ViewOffer capture held 128 distinct page identities for one peer, interest and offe"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:34Z",
-     "text": "Board review 2026-12-03: this points at a frame of an old test build (Dev 845-866); the code has changed since, and its last note asks for a fresh capture. Closed as stale; the next measured cost on a current build is the work of its goal. "
     }
    ]
   },
@@ -1577,31 +1407,6 @@
      "by": "CODEX_IPHONE_NOTICE",
      "at": "2026-11-26T10:32Z",
      "text": "Published c0676bb9b5: iPhone background receive no longer loses its native notification if the first durable save fails and a later retry succeeds; 24 host checks pass under .NET 8. User reports delivery via background process without a nat"
-    }
-   ]
-  },
-  {
-   "n": 1807,
-   "name": "Situation Entities SPEC",
-   "done": "2026-12-03T08:34Z",
-   "goal": false,
-   "under": 479,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "GETAC",
-     "at": "2026-11-19T22:06Z",
-     "text": "Verified exact Dev866 libil2cpp SHA and inspected eight generated method bodies in Sample Bake Target, camera target, footprint, alignment and PhysX sync. No direct object/array/string allocation or boxing in those bodies. Some first-use IL"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:34Z",
-     "text": "Board review 2026-12-03: this points at a frame of an old test build (Dev 845-866); the code has changed since, and its last note asks for a fresh capture. Closed as stale; the next measured cost on a current build is the work of its goal. "
     }
    ]
   },
@@ -2405,83 +2210,6 @@
    ]
   },
   {
-   "n": 2177,
-   "name": "Windows video retransmission",
-   "done": "2026-12-03T08:38Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Run the \"FFmpeg for video publishing\" workflow (workflow_dispatch) so CI commits ffmpeg.exe from the current recipe; TestRelayFFmpegCarriesCountdownPipes must pass there",
-     "x": false
-    },
-    {
-     "t": "Prepare-VideoRuntime.ps1 repackages mav-video-runtime.zip with the new FFmpeg and relay; new Windows Test build",
-     "x": false
-    },
-    {
-     "t": "Device: delay 00:30 on an RTMP/SRT/RTSP link with OBS as source, blue countdown then live picture on the receiver; VP8 RTSP/UDP link too",
-     "x": false
-    },
-    {
-     "t": "Editor: delay row shows Stop while restream is on and the timer reads 12m 34s; check Restream Panel.prefab layout after import",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "CLOUD_FABLE",
-     "at": "2026-11-28T20:26Z",
-     "text": "Code read. Resolved: one owner for a drone's video source, stale bound serial rebinds, video.restream shows the lookup. Still open: on the transport route every failure to open the encoded feed (engine not running, no hardware H.264 encoder"
-    },
-    {
-     "by": "MSI",
-     "at": "2026-11-29T00:39Z",
-     "text": "15bb6aed50 on main distinguishes Video Engine, H.264 encoder and native feed faults from Waiting for input. MSI ordinary Windows Unity Editor showed the Kenilworth preview and concurrently delivered 42.015 s of loopback SRT H.264, with coun"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:38Z",
-     "text": "Board review 2026-12-03: the fix is on main; what remains is a Windows reproduction of the original case, which is Verification (Page_Checks, Video/Processing and Video Processing)."
-    }
-   ]
-  },
-  {
-   "n": 2182,
-   "name": "Add a start countdown for Restream and peer video sharing",
-   "done": "2026-12-03T08:35Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-mac-obs-source",
-     "at": "2026-11-29T17:12Z",
-     "text": "Native OBS was bypassing the shared texture countdown. On 4c5f8fdb25 normal Mac Unity set 5000 ms; one local RTMP publication delivered 96 slate frames and then live OBS in a 210-frame decode. All 155 VideoRestreamProtocolTests passed. Nati"
-    },
-    {
-     "by": "codex-obs-peer-countdown",
-     "at": "2026-11-29T17:41Z",
-     "text": "6452f9dbbc on main. Native OBS peer countdown goes through the shared texture sender; an existing packet path is retired and the new texture session stays through zero. Local Restream may keep its raw input private behind its own slate. Nor"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:35Z",
-     "text": "Board review 2026-12-03: the countdown is on main for Restream, peer sharing, native OBS and thumbnails; what remains is the Windows player and paired-peer look, which is Verification, so it moved to Page_Checks (Video/Processing)."
-    }
-   ]
-  },
-  {
    "n": 2184,
    "name": "Remote Sensors",
    "done": "",
@@ -2582,36 +2310,6 @@
    ]
   },
   {
-   "n": 2216,
-   "name": "Cars list / already-selected car double-tap (UI SPEC",
-   "done": "2026-12-03T08:33Z",
-   "goal": false,
-   "under": 408,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_UI",
-     "at": "2026-11-25T08:44Z",
-     "text": "Mac normal Editor on 403ca3c36f opened the Connected VPN Devices list. Network discovery reports VPN stopped and no VPN address. The required live arriving and departing peers were unavailable, so the press/scroll test remains open."
-    },
-    {
-     "by": "mac",
-     "at": "2026-12-03T06:39Z",
-     "text": "Mac Unity 6000.6.10f1, main 973b89574b: opened real Cars with a valid local GPS fixture. Separate-frame EventSystem down/up selected on one click without moving camera; a 344 ms pair on the already-selected row set the follow target and cen"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:33Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Cars) and the task closes."
-    }
-   ]
-  },
-  {
    "n": 2218,
    "name": "3D Model Generation",
    "done": "",
@@ -2638,31 +2336,6 @@
      "by": "CODEX_MAC_CROSSCAPTURE",
      "at": "2026-11-26T17:07Z",
      "text": "Mac review: retained cross-flight receipt confirms 0/3 independent Heritage joins and 3/3 unrelated Zurich refusals; strong shared features were mainly castle walls rather than the marked ground raster. Normal Mac Editor is in use and check"
-    }
-   ]
-  },
-  {
-   "n": 2228,
-   "name": "MavChat GPS device acceptance for 2227. Run NavigatorSharingControlTests and NavigatorRoutePanelTests in a clean Editor. On a phone with a reachable Starlink dish",
-   "done": "2026-12-03T08:26Z",
-   "goal": false,
-   "under": 2294,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-gps-notice",
-     "at": "2026-11-30T06:24Z",
-     "text": "803a787b61 pushed to main. GPS-on with sharing stopped keeps the card, with GPS Off on the left and Share on the right. Share and the GPS-off quick action enable both GPS sources. Isolated Mac Unity verified card actions and menu visibility"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:26Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Mav Chat) and the task closes."
     }
    ]
   },
@@ -2752,45 +2425,6 @@
    ]
   },
   {
-   "n": 2240,
-   "name": "MAV Control Windows launch can stall before opening a window. On Getac",
-   "done": "2026-12-03T08:33Z",
-   "goal": false,
-   "under": 362,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Compare repeated launches of 879 and the current Windows build on the Getac with StarBoard touch USB connected and disconnected, keeping HDMI and the Getac touchscreen state fixed. Record time to the ",
-     "x": false
-    },
-    {
-     "t": "Fix the confirmed startup blocker and verify cold launch to Bootstrap Ready in both USB states, with StarBoard touch still working after launch.",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "GETAC_WORKER",
-     "at": "2026-11-28T21:38Z",
-     "text": "Getac packaged comparison at 2a00cbf6707: the private Windows 896 non-development IL2CPP Player used XInput on Unity 6000.6.10f1. Two quiet starts showed a window within 6.2\u20137.7 s; the launcher has Common Controls v6 and reopened after a Cl"
-    },
-    {
-     "by": "GETAC",
-     "at": "2026-11-29T08:37Z",
-     "text": "Verified on a local 899 Windows Player from 475653995b (contains 06a223c8d1): three cold launches logged 'Using XInput'; window 3.50/2.16/2.13 s, first scene 5.71/4.34/4.11 s, no stall. Run as second copies beside the installed 898, logs C:"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:33Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (General) and the task closes."
-    }
-   ]
-  },
-  {
    "n": 2241,
    "name": "WebMercator Online downloads (SPEC Online downloads)",
    "done": "",
@@ -2804,11 +2438,6 @@
    "steps": [],
    "notes": [
     {
-     "by": "CLOUD_FABLE",
-     "at": "2026-11-28T20:26Z",
-     "text": "Code read: the label is Checking cache / downloading a tile, stage Reading only. Strongest theory: the download moves one stage per frame (5 frames per tile) and reports no wake, so 5 s after the last touch it runs at 8 FPS: ceiling 1.6 til"
-    },
-    {
      "by": "mac",
      "at": "2026-12-03T09:27Z",
      "text": "Main 077192fcaa starts the next manual tile in the same update as the previous save; automatic peer-write turns are unchanged. Unity 116 passed. Mac Metal 8 FPS, Esri Z\u00fcrich zoom 14: 37/37 saved in 9.82 s, zero failures; all 36 intermediate"
@@ -2817,36 +2446,11 @@
      "by": "MAC_UI_CODEX",
      "at": "2026-12-03T18:59Z",
      "text": "4927a23e91 on main removes the timed view poll and admits two live Esri requests during peer grace. The bounded read-ahead starts before the peer-write turn, and extra requests open after one second. Final Unity batch: 156 passed, including"
-    }
-   ]
-  },
-  {
-   "n": 2260,
-   "name": "iOS route recording stops when the app goes to the background",
-   "done": "2026-12-03T08:33Z",
-   "goal": false,
-   "under": 2460,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "cloud-gps",
-     "at": "2026-11-25T15:53Z",
-     "text": "Need for verify: Phone GPS recovers after permission granted late (restart every 10 s while Failed); iPhone sharing+recording keeps the 5 m accuracy; iPhone route keeps recording off screen (parked fixes drained on return). Uncompiled."
     },
     {
-     "by": "NT68-C15-002",
-     "at": "2026-11-25T20:05Z",
-     "text": "4f3076df15 on main: every background fix parked, drained with altitude through gate spacing (no zigzag when still), recording re-armed after Stop. iOS native code not compiled here. Need for verify on iPhone: 5 min locked-screen route with "
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:33Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Settings/GPS) and the task closes."
+     "by": "CODEX_MAC_GPS",
+     "at": "2026-12-04T09:12Z",
+     "text": "09f4332b00 removed automatic Esri cache chunk and frame-budget waits, enabled immediate slots without peers and let detail continue across coarse backoff. 97da861879 limits automatic tiles to one request per pass, routing transient failures"
     }
    ]
   },
@@ -2880,47 +2484,6 @@
     }
    ],
    "notes": []
-  },
-  {
-   "n": 2272,
-   "name": "Telemetry tab column on Windows",
-   "done": "2026-12-03T08:33Z",
-   "goal": false,
-   "under": 2625,
-   "ticks": [
-    "2026-12-03T02:13Z"
-   ],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Editor: open Telemetry with Status available, the Status row's right edge and its \"<\" arrow line up with Positioning, Video Source and the rest (landscape; portrait too if the column shows there). Not",
-     "x": true
-    },
-    {
-     "t": "Windows Test build after 881: same check, in Ukrainian (\"\u0421\u0442\u0430\u0442\u0443\u0441\") and English, and Pre-Flight when it is shown.",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "NT68-C15-002",
-     "at": "2026-11-25T20:13Z",
-     "text": "c754097aea is in Windows/Android Test 882 (0847e67e5a). Prefab check: Status and Pre-Flight rows now 300, no 340 element left in MavLink telemetry.prefab. Editor screenshot not taken (no backdoor tap for the Telemetry tabs). Left: look at t"
-    },
-    {
-     "by": "mac",
-     "at": "2026-12-03T02:13Z",
-     "text": "Mac Unity Play verification at d2407c59b0: Dispatcher Status selected in English and Ukrainian; active tab widths and right edges match at 300 canvas units; the shared fold chevron is visible. Pre-Flight also matches at 300 when its authore"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:33Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Telemetry) and the task closes."
-    }
-   ]
   },
   {
    "n": 2275,
@@ -2969,26 +2532,6 @@
      "by": "CODEX_ANCHORED_FLIGHT",
      "at": "2026-11-25T19:03Z",
      "text": "8838bd6cde on main adds native-pixel tiles to the offline Stitching Elements probe. 960x506 uses two crops and one 128x128 mask; overlap keeps the more confident result. Same original Castle inputs ranked the strongest saved reference first"
-    }
-   ]
-  },
-  {
-   "n": 2292,
-   "name": "NT68 Windows candidate",
-   "done": "2026-12-03T08:26Z",
-   "goal": false,
-   "under": 2390,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:26Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (VPN Network) and the task closes."
     }
    ]
   },
@@ -3057,61 +2600,6 @@
      "by": "CODEX_3D_SETUP",
      "at": "2026-11-26T17:07Z",
      "text": "Source review: DepthAnything3Models already locates Persistent Data before StreamingAssets. MavBuildPipeline ties the 3D generation define and Mac native packaging to nonempty DepthModels; MavBuildStreamingAssetsProcessor also gates the sky"
-    }
-   ]
-  },
-  {
-   "n": 2305,
-   "name": "MavChat selected Position personnel",
-   "done": "2026-12-03T08:27Z",
-   "goal": false,
-   "under": 367,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_PERSONNEL_TEST",
-     "at": "2026-11-27T00:29Z",
-     "text": "WaypointMarkerPresentationTests passed 5/5 in Mac Unity Editor with isolated test identity; selected Position personnel test passes. Normal identity restored. Portrait device still needs active/reserve rendering, live assignment changes and"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:27Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Mav Chat Sheet) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2307,
-   "name": "Telemetry panels",
-   "done": "2026-12-03T08:27Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-mac-video",
-     "at": "2026-11-28T02:59Z",
-     "text": "Mac Editor on 7117402c: with unavailable local input and 5 s delay, RTMP through loopback MediaMTX reached OBS with a blue 00:01 countdown. Output reconnected once at countdown handoff; device UI/preview check remains. Temporary destination"
-    },
-    {
-     "by": "CODEX_TELEMETRY_VISUAL",
-     "at": "2026-11-26T12:05Z",
-     "text": "Telemetry review fixes published, latest 3200786878. Pre-Flight now uses one-row toggles and editable numeric fields; choices use the shared picker. A temporary simulated preview confirmed layout, and prefab bindings and compilation passed;"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:27Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Telemetry View) and the task closes."
     }
    ]
   },
@@ -3185,79 +2673,6 @@
    ]
   },
   {
-   "n": 2327,
-   "name": "Motorola radio contest",
-   "done": "2026-12-03T08:33Z",
-   "goal": false,
-   "under": 379,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Code: flag in RadioAssignment, set where AssignmentStampTicks reads network time, compared before the stamp in the owner pick",
-     "x": false
-    },
-    {
-     "t": "Code: fixture, network-time claim beats a newer device-clock claim; two equal kinds stay newest-wins",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "CODEX_MOTOROLA_BINDING",
-     "at": "2026-11-26T22:13Z",
-     "text": "Goal paused; current sheet-based RadioOwners no longer has RadioAssignment or ContestedRadios; reassess task before resuming."
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:33Z",
-     "text": "Board review 2026-12-03: no longer applies. RadioAssignment, AssignmentStampTicks and ContestedRadios are gone from the code; a radio's owner is the peer sheet's Radio ID row (Peers_Identity BuildRadioOwners, larger address wins on a tie). "
-    }
-   ]
-  },
-  {
-   "n": 2342,
-   "name": "Telemetry > Positioning sky plot has never been seen by quiz. Code (GPS_SkyPlot.cs",
-   "done": "2026-12-03T08:33Z",
-   "goal": false,
-   "under": 429,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Local agent: on quiz's Android tablet with device GPS on, open Telemetry > Positioning and record whether the row shows; if it does not, find why (listener, permission, Positioning Panel prefab row GP",
-     "x": false
-    },
-    {
-     "t": "Code: sources per platform and aircraft type in the Positioning SPEC",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "CLOUD_FABLE",
-     "at": "2026-11-28T20:26Z",
-     "text": "Code read: prefab is fine (GPS Sky Plot row wired, 180 high, inactive by design); the :location process split does not block GnssStatus. Row shows only on Android, own station or own aircraft as Telemetry subject, device GPS on, precise loc"
-    },
-    {
-     "by": "mac",
-     "at": "2026-12-03T07:32Z",
-     "text": "0b8a0ccb55 on main. Fixed the crosshair being absent on the even-sized texture. Mac Unity 6000.6.10f1 passed 13 Telemetry/UI EditMode tests. In live Positioning, the authored 180\u00d7180 row stayed hidden with no data, rendered four simulated s"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:33Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (TelemetryView/Positioning) and the task closes."
-    }
-   ]
-  },
-  {
    "n": 2359,
    "name": "Place the first 3D Model Generation capture from independent Web Mercator imagery before its first Orthophoto bake. Follow Video Processing SPEC",
    "done": "",
@@ -3284,36 +2699,6 @@
      "by": "codex-canal-anchor",
      "at": "2026-12-02T03:35Z",
      "text": "Warwickshire canal: confirmed the 72 s clip is Longhole Viaduct over the Grand Union Canal. Ordinary Editor loaded 187 missing Esri Web Mercator tiles. The paused draft used 37 current tiles with four fit and two check views. Automatic alig"
-    }
-   ]
-  },
-  {
-   "n": 2364,
-   "name": "Keep normal frame pacing while any video plays",
-   "done": "2026-12-03T08:33Z",
-   "goal": false,
-   "under": 363,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-local-frame",
-     "at": "2026-11-28T17:06Z",
-     "text": "92215aee60: drone preview wakes only for live sources; a paused local file no longer keeps a Synthetic drone display request awake. Mac Editor: bottom-left file preview visible; running full rate, pause IdleReduced with Synthetic on; Unity "
-    },
-    {
-     "by": "MSI",
-     "at": "2026-11-29T03:44Z",
-     "text": "MSI ordinary D3D11 Unity on source containing 92215aee60: 640\u00d7360 file visible in bottom-left and Synthetic enabled. Noninteracting on all samples. Playing at frame 233 used WakeMask/Full; paused held frame 303 with IdleReduced/Idle and the"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:33Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Video Feed) and the task closes."
     }
    ]
   },
@@ -3491,26 +2876,6 @@
    ]
   },
   {
-   "n": 2390,
-   "name": "Complete pending MAV Control board tasks and goals that need the NT68 Windows workstation or the connected Strong Android tablet.",
-   "done": "2026-12-03T08:36Z",
-   "goal": true,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:36Z",
-     "text": "Board review 2026-12-03: a standing order to go work device tasks, not an end state. Local machines get their batch from a thread (project flow step 12) and verification has its own process (Coordination/Verification)."
-    }
-   ]
-  },
-  {
    "n": 2391,
    "name": "Starting video in First Person View gives a smooth, stable track and non-blinking 3D visuals suitable for baking",
    "done": "",
@@ -3606,133 +2971,6 @@
    ]
   },
   {
-   "n": 2403,
-   "name": "Verify agent.poll retention recovery on a real Debug transport and Windows PowerShell",
-   "done": "2026-12-03T08:27Z",
-   "goal": false,
-   "under": 429,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [
-    "verify-only"
-   ],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:27Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Console-Diagnostics) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2407,
-   "name": "Safeguard interception editor after d53ed6e91b",
-   "done": "2026-12-03T08:33Z",
-   "goal": false,
-   "under": 2673,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_SCREEN_ALIGN",
-     "at": "2026-11-27T00:36Z",
-     "text": "Also verify screen.alignment.status after 9e8f2d0912 with Screen Blur present and unavailable; Unity compile and actual binder/fallback test passed."
-    },
-    {
-     "by": "mac",
-     "at": "2026-12-03T05:58Z",
-     "text": "ca32300bb5 on main. Live Mac TestRun checked Screen Blur, alignment status, Performance and Search with bindings present, absent and restored. Missing owners now report unavailable. Known tag applied, unknown rejected, same waypoint stayed "
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:33Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Settings) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2437,
-   "name": "Find and fix the Windows Direct3D11 graphics reset during Kenilworth 3D Model Generation in Pilot with video hidden",
-   "done": "2026-12-03T08:38Z",
-   "goal": false,
-   "under": 1693,
-   "ticks": [
-    "2026-11-29T03:33Z"
-   ],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Correlate the driver event with the replay and isolate the smallest failing workload",
-     "x": true
-    },
-    {
-     "t": "Fix the responsible workload without dropping the Point Cloud or Pano360",
-     "x": false
-    },
-    {
-     "t": "Repeat capture and Pause in the ordinary Editor and publish the result",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "CLOUD_3D_REGRESS",
-     "at": "2026-11-30T18:53Z",
-     "text": "Main: Photo Disk hash passes (terrain, reserve, resolve, pick, layer marking, publish, child coverage, level selection) now run as 262,144-candidate dispatches via _DispatchFirst; one dispatch over 5-7M candidates walks a full grid for seco"
-    },
-    {
-     "by": "codex-warwickshire",
-     "at": "2026-12-01T01:12Z",
-     "text": "Warwickshire Pilot replay verified on 6483ba4d36. Near clip follows the close Pilot view; large Disks test latest measured free space and draw at bounded screen size. Final hidden-video pass accepted all 21 fits; longest sampled hold 0.83 s"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:38Z",
-     "text": "Board review 2026-12-03: the fix is on main; what remains is a Windows reproduction of the original case, which is Verification (Page_Checks, Video/Processing and Video Processing)."
-    }
-   ]
-  },
-  {
-   "n": 2440,
-   "name": "Refresh a retired App Update offer when retrying a release asset that returned HTTP 404. On Getac Windows Test 879",
-   "done": "2026-12-03T08:33Z",
-   "goal": false,
-   "under": 374,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "NT68_UPDATE",
-     "at": "2026-11-27T08:34Z",
-     "text": "588d4621de on main. Retry after package HTTP 404/410 revalidates the selected channel. A matching offer retains the original failure; a replacement waits for its own key or starts download. Verified decision cases with a source-linked local"
-    },
-    {
-     "by": "GETAC_WORKER",
-     "at": "2026-11-28T09:59Z",
-     "text": "Main 5855f4997b. The published Build 892 Windows installer matches its recorded SHA-256. IL2CPP metadata confirms AppUpdateManager under Prublyda.dll contains the catalog retry field and methods, 404/410 classifier and separate OpenInstalle"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:33Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Settings/Updates) and the task closes."
-    }
-   ]
-  },
-  {
    "n": 2441,
    "name": "StarBoard touch opens Settings on Getac but leaves its Map row closed. Fix the input path based on what reaches Unity UI and Settings OnGUI",
    "done": "",
@@ -3813,31 +3051,6 @@
    ]
   },
   {
-   "n": 2456,
-   "name": "Android Entire screen in MAV Control keeps delivering decoded frames to a Windows viewer when the Android app goes into the background and the display stays on. Verify an admitted viewer before switch",
-   "done": "2026-12-03T08:33Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "GETAC_WORKER",
-     "at": "2026-11-27T10:34Z",
-     "text": "Getac passed 26 isolated assertions using the full production ScreenSharingControl, C# packet codec and renewal queue methods from f1132bd3f3 with an in-memory queue. Reopening uses a fresh session and sends the first renew to 14668 before "
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:33Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Video) and the task closes."
-    }
-   ]
-  },
-  {
    "n": 2457,
    "name": "Web Mercator",
    "done": "",
@@ -3850,44 +3063,6 @@
    "held": [],
    "steps": [],
    "notes": []
-  },
-  {
-   "n": 2458,
-   "name": "MAV Control on Android and iPhone shows recently reachable peers immediately on return from the background",
-   "done": "2026-12-03T08:31Z",
-   "goal": false,
-   "under": 2172,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Android: receive new presence while MAV Control is backgrounded and confirm the peer is shown on resume before another packet arrives.",
-     "x": false
-    },
-    {
-     "t": "iPhone: confirm the same handoff for presence received during an available background execution window.",
-     "x": false
-    },
-    {
-     "t": "On both platforms, verify expired, replayed and superseded observations leave the current peer state intact.",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "GETAC_WORKER",
-     "at": "2026-11-27T10:54Z",
-     "text": "dff95b644d on main. Android and iPhone now hand off sealed Background Chat presence with its original local receipt time and source port. 354 Android host assertions (including service and bridge compile against Android 36) and 25 iPhone wo"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:31Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Chat/Peers) and the task closes."
-    }
-   ]
   },
   {
    "n": 2460,
@@ -3936,293 +3111,6 @@
    "notes": []
   },
   {
-   "n": 2462,
-   "name": "Chat on Android",
-   "done": "2026-12-03T08:31Z",
-   "goal": false,
-   "under": 2460,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "GETAC_WORKER",
-     "at": "2026-11-27T11:00Z",
-     "text": "4ae4504e7b on main. Android :location listens on 14668 until the current Binder connection confirms Unity has bound 14666. Already-admitted text is saved and receipted before close. Android API 36 service/bridge compiled; 362 host checks pa"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:31Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Mav Chat) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2463,
-   "name": "Android position sharing",
-   "done": "2026-12-03T08:31Z",
-   "goal": false,
-   "under": 2460,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_POSITION_UNBIND",
-     "at": "2026-11-27T11:06Z",
-     "text": "Source audit: the worker explicitly gates both position and Motorola in Cycle.TakeoverDelay; Unity bridge currently supplies no last GPS fix. A correct immediate handoff needs a timestamped foreground-fix transfer and existing privacy/fresh"
-    },
-    {
-     "by": "GETAC_WORKER",
-     "at": "2026-11-27T11:57Z",
-     "text": "1998fccf21 on main stages the last accepted, timestamped Unity phone fix in memory and sends it on the Android worker's first off-screen cycle when permission, freshness and privacy revision match. Motorola retains the 5 s socket takeover w"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:31Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Settings/GPS) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2464,
-   "name": "Motorola radio inbox lives only in service RAM and is lost if Unity dies",
-   "done": "2026-12-03T08:31Z",
-   "goal": false,
-   "under": 2460,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "GETAC_WORKER",
-     "at": "2026-11-27T11:11Z",
-     "text": "d6800b3b65 on main. Motorola inbox appends to the service no-backup file before ACK and survives restart; Unity confirms the exact Binder offer after applying it. Java journal/packet tests passed, four pinned C# payloads matched byte-for-by"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:31Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Settings Motorola IP) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2465,
-   "name": "VPN tunnel",
-   "done": "2026-12-03T08:31Z",
-   "goal": false,
-   "under": 2460,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "GETAC_WORKER",
-     "at": "2026-11-27T11:42Z",
-     "text": "7d3e00246c on main. Always-on VPN is primary. The off-screen :location watchdog requires durable wanted intent, a profile, confirmed :vpn absence and consent, then parks after three tries. Turn off, Forget and revocation disarm native recov"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:31Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (VPN Network) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2466,
-   "name": "iPhone route recording off screen",
-   "done": "2026-12-03T08:31Z",
-   "goal": false,
-   "under": 2460,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-mac-finish",
-     "at": "2026-11-28T08:18Z",
-     "text": "Published 9f71bea5: session-keyed iPhone route journal, ordered checkpointed replay and retirement, paused Save/flush handling. iPhoneOS native syntax and local journal, replay and action checks pass; actual-root checkpoint/export failure o"
-    },
-    {
-     "by": "codex-navigator-live-recording",
-     "at": "2026-11-29T10:12Z",
-     "text": "User confirmed iPhone background recording and saving worked. Main 74e5929c4f draws the open recording as an opaque green map stroke, preserves gaps and increases saved-track opacity. Normal Unity Editor compiled and passed 18 focused route"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:31Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Mav Chat) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2467,
-   "name": "Android 14+ services",
-   "done": "2026-12-03T08:31Z",
-   "goal": false,
-   "under": 2460,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "GETAC_WORKER",
-     "at": "2026-11-27T11:20Z",
-     "text": "5cb9eaf259 on main. Refused Android service requests/promotions leave per-owner/phase exception type and time in private no-backup files. Each process logs its latest own ApplicationExitInfo with description. The existing one-time exemption"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:31Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Settings/View) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2469,
-   "name": "Android service types",
-   "done": "2026-12-03T08:31Z",
-   "goal": false,
-   "under": 2460,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "GETAC_WORKER",
-     "at": "2026-11-27T12:16Z",
-     "text": "14bdbb0061 on main uses remoteMessaging for Android Chat, adds connectedDevice for Motorola USB and location with access, and removes the standalone Keep Alive service and Settings toggle. Manifest linked for target 35, Java compiled with S"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:31Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Settings/View) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2470,
-   "name": "Local network permission",
-   "done": "2026-12-03T08:31Z",
-   "goal": false,
-   "under": 2460,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "GETAC_WORKER",
-     "at": "2026-11-27T11:29Z",
-     "text": "bc279f348d on main. Generated launcher emits ACCESS_LOCAL_NETWORK only for target >=37, and Unity asks via Nearby devices only when Android actually requires it. UDP denial is distinct in VPN, native Chat, Tracker and radio diagnostics. Tar"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:31Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Network) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2475,
-   "name": "Notification stack transitions and heartbeat",
-   "done": "2026-12-03T08:29Z",
-   "goal": false,
-   "under": 410,
-   "ticks": [
-    "2026-11-28T09:10Z",
-    "2026-11-28T09:10Z",
-    "2026-12-02T22:41Z"
-   ],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Implement continuously retargetable appearance and removal transitions",
-     "x": true
-    },
-    {
-     "t": "Add notification heartbeat ping",
-     "x": true
-    },
-    {
-     "t": "Verify in Unity and update notification spec",
-     "x": true
-    }
-   ],
-   "notes": [
-    {
-     "by": "codex-mac-video",
-     "at": "2026-11-28T03:02Z",
-     "text": "Mac normal Editor 50b3446a: local failed-output notification rendered a single row with one Stop icon. Set legacy local execution Paused and submitted the actual visible notification action; Enabled became false. Original link/settings rest"
-    },
-    {
-     "by": "mac",
-     "at": "2026-12-02T22:41Z",
-     "text": "e06b8e09d6 pushed. A tongue drag back to the start previously dismissed the visible popup as a tap. Fixed and added regression coverage. All 64 focused Unity tests passed. Mac Play with authored cards verified anchored arrival, middle fade/"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:29Z",
-     "text": "Board review 2026-12-03: every step is ticked and the work is on main; the remaining Android, iPhone or Windows look is Verification, not a task."
-    }
-   ]
-  },
-  {
-   "n": 2477,
-   "name": "MavChat portrait QR scanner and shared pasted-content actions for QR scans (no board goal)",
-   "done": "2026-12-03T08:31Z",
-   "goal": false,
-   "under": 367,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "qr_portrait",
-     "at": "2026-11-27T12:19Z",
-     "text": "Implemented and pushed 58e92d94; Unity ShareScreenCenterButtonTests passed 3/3. Remaining: inspect actual quiet and interaction transitions visually in Unity or on device. UI SPEC sentence will ship with the notifications agent changes."
-    },
-    {
-     "by": "mac",
-     "at": "2026-12-03T06:27Z",
-     "text": "973b89574b on main. Mac Unity reproduced QR opening in landscape from portrait MavChat; corrected the orientation allow-list. At 540x960 the authored scan-only page showed the decoded URL and its actions; KSP kept landscape Scan/Create. In "
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:31Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Mav Chat) and the task closes."
-    }
-   ]
-  },
-  {
    "n": 2488,
    "name": "Encryption rekey only when something was sealed",
    "done": "",
@@ -4251,36 +3139,6 @@
    "notes": []
   },
   {
-   "n": 2492,
-   "name": "Cover physical edges and notches with Search and other edge-touching backgrounds and masks",
-   "done": "2026-12-03T08:31Z",
-   "goal": false,
-   "under": 407,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-notch-coverage",
-     "at": "2026-11-27T14:23Z",
-     "text": "Published 6ab82e42 and visually verified Search with a simulated inset; audit remaining edge-touching views and verify actual iPhone notch and orientations."
-    },
-    {
-     "by": "mac",
-     "at": "2026-12-02T21:54Z",
-     "text": "Published 1319eede18. Unity-authored physical-edge fitting on portrait fullscreen Chat, portrait QR, and the selected-name click-away shield. Actual prefab bounds at simulated 2556x1179 and 1179x2556 insets now cover all edges with 64 physi"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:31Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Mav Chat) and the task closes."
-    }
-   ]
-  },
-  {
    "n": 2496,
    "name": "3D Model generation",
    "done": "",
@@ -4306,36 +3164,6 @@
     }
    ],
    "notes": []
-  },
-  {
-   "n": 2500,
-   "name": "Fix Far From Home notification separator to one physical pixel",
-   "done": "2026-12-03T08:31Z",
-   "goal": false,
-   "under": 410,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-notifications-ui",
-     "at": "2026-11-27T15:13Z",
-     "text": "Mac Editor normal Play: inspected Far From Home New and Acknowledged states via macOS window capture (Unity game capture omitted overlay). Both show the home action with UI One Pixel Line shader; screen capture has one bright pixel column a"
-    },
-    {
-     "by": "mac",
-     "at": "2026-12-02T22:16Z",
-     "text": "af104675da is on main. Mac Unity Metal native 540\u00d7960 captures of the authored Home join, line on/off: exactly one bright column in New and Acknowledged at 0.60 and 0.47 Canvas scales, including the leading top fade. No extra divider render"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:31Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Notifications) and the task closes."
-    }
-   ]
   },
   {
    "n": 2510,
@@ -4549,96 +3377,6 @@
    ]
   },
   {
-   "n": 2517,
-   "name": "Video source",
-   "done": "2026-12-03T08:31Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-test-obs",
-     "at": "2026-11-28T15:30Z",
-     "text": "bb6dbe53a2: Mac normal Editor Computer Use created a named RTSP camera, pasted its URL, selected it, received the live feed, and verified Stop after the Test/RTSP priority fix. A separate callback-based live check switched two distinct RTSP"
-    },
-    {
-     "by": "codex-mac-video-resume",
-     "at": "2026-11-29T07:24Z",
-     "text": "Mac 2173ecd2dc: used the regular named-camera selector against a live loopback H.264 publisher. Switched Restream with PlayDestination from the running first destination to the second. Play intent and selected camera stayed active. The seco"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:31Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Video Capture) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2521,
-   "name": "VideoRuntime in the normal Unity Editor after task 2519. Run VideoRestreamProtocolTests and check local OBS input and FFmpeg discovery. Make and restore a private FFmpeg retry edit. Record Bee assembl",
-   "done": "2026-12-03T08:27Z",
-   "goal": false,
-   "under": 2281,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-video-mac",
-     "at": "2026-11-27T19:38Z",
-     "text": "Mac Unity 6000.6.10f1: VideoRestreamProtocolTests 118 passed, 3 skipped; private FFmpeg retry edit/restore reached idle 18.66/17.35 s, only VideoRuntime C# and Prublyda IL; recorded b4126d14. OBS H.264 -> loopback RTMP/RTSP -> Mac receiver "
-    },
-    {
-     "by": "GETAC",
-     "at": "2026-11-29T15:40Z",
-     "text": "Windows EditMode on Getac (main 63c2d78b46, Unity 6000.6.10f1, station test identity): VideoRestreamProtocolTests 154/154 passed, 0 skipped, so the cases the Mac skips run and pass on Windows. Results C:/MavControlEvidence/tests-1527/result"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:27Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Video/Processing) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2524,
-   "name": "Video Processing camera tracking in normal Unity after task 2523. Run ProjectionPoseSmootherTests",
-   "done": "2026-12-03T08:27Z",
-   "goal": false,
-   "under": 2281,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-mac-video",
-     "at": "2026-11-27T22:18Z",
-     "text": "After be48cfdf optical-flow anchor change, normal Mac Unity passes DepthAnything3ProvisionalRecoveryTests 69/69, ProjectionPoseSmootherTests 36/36 and PhotoMarkerTests 12/12. The prior Zurich replay did not prove accepted flow after stale r"
-    },
-    {
-     "by": "MSI",
-     "at": "2026-11-29T02:28Z",
-     "text": "b4e69130a0 records MSI Unity Ready at 28.68/26.05 s for private camera edit/restore. Only PlanetMath C# compiled; references stayed identical. Three fixtures passed 119/119. Zurich original and slower controls admitted optical-flow observat"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:27Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Video Processing) and the task closes."
-    }
-   ]
-  },
-  {
    "n": 2529,
    "name": "Restream Temporal Detail on the receiving station and verify the live output. Replay one moving-edge fixture through the local MAV video and Unity WebRTC publication routes",
    "done": "",
@@ -4665,31 +3403,6 @@
      "by": "codex-mac-remote-processing",
      "at": "2026-11-29T09:53Z",
      "text": "fa915bc8ba on main: automatic H.264 Restream uses the existing native peer view's decoded frames and this station's effects while origin permission is live. The copy route resumes when the view closes or effects turn off. Mac Edit Mode prot"
-    }
-   ]
-  },
-  {
-   "n": 2530,
-   "name": "MavVideo native bindings in the normal Unity Editor after task 2526. Run PeerVideoTransportTests and selftest peervideo. Make and restore a private SDK frame identity edit and record Bee C# assemblies",
-   "done": "2026-12-03T08:27Z",
-   "goal": false,
-   "under": 2281,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-video-mac",
-     "at": "2026-11-27T20:56Z",
-     "text": "Mac Unity 6000.6.10f1 normal Editor: PeerVideoTransportTests 23/23, native selftest peervideo pass. Private SDK identity expression edit and byte-exact restore reached Ready in 20.42/20.12 s; only VideoRuntime C# compiled, domain reload 7.9"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:27Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Video) and the task closes."
     }
    ]
   },
@@ -4852,172 +3565,6 @@
    ]
   },
   {
-   "n": 2551,
-   "name": "Verify Training offline terrain on MSI and investigate the one unreproduced first-entry streaked frame",
-   "done": "2026-12-03T08:27Z",
-   "goal": false,
-   "under": 381,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [
-    "verify-only"
-   ],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:27Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Map/Planet) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2553,
-   "name": "Report the loaded SQLite version in the native selftest and verify SQLite 3.54.1 in containing MAV Control Builds or Unity sessions.",
-   "done": "2026-12-03T08:31Z",
-   "goal": false,
-   "under": 2533,
-   "ticks": [
-    "2026-11-28T01:43Z",
-    "2026-11-27T20:39Z",
-    "2026-11-27T21:37Z",
-    "2026-12-03T00:46Z"
-   ],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Make the native selftest report the actual SQLite version and verify the native binding against the shipped libraries.",
-     "x": true
-    },
-    {
-     "t": "Windows and macOS load SQLite 3.54.1 and pass the SQLite selftest.",
-     "x": true
-    },
-    {
-     "t": "An Android Build containing 118093191c loads arm64 SQLite and reads and writes a scratch database.",
-     "x": false
-    },
-    {
-     "t": "An iOS Build containing 118093191c loads prefixed SQLite and reads and writes a scratch database.",
-     "x": false
-    },
-    {
-     "t": "Verify the upstream 1.0.22 binaries, Android page alignment and Windows crypto interoperability.",
-     "x": true
-    },
-    {
-     "t": "Build and qualify the complete Unity package with its Apple and other platform artifacts.",
-     "x": true
-    },
-    {
-     "t": "Adopt it through the Unity Package Manager and run the crypto checks in containing Builds.",
-     "x": false
-    },
-    {
-     "t": "Compare the upstream JPEG and BC1 code against the shipped codec.",
-     "x": true
-    },
-    {
-     "t": "Verify Windows outputs, build the Android native component, and generate the iOS source.",
-     "x": true
-    },
-    {
-     "t": "Verify the Android component on device and compile and qualify the Apple outputs.",
-     "x": false
-    },
-    {
-     "t": "Adopt matching vendor headers, Windows and Android libraries, macOS library and iOS source.",
-     "x": false
-    },
-    {
-     "t": "Confirm the managed dependencies and Unity compiler references resolve through the runtime.",
-     "x": true
-    },
-    {
-     "t": "Verify standalone GeoTIFF decoding and SSH.NET binding, then remove the vendored package and its restore entry.",
-     "x": true
-    },
-    {
-     "t": "Exercise GeoTIFF import and the Windows Raspberry Pi Installer in containing Builds.",
-     "x": false
-    },
-    {
-     "t": "Verify the Unity-supplied version and the methods required by TiffLibrary, JpegLibrary and Collections.",
-     "x": true
-    },
-    {
-     "t": "Verify GeoTIFF host decoding and Windows AOT linking, then remove the vendored package and restore entry.",
-     "x": true
-    },
-    {
-     "t": "Verify GeoTIFF import in containing Windows and Android Builds.",
-     "x": false
-    },
-    {
-     "t": "Check the latest published package and upstream source revision",
-     "x": true
-    },
-    {
-     "t": "Verify the vendored source hashes, license, and build consumers",
-     "x": true
-    },
-    {
-     "t": "Qualify a supported maintenance path and verify affected Builds",
-     "x": false
-    },
-    {
-     "t": "Verify Shapes version and Unity dependencies. The vendored manifest declares current Shapes 4.6.0. Unity 6000.6.10f1 selects URP 17.6.0 and embedded uGUI 2.6.0 supplies Unity.TextMeshPro.",
-     "x": true
-    },
-    {
-     "t": "Compare Windows drag-and-drop source and notices with upstream. 27 of 33 C# sources and the notice are byte-identical to publisher head 1965af91cf. The shared review lists the six differences.",
-     "x": true
-    },
-    {
-     "t": "Verify assembly inclusion in retained Builds 879 and 880. ShapesRuntime is in both Windows and Android. DragAndDrop is in Windows and ShapesEditor is absent from all four players.",
-     "x": true
-    },
-    {
-     "t": "Stage the original upstream notice in both Windows targets. The actual callback compiled in a standalone fixture and registered the expected file once for each Windows target and zero times for Androi",
-     "x": true
-    },
-    {
-     "t": "Read back StreamingAssets/Bidirectional Drag and Drop/Third-Party Notices.txt from a containing Windows installer and confirm a file dropped from Explorer is accepted by the installed Build.",
-     "x": false
-    },
-    {
-     "t": "Verify rendered Shapes in the normal Editor and containing Builds. Retained IL2CPP assembly metadata only establishes inclusion.",
-     "x": false
-    },
-    {
-     "t": "Confirm a supported maintenance path for the vendored Windows drag-and-drop package. The most recent public GitHub release observed was v1.0 from 2025-06-19.",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "MSI",
-     "at": "2026-11-29T01:39Z",
-     "text": "Normal MSI Windows Unity 6000.6.10f1 loaded SQLite 3.54.1 and passed all three native checks, including scratch WAL writes and reads. The same Editor loaded libsodium 1.0.22 and passed four encryption checks. Strong Android Test 896 is runn"
-    },
-    {
-     "by": "mac",
-     "at": "2026-12-03T00:46Z",
-     "text": "Windows desktop evidence is in the MSI note. Mac Unity 6000.6.10f1, OSXEditor Mono, source b1ec92d33f plus local coarser-preview changes, loaded SQLite 3.54.1. Its three native selftests passed (in-memory probe, scratch DB open, WAL write/r"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:31Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (General) and the task closes."
-    }
-   ]
-  },
-  {
    "n": 2565,
    "name": "Verify the refreshed TextMesh Pro in the normal Unity Editor and MAV Control. Confirm the Unity input and font fixes from 46bf7ad0a6 alongside the existing styled ellipsis behavior.",
    "done": "",
@@ -5167,46 +3714,6 @@
    ]
   },
   {
-   "n": 2569,
-   "name": "2533",
-   "done": "2026-12-03T08:36Z",
-   "goal": true,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:36Z",
-     "text": "Board review 2026-12-03: an empty duplicate of goal 2533 (its text is only the number)."
-    }
-   ]
-  },
-  {
-   "n": 2594,
-   "name": "Direct USB video",
-   "done": "2026-12-03T08:27Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:27Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Video/Processing) and the task closes."
-    }
-   ]
-  },
-  {
    "n": 2618,
    "name": "Parent tiles take too long in the running Windows Player. GETAC check on Nov 28",
    "done": "",
@@ -5225,44 +3732,14 @@
      "text": "Code read: the dominant wait is frames, not work. Each pyramid level needs 6 to 8 frames (worker read, GPU readback, encode, adoption, step end, next drill). Parents are held 5 s after input, which is when the Player drops to 8 FPS; the reb"
     },
     {
-     "by": "GETAC_WORKER",
-     "at": "2026-12-03T22:47Z",
-     "text": "Root cause on the Getac 905 player: every index page read re-queued its tombstones for file cleanup (drill rereads pages constantly), so Cleanup.HasCleanupWork never cleared: 10 received tiles accepted in 2 h, rebuild_hold=Cleanup. ecae5ff6"
-    },
-    {
      "by": "CODEX_MAC_VISIBLE_PARENTS",
-     "at": "2026-12-04T05:55Z",
-     "text": "9f50efaee7 on main. A pan or fresh viewed dirty mark returns retained parent drills to visible work before background selection. Committed imagery, bake and tile sync stay available during optional terrain. Mac Unity FinestTiles 303/303 and"
-    }
-   ]
-  },
-  {
-   "n": 2621,
-   "name": "Planet renderer",
-   "done": "2026-12-03T08:31Z",
-   "goal": false,
-   "under": 381,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "MSI",
-     "at": "2026-11-29T00:33Z",
-     "text": "MSI normal Windows D3D11 Editor: inspected matched Alpine views at full 1103x567 and half 551x283, retaining mountain relief detail. Night view showed separate night lighting and glow with Milky Way loaded. Actual bound 4096x2048 R8G8 relie"
+     "at": "2026-12-04T06:05Z",
+     "text": "9f50efaee7 prioritizes viewed dirty work during background walks and opens parent/sync ahead of optional terrain. 3b80ba8e04 starts viewed parents after actual input ends while background keeps its sync tail. Admitted visible offline parent"
     },
     {
-     "by": "mac",
-     "at": "2026-12-03T07:04Z",
-     "text": "Mac Unity 6000.6.10f1 Metal, main a02b47f093: matched Alpine day/night views at 1104x568 and 552x284, with both sizes confirmed on Planet Terrain and Imagery draws in the native Frame Debugger. Same bound relief (4096x2048), night/water (20"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:31Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Map/Planet) and the task closes."
+     "by": "GETAC_WORKER",
+     "at": "2026-12-04T07:05Z",
+     "text": "Getac Test 910 (55935c89f69) installed: store open_job_ms 85 (907: 79268), first tile 7.5 s (907: 84 s), incoming offers refused 0, accepted 94 -> 745 in 45 s once startup tombstone cleanup drained (3074 -> 0 exact tiles, all within 2 min)."
     }
    ]
   },
@@ -5296,11 +3773,6 @@
    ],
    "notes": [
     {
-     "by": "GETAC_WORKER",
-     "at": "2026-11-28T12:17Z",
-     "text": "Quiz confirmed importing the same four GeoTIFFs in the rebuilt private Windows Development Player. Player log recorded read, upload, save and registration for all four, pending 0, completed 4, without a process exit. That Player includes 92"
-    },
-    {
      "by": "CLOUD_FABLE",
      "at": "2026-11-28T20:26Z",
      "text": "Code read: none of the 4 fixes removes a write outside memory. Passing Player differs from 879 three ways: Mono vs IL2CPP, no App UI window subclass (gone since 889), OLE fixes. Top theory: dropped IDataObject is never released, so the GC f"
@@ -5309,6 +3781,11 @@
      "by": "CLOUD_OPUS_2622",
      "at": "2026-11-29T06:21Z",
      "text": "quiz 2026-11-29: installed 897 and 898 crash sometimes when GeoTIFFs are dropped, then the next start says instance is running. 6fe70229dc (uncompiled): DropTarget releases Explorer's IDataObject on the main thread in Drop/DragLeave (theory"
+    },
+    {
+     "by": "GETAC_WORKER",
+     "at": "2026-12-04T09:27Z",
+     "text": "Getac 2026-12-04: no MAV Control crash recorded since Nov 28 (WER ReportArchive/Queue and Application event 1000 checked; last AppCrash 2026-11-28 19:19). Installed Test 910 (55935c89f69) contains 6fe70229dc (DropTarget releases IDataObject"
     }
    ]
   },
@@ -5338,195 +3815,6 @@
      "by": "GETAC_WORKER",
      "at": "2026-11-28T09:55Z",
      "text": "Two Nov 19 Windows dumps show main-thread access violations in the App UI callback stack. The Nov 28 dumps show heap corruption detected on Intel D3D11 and WebRTC workers. Both Nov 28 dumps record the same pinned WebRTC PE fingerprint, veri"
-    }
-   ]
-  },
-  {
-   "n": 2625,
-   "name": "Telemetry grid transitions cleanly to Suggestions with no grid during loading; simplify the owning prefabs and identify why previous attempts failed.",
-   "done": "2026-12-03T08:36Z",
-   "goal": true,
-   "under": 0,
-   "ticks": [
-    "2026-12-03T00:49Z",
-    "2026-12-03T00:49Z"
-   ],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "mac",
-     "at": "2026-12-03T03:28Z",
-     "text": "9ce320227e removed a stale test and unused accessor that required an outside-Pilot bottom grid. Current Unity tests cover hidden legacy readouts and the authored Pilot layout. 39 Telemetry-related tests passed. Windows build and connected D"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:36Z",
-     "text": "Board review 2026-12-03: the trace and the prefab fix are on main; the only open step was looking at it on Windows, which is Verification (Page_Checks, Telemetry)."
-    }
-   ]
-  },
-  {
-   "n": 2628,
-   "name": "Test video",
-   "done": "2026-12-03T08:32Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [
-    "verify-only"
-   ],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-mac-video",
-     "at": "2026-11-28T02:34Z",
-     "text": "dbdd5f71: one shared relay source fed simultaneous H.264 and VP8 publications; race-enabled test decoded each output, verified ffprobe codec/pixel format and checked its label matches its own codec better than the other. H.264 uses packaged"
-    },
-    {
-     "by": "codex-mac-video-resume",
-     "at": "2026-11-29T07:28Z",
-     "text": "Mac main 6e9ad5324a: SignalCalibrationOrbitTests 2/2, including real GPU glow output, published source resize and one retained ghost/frame. Normal Unity Test preview rendered the calibration frame during the local OBS Restream run. Android "
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:32Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Video/Processing) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2633,
-   "name": "Verify Windows startup focus loss in a Build containing placement fix 6c2b1ca80f. Starting with a normal saved placement",
-   "done": "2026-12-03T08:27Z",
-   "goal": false,
-   "under": 362,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [
-    "verify-only"
-   ],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:27Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (General) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2638,
-   "name": "Treat manually set GPS as an accepted timestamped source and persist the newest accepted fix",
-   "done": "2026-12-03T08:29Z",
-   "goal": false,
-   "under": 2460,
-   "ticks": [
-    "2026-12-02T22:23Z",
-    "2026-12-02T22:23Z",
-    "2026-12-02T22:23Z"
-   ],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Trace accepted GPS, spoof guard, persistence and manual UI",
-     "x": true
-    },
-    {
-     "t": "Implement manual GPS as an accepted source and update spec",
-     "x": true
-    },
-    {
-     "t": "Test filtering, restart persistence and manual Clear GPS",
-     "x": true
-    }
-   ],
-   "notes": [
-    {
-     "by": "codex-gps-accepted",
-     "at": "2026-11-28T11:19Z",
-     "text": "Published 0aa268eb10 on main 1292e0f4c2. Accepted fixes persist with UTC/source, newest accepted Phone/Starlink/manual survives provider-off, manual clear is a distinct labeled GPS-panel control; 10 GPS tests, manual sharing message, and ol"
-    },
-    {
-     "by": "mac",
-     "at": "2026-12-02T22:24Z",
-     "text": "a02f46e36e on main. Fixed outdated Navigator test to verify real last-provider Off keeps the accepted route origin without sharing. 90 Unity tests passed across route, GPS comparison, GPS controls and privacy. Live portrait MavChat: Set Man"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:29Z",
-     "text": "Board review 2026-12-03: every step is ticked and the work is on main; the remaining Android, iPhone or Windows look is Verification, not a task."
-    }
-   ]
-  },
-  {
-   "n": 2639,
-   "name": "Windows MAV Control should show startup feedback before its main window appears. A repeat launch during a slow start currently shows the native single-instance dialog while the first copy has no windo",
-   "done": "2026-12-03T08:32Z",
-   "goal": false,
-   "under": 362,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "GETAC_WORKER",
-     "at": "2026-11-28T12:18Z",
-     "text": "d45a98ae63 launcher is packaged in the private Windows Development Player. Against the real visible Player, repeat launch returned success in 1.22s with one process and the same PID. Disposable native fixture also passed start, slow, and ea"
-    },
-    {
-     "by": "CODEX_GETAC_REPEAT_LAUNCH",
-     "at": "2026-11-28T17:38Z",
-     "text": "Published 76ada01c7f74. An installed shortcut using the new launcher waits for the accepted Close process to exit, then opens one copy after the Persistent Data check. Disposable Windows host: previous launcher reproduced missed reopen; thr"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:32Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (General) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2640,
-   "name": "Assemblies",
-   "done": "2026-12-03T08:32Z",
-   "goal": false,
-   "under": 2673,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "GETAC_WORKER",
-     "at": "2026-11-28T18:04Z",
-     "text": "831a1be530 on main updates four stale diagnostic assertions to the existing count/context contract. Normal Getac Unity import passed and native EditMode passed FrameBudgetTests 35/35, PerformanceInstrumentationTests 44/44 and CompanionModeT"
-    },
-    {
-     "by": "mac",
-     "at": "2026-12-03T01:53Z",
-     "text": "Mac Unity 6000.6.10f1 confirmed the Core budget split: FrameBudget 36/36, PerformanceInstrumentation 44/44, CompanionMode 7/7. Existing native Getac verification stands. The actual Windows Companion restart remains; this Mac cannot run that"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:32Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Processes) and the task closes."
     }
    ]
   },
@@ -5738,133 +4026,6 @@
      "by": "CLOUD_FABLE",
      "at": "2026-11-28T20:26Z",
      "text": "Code read: a hand mask edit leaves only while neither device has input in the last 5 s or a video feed (Sync.cs:197,246), so the pilot's video or panning the other map blocks it. Second: since 824af448 an offline editor's Device stamp loses"
-    }
-   ]
-  },
-  {
-   "n": 2683,
-   "name": "USB video receive",
-   "done": "2026-12-03T08:32Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-usb-lifecycle",
-     "at": "2026-11-28T14:22Z",
-     "text": "737edff6e5: explicit Idle, WaitingForFirstFrame, Receiving and TimedOut activity; source, request, connection, freshness and receive issue stay separate. Shared Mac Unity compile passed; DirectUsbVideoTests 10/10 cover lifecycle, stale toke"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:32Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Video Capture) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2684,
-   "name": "USB video diagnostics",
-   "done": "2026-12-03T08:32Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-local-frame",
-     "at": "2026-11-28T14:22Z",
-     "text": "737edff6e5 keeps receive/send USB issues on their own observations and gives receive an explicit activity. Unity compiled; DirectUsb 10/10, receive failure 3/3, VideoDiagnostics 98/98 passed. Remaining: verify simultaneous send/receive fail"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:32Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Video Capture) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2697,
-   "name": "Review Settings toggles for enabled intent awaiting runtime",
-   "done": "2026-12-03T08:32Z",
-   "goal": false,
-   "under": 409,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-local-frame",
-     "at": "2026-11-28T16:16Z",
-     "text": "e0ab000c93: reviewed 149 project ToggleIcon calls; added pending readiness to Altitude, peer Restream, Phone/Starlink GPS, raw GPS and WiFi Scanner reception. Unity compiled, GPS tests 10/10, actual Starlink waiting switch rendered yellow a"
-    },
-    {
-     "by": "mac",
-     "at": "2026-12-03T02:01Z",
-     "text": "675f9e5a8d on main. Settings > GPS reflects the existing publication state: yellow while no usable fix or while privacy withholds it, green when available. In isolated Mac Unity TestRun the real panel rendered yellow, turned green after a s"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:32Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Settings/GPS) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2698,
-   "name": "Video source selection follows the Want (Bootstrap SPEC",
-   "done": "2026-12-03T08:29Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [
-    "2026-12-03T01:52Z",
-    "2026-12-03T01:53Z",
-    "2026-12-03T01:53Z"
-   ],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Rows enable from the Want, not from the playing source",
-     "x": true
-    },
-    {
-     "t": "Selection writes the Want and returns; the video system switches the source",
-     "x": true
-    },
-    {
-     "t": "The playing source shows display only",
-     "x": true
-    }
-   ],
-   "notes": [
-    {
-     "by": "MSI",
-     "at": "2026-11-29T02:54Z",
-     "text": "4305989a0d adds Retry on a failed selected camera. MSI main-source Editor proved paused file to Test, live loopback H.264 RTSP to Test, RetryDelay showed Retry, retry of the same newly available RTSP URL streamed, and Stop retired the recei"
-    },
-    {
-     "by": "mac",
-     "at": "2026-12-03T01:53Z",
-     "text": "3749e04fa5 on main. Arrival/status changes on the same Video Source row keep the source-button press; changing the action still cancels its own press, and recycled rows cancel both. 166 Mac Unity source/camera tests passed. Prior Mac and MS"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:29Z",
-     "text": "Board review 2026-12-03: every step is ticked and the work is on main; the remaining Android, iPhone or Windows look is Verification, not a task."
     }
    ]
   },
@@ -6096,7 +4257,16 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [],
+   "held": [
+    {
+     "who": "GETAC_WORKER",
+     "since": "2026-12-04T08:05Z",
+     "noted": "2026-12-04T08:58Z",
+     "progress": 25,
+     "ticked": 0,
+     "total": 0
+    }
+   ],
    "steps": [],
    "notes": [
     {
@@ -6106,49 +4276,8 @@
     },
     {
      "by": "GETAC_WORKER",
-     "at": "2026-11-28T23:31Z",
-     "text": "Published eef1100bad, Performance Baseline/STARTUP.md. Diagnostic Windows Dev 896 built at 7995e789ea, with the new log confirmed in Prublyda.dll. At the same 16.8-second close point, two Getac starts showed windows in 10.05/6.98 s and exit"
-    }
-   ]
-  },
-  {
-   "n": 2728,
-   "name": "Exercise OBS live ingest and fix any H.264 or VP8 signaling failures after VideoFormat conversion",
-   "done": "2026-12-03T08:28Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [
-    "verify"
-   ],
-   "held": [],
-   "steps": [
-    {
-     "t": "Exercise a live OBS H.264 ingest and repair failures",
-     "x": false
-    },
-    {
-     "t": "Exercise VP8 when available and record device or encoder limits",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "codex-mac-obs-copy-start",
-     "at": "2026-11-29T08:01Z",
-     "text": "Actual OBS (Mac, x264) negotiated H.264 over authenticated local WHIP into the packaged helper. Fixed a late-publisher startup failure in 5bb234435c; two concurrent RTSP receivers each decoded 24 distinct frames while the helper reported St"
-    },
-    {
-     "by": "codex-mac-obs-source",
-     "at": "2026-11-29T17:12Z",
-     "text": "4c5f8fdb25 verified automatic authenticated OBS x264 ingest, preview, RTMP Restream and the five-second handoff in normal Mac Unity. Busy preserved an unrelated OBS output and Stop restored the settings. This OBS installation has no VP8 str"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:28Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Video/Processing) and the task closes."
+     "at": "2026-12-04T08:58Z",
+     "text": "Getac Test 910 reopen: map 3.59 s, ready 4.50 s, store open 6.65 s (85 ms job after 55935c89f69; was 79 s), first tile 9.46 s; close: window gone 4.52 s, exit 0 at 5.91 s. Store open to first tile is one frame: 145, 2.51 s, 'Unmeasured / sc"
     }
    ]
   },
@@ -6169,33 +4298,6 @@
      "by": "MSI",
      "at": "2026-11-29T03:57Z",
      "text": "MSI checked the Android Test delivery helper in source: 7 offline release/retention tests passed. The Android Test cleanup workflow is active on main, but GitHub shows no runs yet and the repository runner inventory exposes no runner labele"
-    }
-   ]
-  },
-  {
-   "n": 2736,
-   "name": "Verify simultaneous videos from one peer on two real devices",
-   "done": "2026-12-03T08:27Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [
-    "verify-only"
-   ],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-mac-multifeed-loopback",
-     "at": "2026-11-29T02:50Z",
-     "text": "Partial Mac evidence: 2395d5e423 decoded two native H.264 feeds and kept the second session flowing through first-feed Stop and replacement. 6b9fa1c7f1 checked a real GPU-encoded JPEG from the split queue through viewer decode and color aft"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:27Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Video) and the task closes."
     }
    ]
   },
@@ -6221,26 +4323,11 @@
      "by": "GETAC",
      "at": "2026-11-29T06:51Z",
      "text": "Code path read (Nov 29): OnApplicationQuit and OnBeforeOnDisable both publish via PublishShutdownTimings, SaveBeforeNativeTermination too; nothing filters Info logs in Players. The installed 898 close log that lacked the line was overwritte"
-    }
-   ]
-  },
-  {
-   "n": 2744,
-   "name": "Android background batch for one device pass on Getac with the Strong tablet (goal 2460)",
-   "done": "2026-12-03T08:27Z",
-   "goal": false,
-   "under": 2460,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
+    },
     {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:27Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Settings/View) and the task closes."
+     "by": "GETAC_WORKER",
+     "at": "2026-12-04T07:28Z",
+     "text": "Cause of the missing Close line: release players filter Log below Warning (StartupOwners.cs:28), so PublishShutdownTimings' Debug.Log never reached Player.log; confirmed on Getac 905 and 907 closes (window gone 3.8 s, exit within 4.7 s). d9"
     }
    ]
   },
@@ -6275,56 +4362,6 @@
    ]
   },
   {
-   "n": 2753,
-   "name": "Video startup",
-   "done": "2026-12-03T08:32Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-mac-video-launch",
-     "at": "2026-11-29T05:59Z",
-     "text": "Fix on main f91feb494e. Build 898 restored saved screen sharing and playback as live intent. The normal checkpoint loader now stops them without losing source identities or restream settings, and desktop OBS and Spout only open after playba"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:32Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Video Capture) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2758,
-   "name": "Windows Video Capture",
-   "done": "2026-12-03T08:32Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "MSI",
-     "at": "2026-11-29T08:33Z",
-     "text": "Code delivered on main at 25492b045a. Isolated Windows Unity VideoSourceSuggestionTests returned 109 passed including the Android picker and saved hardware identity regression. The native publisher declined its qualification receipt when th"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:32Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Video Capture) and the task closes."
-    }
-   ]
-  },
-  {
    "n": 2762,
    "name": "Transcode without crossing RAM",
    "done": "",
@@ -6341,156 +4378,6 @@
      "by": "codex-mac-vt-transcode",
      "at": "2026-11-29T12:06Z",
      "text": "702a31e549 on main. Mac Unity RTSP H.264 960x720 to OBS HEVC 640x360/24: decoder and encoder used VideoToolbox frames, 4:3 content occupied centered 480x360. Stock FFmpeg rejected the letterbox option and the same publication recovered via "
-    }
-   ]
-  },
-  {
-   "n": 2763,
-   "name": "Encode HEVC and AV1 where the machine and the service support them",
-   "done": "2026-12-03T08:32Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-mac-restream-codecs",
-     "at": "2026-11-29T11:24Z",
-     "text": "Mac qualified at 94ac7bb004 in ordinary Unity through the same Restream and Video Sources callbacks as UI. Bundled HEVC and configured SVT-AV1 each reached OBS through one Enhanced RTMP session, with countdown pixels followed by the late mo"
-    },
-    {
-     "by": "codex-mac-hevc-effect-switch",
-     "at": "2026-11-29T13:00Z",
-     "text": "Mac normal Unity + OBS at 72cb3b2427: toggling Contrast off/on/off retained 640\u00d7360 HEVC in Automatic, kept one camera pull, and returned to encoded copy. Bright test bars rose 9.7 luma levels and matched baseline after disabling. With Cont"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:32Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Video/Processing) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2764,
-   "name": "Restream bitrate follows the uplink",
-   "done": "2026-12-03T08:32Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-mac-cold-restream",
-     "at": "2026-11-29T15:29Z",
-     "text": "3d9bafba64 on main. Mac Unity + OBS: uncapped first-use SRT, 640\u00d7360 H.264 camera re-encoded as HEVC at 1 Mbit/s, both directly and with the five-second countdown. Same SRT session across handoff; independent receiver decoded 210 frames, la"
-    },
-    {
-     "by": "codex-mac-cold-rtmps",
-     "at": "2026-11-29T15:32Z",
-     "text": "Mac Unity + OBS verified 3d9bafba64 first-use RTMPS. 640\u00d7360 H.264 RTSP \u2192 VideoToolbox H.265 at 1 Mbit/s with a new local TLS destination, direct and five-second countdown. Both runs decoded 210 frames; final 30 unique; one publisher per ru"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:32Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Video/Processing) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2765,
-   "name": "Windows Station input Restream live check for c661253c19",
-   "done": "2026-12-03T08:27Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-mac-station-ingress",
-     "at": "2026-11-29T08:55Z",
-     "text": "Also verify 04fb963fbc on Windows: Station input clipboard buttons for RTMP address and OBS WHIP address/token, RTSP UDP media and automatic TCP fallback, and Windows Firewall on a LAN publisher. Mac native MediaMTX loopbacks and actual OBS"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:27Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Video/Processing) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2768,
-   "name": "Windows Restream latency qualification for 388991daa9",
-   "done": "2026-12-03T08:27Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:27Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Video/Processing) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2774,
-   "name": "Device qualification for Peer Video encoded-source warmup (9947c67797)",
-   "done": "2026-12-03T08:28Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:28Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Video/Processing) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2777,
-   "name": "Live encoder resize recovery for 42b824893e",
-   "done": "2026-12-03T08:28Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-mac-encoder-resize",
-     "at": "2026-11-29T12:54Z",
-     "text": "72cb3b2427 on main. Native can return a slot with an initialization error; the feed now checks the current encoder before confirming a resize. Unity 30/30 PeerVideoTransport tests. Mac VideoToolbox loopback with two RTP destinations and one"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:28Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Video/Processing) and the task closes."
     }
    ]
   },
@@ -6638,452 +4525,6 @@
    ]
   },
   {
-   "n": 2784,
-   "name": "EditMode All is red on Windows",
-   "done": "2026-12-03T08:33Z",
-   "goal": false,
-   "under": 2673,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_RELEASE",
-     "at": "2026-11-30T21:24Z",
-     "text": "Apple release 902, Unity 6000.6.10f1: full EditMode ran on iOS fcb0fd3b739d and macOS ec7c9b4568dc. Each had 9,725 passed, 52 failed, 36 skipped, with exactly the same 52 failing test names. XML and Editor logs under ~/Builds/logs/full-all-"
-    },
-    {
-     "by": "mac",
-     "at": "2026-12-03T05:58Z",
-     "text": "Fresh Mac batch on ca32300bb5: 9875 passed, 0 failed, 36 skipped. The same source run in the reused live TestRun Editor after Play gave 117 failures, led by peer transport fixtures. TestRun forces VPN unavailable even if a fixture supplies "
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:33Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (General) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2786,
-   "name": "MavChat navigation car jitters when zooming. Resolve its geographic position and screen scale from the same final camera and map origin.",
-   "done": "2026-12-03T08:32Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-mavchat-car",
-     "at": "2026-11-29T17:48Z",
-     "text": "3a9b568d99 pushed to main. Normal Mac Unity portrait MavChat, active fixture route. The car matched its anchor across 116 live zoom frames and three Cesium origin shifts, with no measured positional discrepancy and about 1.15e-7 relative sc"
-    },
-    {
-     "by": "mac",
-     "at": "2026-12-03T03:15Z",
-     "text": "Mac Unity EditMode on main 4842869445: all 37 NavigatorRoutePanelTests passed. MainUiRouteFocusKeepsTheCrosshairOutsideHiddenControls now resolves all ten authored CanvasGroups. Route focus also hides/restores input and adopts deferred tele"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:32Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Mav Chat) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2787,
-   "name": "MavChat portrait Post Store panel with bottom selectors",
-   "done": "2026-12-03T08:32Z",
-   "goal": false,
-   "under": 367,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-post-store-portrait",
-     "at": "2026-11-29T21:18Z",
-     "text": "e21c464db7 and 34d219e9cf pushed to main. MavChat Post Store uses the shared glass selector, full-width Inventory, and a bottom action row. Top Search puts catalog matches first and opens the selected item back in Post Store. 224 focused Ed"
-    },
-    {
-     "by": "codex-post-store-counts",
-     "at": "2026-11-30T06:16Z",
-     "text": "441cf52f49 pushed to main. Portrait Inventory shows item icon, name and Have/Need only. Either count opens the top minus/field/plus editor and puts the item name in the capsule. 196 EditMode tests passed. Mac Unity Play verified editing and"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:32Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Mav Chat) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2788,
-   "name": "Verify the Video Processing label and image with a live peer viewer",
-   "done": "2026-12-03T08:28Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [
-    "verify-only"
-   ],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:28Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Video/Processing) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2789,
-   "name": "Windows Editor TestRun loads Main UI with missing scripts and recurring null references after a clean import. Trace the scene or package references and verify fullscreen Video Source controls in a pla",
-   "done": "2026-12-03T08:32Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "GETAC",
-     "at": "2026-11-30T07:21Z",
-     "text": "Getac (not a clean import): every script GUID in Main UI.unity resolves; the only UI input module is Station_UIInputModule (an InputSystemUIInputModule) in Bootstrap.unity, and all its action references point at the Input System package's D"
-    },
-    {
-     "by": "mac",
-     "at": "2026-12-03T06:09Z",
-     "text": "Mac cold import ca32300bb5, Unity 6000.6.10f1: no Library reused; Bootstrap, Main UI and Video UI had zero missing scripts or relevant exceptions. Pointer, click and submit bound; missing-action control assigned defaults. Local H.264 advanc"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:32Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (General) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2790,
-   "name": "Verify the revised Video Source menu on MSI in Unity or the next Windows build. Check Ukrainian captions",
-   "done": "2026-12-03T08:28Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [
-    "verify-only"
-   ],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "MSI",
-     "at": "2026-11-30T08:19Z",
-     "text": "Verify main OBS, Spout and RTSP choices and downloads. For Emulated video check the selected Synthetic drone projects Google 3D video even with a draft and when zoomed out. Check Raw Image and deselection. Verify positioned photo hides its "
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:28Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Video Capture) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2792,
-   "name": "Verify on Getac Windows that a batch skips a GeoTIFF with a missing or changed original and completes the next valid file. Check the skipped input remains available for explicit retry.",
-   "done": "2026-12-03T08:28Z",
-   "goal": false,
-   "under": 2624,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [
-    "verify-only"
-   ],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "GETAC",
-     "at": "2026-11-30T10:28Z",
-     "text": "Windows EditMode on Getac (main 063a95000e, Unity 6000.6.10f1, station test identity): OrthophotoBakeStateTests and GeoTiffIntentPersistenceTests 89/89, including the new skipped-original cases. Left: the live batch on the Getac with two Ge"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:28Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Orthophoto) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2793,
-   "name": "Photos and 3D Models",
-   "done": "2026-12-03T08:28Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "mac",
-     "at": "2026-12-03T06:56Z",
-     "text": "Mac Unity 6000.6.10f1 on a02b47f093: the authored Photos rows for a disposable missing GeoTIFF and missing model both showed red labels and selected entries exposed Remove from list. Restoring a valid TIFF in the same frame as the stale Rem"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:28Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (3D Street View) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2797,
-   "name": "Pilot Side View on DJI RC Plus 2",
-   "done": "2026-12-03T08:28Z",
-   "goal": false,
-   "under": 364,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:28Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Drone-Control) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2798,
-   "name": "Fix blurred Offline imagery patches that sharpen only when zooming in on the Mac Editor",
-   "done": "2026-12-03T08:32Z",
-   "goal": false,
-   "under": 381,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_REBAKE",
-     "at": "2026-11-30T14:39Z",
-     "text": "94be8e7c79 pushed. At the same location the z17 tile was blurry while all four z18 tiles already held sharp pixels in SQLite without sync records. Parent rebuild reads those sources and stops saving enlarged child tiles. Same-zoom rebake vi"
-    },
-    {
-     "by": "CODEX_MAC_PLANET",
-     "at": "2026-11-30T14:43Z",
-     "text": "Android 899 reproduced per quiz. BUILD_HISTORY.md pins it to 2173ecd2dc, which predates 94be8e7c79. Low quality now also skips relief-blur dependencies and shader binding (2e3c674e2b). Mac Unity: 101 passed, two existing focus shader failur"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:32Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Map/Planet) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2801,
-   "name": "Signal Calibration over VPN (Video Restreaming SPEC",
-   "done": "2026-12-03T08:28Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:28Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Video/Processing) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2802,
-   "name": "Verify iPhone Lock Screen after d6278a2d82",
-   "done": "2026-12-03T08:24Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [
-    "verify-only"
-   ],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:24Z",
-     "text": "Closed in the board review 2026-12-03: the work is on main; what is left is looking at it, which is Verification, not a task. Check moved to Page_Checks (Notifications)."
-    }
-   ]
-  },
-  {
-   "n": 2804,
-   "name": "Android peer .181 build 899 repeatedly redraws the settled map at 5120\u00d73008 about 7.4 times/s. Verify which invalidation dominates and capture the reported interaction. Largest recent matched frames",
-   "done": "2026-12-03T08:33Z",
-   "goal": false,
-   "under": 381,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_FROZEN_CAP",
-     "at": "2026-11-30T17:24Z",
-     "text": "05ee2dcf7a caps double-resolution draws at one per second and shows the latest reason beside the compass. Mac Unity: 37 tests passed. Under repeated layer invalidations live intervals were 1.09, 1.01 and 1.12 s; visible reason was Layer:Ver"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:33Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Map/Planet) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2806,
-   "name": "Verify received drone video processing on a live peer after 1349995a78. Open a remote drone from Suggestions",
-   "done": "2026-12-03T08:28Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [
-    "verify-only"
-   ],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:28Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Video/Processing) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2807,
-   "name": "Verify reconstruction review after 47ad125f09 in a moving recorded flight. Compare Colour",
-   "done": "2026-12-03T08:28Z",
-   "goal": false,
-   "under": 1693,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [
-    "verify-only"
-   ],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_RECON_REVIEW",
-     "at": "2026-11-30T22:26Z",
-     "text": "Published a16c660f88 on main after rebasing onto 41fb63cac0. Mac Unity compiled. Focused EditMode: 142 passed, 3 skipped, one existing RepeatedRegisteredShutterOwnsOneCameraAcrossEvidenceAndEviction failure matches build 902 exactly (4.0 in"
-    },
-    {
-     "by": "mac",
-     "at": "2026-12-03T01:30Z",
-     "text": "Mac Unity replayed Kenilworth with the real 504x266 Depth Anything model. Pilot rendered Colour and Sky and Depth on the same six Pano360 slots. Seek 44\u2192109\u219246 selected exact shutters; frame 45 used the interpolated 44/46 camera. Anchored f"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:28Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Video Processing) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2808,
-   "name": "Verify WireGuard failure notice and Retry on a device with active Tailscale after 5daaa58e1f. Check built-in WireGuard shows Tailscale as present on failed start",
-   "done": "2026-12-03T08:28Z",
-   "goal": false,
-   "under": 371,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [
-    "verify-only"
-   ],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_WIREGUARD_RETRY",
-     "at": "2026-12-01T09:20Z",
-     "text": "Published 5ac9fba44f on main. Mac Unity passed all 29 WireGuard, Tunnel and notification prefab tests. Retry stays available once Tailscale disconnects. This Mac had no active Tailscale interface, so the real conflict and recovery still nee"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:28Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (VPN Network) and the task closes."
-    }
-   ]
-  },
-  {
-   "n": 2809,
-   "name": "Verify QGroundControl forwarding into MAV Control Listening Only after 812d063e79. On a station with QGroundControl and a bench or simulated MAVLink feed",
-   "done": "2026-12-03T08:28Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [
-    "verify-only"
-   ],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_QGC",
-     "at": "2026-12-01T09:36Z",
-     "text": "Mac Unity: all 7 CompanionModeTests passed on 812d063e79. The local listener defaults to 127.0.0.1:14555 and uses the editable port, independent of the Mission Planner WebSocket probe. Listening Only now shows the actual destination with QG"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:28Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Settings) and the task closes."
-    }
-   ]
-  },
-  {
    "n": 2811,
    "name": "Compare MAV Control startup with an already playing SCS camera stream. With the real vehicle idle",
    "done": "",
@@ -7104,26 +4545,6 @@
    ]
   },
   {
-   "n": 2812,
-   "name": "Offline imagery remains available after switching from Google Maps on Windows. Repeated source switches and restart preserve the current Web Mercator index",
-   "done": "2026-12-03T08:28Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:28Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Web Mercator) and the task closes."
-    }
-   ]
-  },
-  {
    "n": 2813,
    "name": "MAV Control Android and Windows Test updates need a separate offer for the Brigade 68 KSP Map Remote Sensors Tester Group Config. It shares both Brigade 68 catalog slots and package filenames with the",
    "done": "",
@@ -7140,44 +4561,6 @@
      "by": "codex",
      "at": "2026-12-02T00:37Z",
      "text": "Build 902 KSP Map Remote Sensors APK and installer are verified in the existing Brigade 68 Android/Test and Windows/Test folders under distinct filenames. The standard 902 packages remain the live Cloud offers. A separate KSP offer still ne"
-    }
-   ]
-  },
-  {
-   "n": 2815,
-   "name": "Pilot view of a retransmitted drone shows no video on the latest iPhone build",
-   "done": "2026-12-03T08:33Z",
-   "goal": false,
-   "under": 431,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Prepared: Copilot SPEC states the expected behaviour",
-     "x": true
-    },
-    {
-     "t": "Find why Pilot view gets no picture from the retransmitted frame on iPhone (Singleton_Controller.UpdatePilotVideoFrame, display frame request for a retransmitted drone, Pilot video surface). Not the C",
-     "x": false
-    },
-    {
-     "t": "Fix, bump Need for verify",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "mac",
-     "at": "2026-12-03T00:35Z",
-     "text": "a0bb50207f on main. iOS 904 includes the earlier peer-frame routing patch 1791172549. Found and reproduced a separate cause of Pilot blanking: its local five-to-eight-second fade hid a peer frame still eligible for Fullscreen. Pilot now fol"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:33Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Pilot View) and the task closes."
     }
    ]
   },
@@ -7211,39 +4594,19 @@
    ],
    "notes": [
     {
-     "by": "mac",
-     "at": "2026-12-03T02:07Z",
-     "text": "d2407c59b0 on main. Offline SQLite open now validates one ready reader and opens others on demand; concurrent reads still reach all eight seats. 30 warm-cache fixture opens per version: median reader setup 1.03 to 0.16 ms, total store open "
-    },
-    {
      "by": "MAC_UI_CODEX",
      "at": "2026-12-04T02:55Z",
      "text": "Paired iPad is reachable and has 909 installed. CoreDevice showed MAV Control already running; session left untouched. This did not measure cold startup. The reported iPhone remains unavailable."
     },
     {
      "by": "CODEX_MAC_INIT_907",
-     "at": "2026-12-04T05:57Z",
-     "text": "Main e404f62e1e starts offline preparation with core map owners, opens committed imagery before optional terrain, drops the startup shard sweep, and validates current roots without the rewrite lock. [MapStartup] logs first textured camera c"
-    }
-   ]
-  },
-  {
-   "n": 2817,
-   "name": "iPad device check",
-   "done": "2026-12-03T08:28Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
+     "at": "2026-12-04T07:00Z",
+     "text": "Getac build 910 boot 899 measured first textured camera at 7.644 s, Map scene at 3.838 s, SQLite open 85.1 ms, and optional terrain still preparing. Build 907 baseline was first tile at 84 s, SQLite open 79.268 s on the 7.3 GB map. Pushed 8"
+    },
     {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:28Z",
-     "text": "Board review 2026-12-03: the work is on main. What is left is looking at it, which is Verification, so the check moved to Page_Checks (Evacuation Routes) and the task closes."
+     "by": "GETAC_WORKER",
+     "at": "2026-12-04T08:59Z",
+     "text": "Windows cause found on Getac: every tile store open ran a full scan of tiles (DELETE ... tombstone=2, since 10bda1c99ee), 79 s on a 7.3 GB map, so the map showed terrain with no imagery until 84 s. Fixed in 55935c89f69 (Test 910: open 85 ms"
     }
    ]
   },
@@ -7268,47 +4631,6 @@
    ]
   },
   {
-   "n": 2828,
-   "name": "Populate the startup Peers list from current participants observations",
-   "done": "2026-12-03T08:33Z",
-   "goal": false,
-   "under": 2172,
-   "ticks": [
-    "2026-12-03T06:47Z",
-    "2026-12-03T06:49Z"
-   ],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Trace the participants and native handoff paths",
-     "x": true
-    },
-    {
-     "t": "Show fresh participant sightings while preserving direct reachability and expiry",
-     "x": true
-    },
-    {
-     "t": "Verify startup counts, replay expiry and resume in Unity and on devices",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "mac",
-     "at": "2026-12-03T06:49Z",
-     "text": "a02b47f093 on main. SyncVPNDevices carries optional fresh direct sightings, shown in the peer list/count for 30 s from the reporter's receipt. Inferred sightings give no reachability and are not relayed. The last-close roster hold now begin"
-    },
-    {
-     "by": "cloud-review",
-     "at": "2026-12-03T08:33Z",
-     "text": "Board review 2026-12-03: the work is on main; what remains is a device or Editor look, which is Verification, so the check moved to Page_Checks (Chat/Peers) and the task closes."
-    }
-   ]
-  },
-  {
    "n": 2829,
    "name": "Getac Windows update from Brigade 68 Test 900 to 902 awaits Windows administrator approval. After approval",
    "done": "",
@@ -7321,26 +4643,6 @@
    "held": [],
    "steps": [],
    "notes": []
-  },
-  {
-   "n": 2830,
-   "name": "Show sharing symbols at the start of Situation Entities and Create Marker Suggestions",
-   "done": "2026-12-03T09:11Z",
-   "goal": false,
-   "under": 407,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_UI",
-     "at": "2026-12-03T09:11Z",
-     "text": "Main f63f54ce5c adds leading shared/private symbols to Situation Entities creation and a leading Private symbol to Create Marker. Unity Suggestions EditMode: 22 passed. Device visuals unverified."
-    }
-   ]
   },
   {
    "n": 2831,
@@ -7515,7 +4817,7 @@
   {
    "n": 2839,
    "name": "Verify Linked Browser capture on the Mac Unity Editor after macOS Screen Recording grants access. Keep Emulated running",
-   "done": "",
+   "done": "2026-12-04T09:00Z",
    "goal": false,
    "under": 431,
    "ticks": [],
@@ -7531,6 +4833,11 @@
      "by": "MAC_UI_CODEX",
      "at": "2026-12-04T02:44Z",
      "text": "Dec 4 read-only check in Mac Unity 6000.6.10f1, process 61529: CoreGraphics still returns Screen Recording denied. Editor is in Edit mode. Live Emulated to Linked Browser handoff remains pending a grant that this Editor process can read."
+    },
+    {
+     "by": "CODEX_MAC_GPS",
+     "at": "2026-12-04T09:00Z",
+     "text": "Unity 6000.6.10f1 CoreGraphics Screen Recording granted. Isolated live run with only local video stages enabled: Synthetic Emulated produced 1920x1080 before request; after selecting the real Linked Browser action, Video Sources reported ac"
     }
    ]
   },
@@ -7898,6 +5205,597 @@
     }
    ],
    "notes": []
+  },
+  {
+   "n": 2857,
+   "name": "Map labels after the blur",
+   "done": "2026-12-04T08:47Z",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "cloud-labels",
+     "at": "2026-12-04T06:35Z",
+     "text": "Scope widened: ALL map text draws at AfterBlurEvent, not only object labels; the backing quad is the second step. Quote (quiz, 2026-12-04): \"Ideally all texts would be drawn after the blur.\""
+    },
+    {
+     "by": "CODEX_MAC_GPS",
+     "at": "2026-12-04T08:47Z",
+     "text": "33c02e8116 pushed. Both map Shapes geometry commands route their text to one AfterBlurEvent command. Right-aligned names use measured TMP line bounds and one shared fade-to-left material sampling the graph-declared world blur. Unity 6000.6."
+    }
+   ]
+  },
+  {
+   "n": 2858,
+   "name": "Archive and paste import",
+   "done": "2026-12-04T07:54Z",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "CODEX_MAC_GPS",
+     "at": "2026-12-04T07:54Z",
+     "text": "91a4212d5d pushed to main. Unity Edit Mode 128/128 passed. Mac, Windows and Android managed compilation passed. Native desktop paste and Android tunnel acceptance are on Device Checklist."
+    }
+   ]
+  },
+  {
+   "n": 2859,
+   "name": "Verify Generate Mask in the Unity Map menu over a disposable offline test area. f80a99422f replaces the silent 64-chunk bounds refusal with selection from loaded imagery and a temporary failure notice",
+   "done": "2026-12-04T08:29Z",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [
+    "verify-only"
+   ],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "CODEX_MAC_GPS",
+     "at": "2026-12-04T08:29Z",
+     "text": "Unity 6000.6.10f1 Metal, disposable offline fixture at 0c23d1aa59. Invoked the authored Map > Generate Mask button event. 510 bounded zoom-17 candidates, 48 resident at zoom 17. Saw active outline grid, classified 87/87 inputs and completed"
+    }
+   ]
+  },
+  {
+   "n": 2860,
+   "name": "Phone check for MavChat GPS Route Recording. Start recording",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [
+    "verify-only"
+   ],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 2861,
+   "name": "On Android, a selected video delivers its first picture promptly and keeps playing through supported effects, Restream and accumulation. Device measurements show what reaches each output.",
+   "done": "",
+   "goal": true,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [
+    {
+     "t": "Measure first decoded picture and source changes on the connected tablet",
+     "x": false
+    },
+    {
+     "t": "Check effects and supported restream output against received pictures",
+     "x": false
+    },
+    {
+     "t": "Count retained and baked photos on a disposable input and record device limitations",
+     "x": false
+    }
+   ],
+   "notes": [
+    {
+     "by": "Codex-android-video",
+     "at": "2026-12-04T08:11Z",
+     "text": "Android 13 Strong P15000 Ultra: 540/540 correct H.264 decode frames across A/B/A, first pixels 518/127/87 ms. USB is absent. Prepared an offline Android player that changes source at frames 90 and 135 during playback. On Windows the identic"
+    }
+   ]
+  },
+  {
+   "n": 2862,
+   "name": "Android GPS recording recovery",
+   "done": "2026-12-04T07:46Z",
+   "goal": false,
+   "under": 0,
+   "ticks": [
+    "2026-12-04T07:45Z",
+    "2026-12-04T07:45Z",
+    "2026-12-04T07:46Z"
+   ],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [
+    {
+     "t": "Fix Android preview and manual point ordering",
+     "x": true
+    },
+    {
+     "t": "Verify native status contract and managed regression tests",
+     "x": true
+    },
+    {
+     "t": "Publish fix and record handset scenarios",
+     "x": true
+    }
+   ],
+   "notes": [
+    {
+     "by": "CODEX_MAC_GPS",
+     "at": "2026-12-04T07:46Z",
+     "text": "85cf34050b pushed to main. Unity 104/104, host Java journal 24 and recorder 62, Android C# compilation passed. Android save/reopen check recorded on Device Checklist."
+    }
+   ]
+  },
+  {
+   "n": 2863,
+   "name": "GPS",
+   "done": "2026-12-04T08:00Z",
+   "goal": false,
+   "under": 0,
+   "ticks": [
+    "2026-12-04T08:00Z",
+    "2026-12-04T08:00Z",
+    "2026-12-04T08:00Z"
+   ],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [
+    {
+     "t": "Unify the Stop action and verify captured publication is revoked",
+     "x": true
+    },
+    {
+     "t": "Run focused GPS regressions",
+     "x": true
+    },
+    {
+     "t": "Push the fix and record the Android check",
+     "x": true
+    }
+   ],
+   "notes": [
+    {
+     "by": "CODEX_MAC_GPS",
+     "at": "2026-12-04T08:00Z",
+     "text": "8bcb9d2ef1 on main. 67 focused Unity tests and Android managed compilation passed. Checklist retains the handset and receiving peer check."
+    }
+   ]
+  },
+  {
+   "n": 2864,
+   "name": "Android GPS foreground handoff",
+   "done": "2026-12-04T08:04Z",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "CODEX_MAC_GPS",
+     "at": "2026-12-04T08:04Z",
+     "text": "abf27b697e pushed. 68 focused Unity tests and Android managed compilation passed. The paired Android check of the first accepted native fix stays on the Device Checklist."
+    }
+   ]
+  },
+  {
+   "n": 2865,
+   "name": "Android Starlink-only GPS",
+   "done": "2026-12-04T08:10Z",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "CODEX_MAC_GPS",
+     "at": "2026-12-04T08:10Z",
+     "text": "04d9054107 on main. 69 Unity tests, Android managed and native Java compilation, and 13 targeted localhost service checks passed. The live Android Starlink and manual-position sender/receiver checks are on Device Checklist."
+    }
+   ]
+  },
+  {
+   "n": 2866,
+   "name": "Phone GPS recovery",
+   "done": "2026-12-04T08:16Z",
+   "goal": false,
+   "under": 0,
+   "ticks": [
+    "2026-12-04T08:15Z",
+    "2026-12-04T08:16Z",
+    "2026-12-04T08:16Z"
+   ],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [
+    {
+     "t": "Handle a stopped provider under the existing retry cadence",
+     "x": true
+    },
+    {
+     "t": "Verify source recovery and unchanged sharing intent",
+     "x": true
+    },
+    {
+     "t": "Push and record the Android permission recovery check",
+     "x": true
+    }
+   ],
+   "notes": [
+    {
+     "by": "CODEX_MAC_GPS",
+     "at": "2026-12-04T08:16Z",
+     "text": "5689243ee2 on main. 82 focused Unity tests and both Android and iOS managed compilation passed. Live Android Location recovery is on Device Checklist."
+    }
+   ]
+  },
+  {
+   "n": 2867,
+   "name": "Starlink GPS",
+   "done": "2026-12-04T08:17Z",
+   "goal": false,
+   "under": 0,
+   "ticks": [
+    "2026-12-04T08:16Z",
+    "2026-12-04T08:17Z",
+    "2026-12-04T08:17Z"
+   ],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [
+    {
+     "t": "Carry the reply receipt time into GPS selection",
+     "x": true
+    },
+    {
+     "t": "Test delayed consumption and cancellation",
+     "x": true
+    },
+    {
+     "t": "Push the fix and record the live check",
+     "x": true
+    }
+   ],
+   "notes": [
+    {
+     "by": "CODEX_MAC_GPS",
+     "at": "2026-12-04T08:17Z",
+     "text": "5689243ee2 on main. 82 focused Unity tests passed, including delayed receipt, cancellation and takeover by a fresh reply. Both mobile managed compilations passed. The connected-dish check is on Device Checklist."
+    }
+   ]
+  },
+  {
+   "n": 2868,
+   "name": "GPS source agreement",
+   "done": "2026-12-04T08:22Z",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "CODEX_MAC_GPS",
+     "at": "2026-12-04T08:22Z",
+     "text": "0c23d1aa59 pushed after rebase. 84 focused Unity tests and Android/iOS managed compilation passed, including GPS-fed disagreement and mark retention. The connected-dish source readout check is on Device Checklist."
+    }
+   ]
+  },
+  {
+   "n": 2869,
+   "name": "Spread the Want prefix to every user-intent value (toggles",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 2870,
+   "name": "Crosshair broadcast intent (TransmitCrosshairWhenNotExtended) is switched off by the idle timer (Network_Manager ExpireIdleCrosshairSharing)",
+   "done": "2026-12-04T08:41Z",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "cloud-intent-review",
+     "at": "2026-12-04T08:41Z",
+     "text": "quiz: context change and restart may switch actions off; recorded in UI SPEC"
+    }
+   ]
+  },
+  {
+   "n": 2871,
+   "name": "A restored checkpoint forces screen sharing and video capture intent off at load (Station_PersistantData",
+   "done": "2026-12-04T08:41Z",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "cloud-intent-review",
+     "at": "2026-12-04T08:41Z",
+     "text": "quiz: context change and restart may switch actions off; recorded in UI SPEC"
+    }
+   ]
+  },
+  {
+   "n": 2872,
+   "name": "Remote Synthetic drone toggle in the Positioning panel takes the inspected drone's Connected as its position (UI_MavTelemetry_PositioningPanel). Show the peer's request there",
+   "done": "2026-12-04T08:54Z",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "cloud-intent-review",
+     "at": "2026-12-04T08:54Z",
+     "text": "Replaced by the tasks below; Positioning tab now hidden for a selected peer"
+    }
+   ]
+  },
+  {
+   "n": 2873,
+   "name": "iPhone Navigation stalls after returning from Location settings during a recording. Read the iOS 910 crash feedback and remove synchronous journal and terrain work from Navigation replay.",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "CODEX_MAC_GPS",
+     "at": "2026-12-04T08:48Z",
+     "text": "6646e0b5a7 moves iPhone journal reads off the Navigation frame thread and stops per-fix terrain raycasts. 28603b7c07 adds the missing-permission reason while Phone GPS is selected. iOS native and managed compiles and an ordered 513-fix host"
+    }
+   ]
+  },
+  {
+   "n": 2874,
+   "name": "iPhone Route Recording",
+   "done": "2026-12-04T08:54Z",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "CODEX_MAC_GPS",
+     "at": "2026-12-04T08:54Z",
+     "text": "1a28bf6cfa on main. Previous iPhone journals use persisted cleanup receipts, including migration of the legacy single receipt. Failed retirement keeps its receipt and does not hide Record. iOS managed compile passed; 78/78 Unity Navigator P"
+    }
+   ]
+  },
+  {
+   "n": 2875,
+   "name": "Add a Peer video option to video sources",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 2876,
+   "name": "Peer status in Suggestions",
+   "done": "2026-12-04T09:26Z",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "CODEX_MAC_GPS",
+     "at": "2026-12-04T09:26Z",
+     "text": "dfcf3f73e2 on main. Telemetry Video Source, Restream and Status stay local. The selected remote peer retains its status picker in Suggestions and hides the local Positioning tab. 77 focused Unity Edit Mode tests passed, including local tab "
+    }
+   ]
+  },
+  {
+   "n": 2877,
+   "name": "Server access packages (Server list on the Servers page",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 2878,
+   "name": "Safeguard UA login (Safeguard SPEC 'The client secret is not in the source')",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 2879,
+   "name": "Hetzner token on the Deploy page (Routing Server SPEC compromise 7)",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 2880,
+   "name": "Collapse self-intersecting GPS noise loops in saved recordings only when all intervening fixes stay within 100 m of the crossing.",
+   "done": "2026-12-04T09:19Z",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "CODEX_MAC_GPS",
+     "at": "2026-12-04T09:19Z",
+     "text": "Pushed 8d4158961d. On save, collapse self-crossing automatic GPS runs only when every original fix stays within 100 m of the crossing. Manual points and recording gaps preserved. 85 Unity Edit Mode tests passed, including 90 m, 110 m, date "
+    }
+   ]
+  },
+  {
+   "n": 2881,
+   "name": "iPhone route recording respects Phone GPS off while retaining existing route journal fixes for replay and save",
+   "done": "2026-12-04T09:31Z",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "CODEX_MAC_GPS",
+     "at": "2026-12-04T09:31Z",
+     "text": "f6efdded84 on main. The iPhone recording lease and Phone GPS capture demand are separate, so toggling the source leaves the journal and replay cursor intact. Native iOS SDK compile and three host checks (replay, Pause/Save, journal) passed."
+    }
+   ]
+  },
+  {
+   "n": 2882,
+   "name": "iPhone background position sharing respects Phone GPS Off. Gate native phone acquisition and retire any cached phone fix when the source is disabled while retaining the authorized sharing audience and",
+   "done": "",
+   "goal": false,
+   "under": 383,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [
+    {
+     "who": "CODEX_MAC_GPS",
+     "since": "2026-12-04T09:32Z",
+     "noted": "",
+     "progress": 0,
+     "ticked": 0,
+     "total": 0
+    }
+   ],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 2883,
+   "name": "Replace remaining PlayerPrefs with Persistent Data",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
   }
  ],
  "verify": [
@@ -8074,6 +5972,6 @@
    "since": "2026-12-03T17:28Z"
   }
  ],
- "source_revision": "85a61e40dbfa99bf6292b4a4f14f489a56d723c3",
- "board_revision": "23b4d26b495a9bb84eaf006c9620f1fe5ae470e7"
+ "source_revision": "f6efdded84266682a93a0e67d8e39018945d6c5c",
+ "board_revision": "9c4251f4d1cf6f276d73d5545c582640f1005b3a"
 }
