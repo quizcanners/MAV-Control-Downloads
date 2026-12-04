@@ -7222,8 +7222,8 @@
     },
     {
      "by": "CODEX_MAC_INIT_907",
-     "at": "2026-12-04T05:52Z",
-     "text": "Getac Brig68 Windows Test 907 trace still needed (#2618). Main f3f4286a94 admits committed imagery while optional terrain prepares, removes the open-time SQLite shard sweep, and logs the first completed textured camera with tile, index and "
+     "at": "2026-12-04T05:57Z",
+     "text": "Main e404f62e1e starts offline preparation with core map owners, opens committed imagery before optional terrain, drops the startup shard sweep, and validates current roots without the rewrite lock. [MapStartup] logs first textured camera c"
     }
    ]
   },
@@ -7838,7 +7838,16 @@
    "parked": false,
    "flags": [],
    "held": [],
-   "steps": [],
+   "steps": [
+    {
+     "t": "Hello carries the build-key proof",
+     "x": false
+    },
+    {
+     "t": "Server keeps a verifier for each build of the last two months and drops older ones",
+     "x": false
+    }
+   ],
    "notes": []
   },
   {
@@ -7853,6 +7862,41 @@
    "flags": [],
    "held": [],
    "steps": [],
+   "notes": []
+  },
+  {
+   "n": 2856,
+   "name": "Every Tester Group gets its own automatic update build, and a user holding a key for an older kept build can still update",
+   "done": "",
+   "goal": true,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [
+    {
+     "t": "Build and seal one package per Tester Group in the nightly run, each with its own key",
+     "x": false
+    },
+    {
+     "t": "Upload each group's sealed package to its Drive folder for the group's admin",
+     "x": false
+    },
+    {
+     "t": "Keep the last 3 builds per group and platform in the catalog and on the host, prune older",
+     "x": false
+    },
+    {
+     "t": "App picks the newest build whose key the device holds, not the newest build",
+     "x": false
+    },
+    {
+     "t": "Server lowest-accepted-build cutoff never cuts a kept build (tasks 2853-2855)",
+     "x": false
+    }
+   ],
    "notes": []
   }
  ],
@@ -8030,6 +8074,6 @@
    "since": "2026-12-03T17:28Z"
   }
  ],
- "source_revision": "e404f62e1e0057d143b095eea3fb415e462c48c9",
- "board_revision": "16c2966da7a049b20c75b64c6b8351d94bc66a36"
+ "source_revision": "85a61e40dbfa99bf6292b4a4f14f489a56d723c3",
+ "board_revision": "0ba21f1c95cb7547af6c5960f9a63cfd5533bf68"
 }
