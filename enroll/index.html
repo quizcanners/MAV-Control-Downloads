@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Приєднатися до MAV Control / Join MAV Control</title>
+<style>
+:root{color-scheme:light dark}
+body{font:16px system-ui,sans-serif;max-width:34rem;margin:3rem auto;padding:0 1.25rem}
+a.action,button{display:inline-block;font:inherit;padding:.75rem 1rem;border:1px solid #1767b0;border-radius:.45rem}
+a.action{background:#1767b0;color:white;text-decoration:none}
+textarea{display:block;box-sizing:border-box;width:100%;min-height:5rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>MAV Control</h1>
+<p id="invalid" hidden>Недійсне запрошення. Попросіть адміністратора надіслати нове.<br>Invalid invitation. Ask your Admin for a new one.</p>
+<main id="actions" hidden>
+<p><a class="action" id="open">Відкрити MAV Control / Open MAV Control</a></p>
+<p>Введіть ім’я у застосунку та надішліть номер підтвердження адміністратору.<br>Enter your name in the app and send the confirmation number to your Admin.</p>
+<h2>Ще не встановлено? / App not installed?</h2>
+<div id="apple" hidden>
+<p><a class="action" id="install" target="_blank" rel="noopener noreferrer" hidden>Встановити через TestFlight / Install through TestFlight</a></p>
+<p id="need-invite">Встановіть MAV Control через своє запрошення TestFlight.<br>Install MAV Control using your TestFlight invitation.</p>
+</div>
+<p id="other" hidden>Отримайте сумісну збірку від адміністратора.<br>Get the compatible build from your Admin.</p>
+<p>Після встановлення поверніться сюди й відкрийте MAV Control.<br>After installation, return here and open MAV Control.</p>
+<button type="button" id="copy">Копіювати запрошення / Copy invitation</button>
+<textarea id="manual" aria-label="MAV Control invitation" readonly hidden></textarea>
+<p id="status" role="status"></p>
+</main>
+<script type="module" src="page.mjs"></script>
+</body>
+</html>
