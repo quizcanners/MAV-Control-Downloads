@@ -4827,26 +4827,6 @@
    "notes": []
   },
   {
-   "n": 2898,
-   "name": "Navigator uses one accepted GPS position for Focus",
-   "done": "2026-12-04T11:30Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T11:30Z",
-     "text": "4b5816bf09 on main. Navigator uses the accepted GPS position for Focus, route origin and guidance. Restored manual fixes retain Manual, stale phone samples cannot substitute it, and a newer accepted fix takes over an implicit origin. 224 Ma"
-    }
-   ]
-  },
-  {
    "n": 2899,
    "name": "MavChat foreground route recording accepts fresh Phone GPS and explicit manual points. Keep old",
    "done": "2026-12-04T11:37Z",
@@ -6929,7 +6909,7 @@
    "name": "Closed desktop app receives nothing",
    "done": "",
    "goal": false,
-   "under": 0,
+   "under": 2172,
    "ticks": [],
    "priority": "normal",
    "parked": false,
@@ -7148,5 +7128,5 @@
   }
  ],
  "source_revision": "6ec345d535155587bfbdd363df2a21604b3b507a",
- "board_revision": "d53ea17d8f8aa919e16457c243f4533a9b414485"
+ "board_revision": "d79ce7cecd859e146cb7831173ec1645e619d18b"
 }
