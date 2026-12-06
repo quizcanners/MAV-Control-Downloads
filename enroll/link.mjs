@@ -29,13 +29,3 @@ export function readInvitation(fragment) {
 export function appLink(invite) {
   return 'mavcontrol://enroll#invite=' + encodeURIComponent(invite);
 }
-
-export function testFlightLink(catalog) {
-  if (!Array.isArray(catalog?.ios)) return null;
-  const candidates = catalog.ios.filter(release => release.division === 'Universal'
-    && Number.isSafeInteger(release.version)
-    && typeof release.url === 'string'
-    && /^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]{8}$/.test(release.url));
-  candidates.sort((a, b) => b.version - a.version);
-  return candidates[0]?.url ?? null;
-}
