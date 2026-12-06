@@ -3,9 +3,20 @@ const identityBytes = 96;
 const maximumEnvelopeBytes = identityBytes + 384;
 
 export function readInvitation(fragment) {
-  if (typeof fragment !== 'string' || !fragment.startsWith('#invite=') || fragment.length > 659 || fragment.includes('&'))
+  if (typeof fragment !== 'string' || !fragment.startsWith('#invite=') || fragment.length > 659 + 9 + 80 * 12)
     throw new Error('Invalid invitation');
-  const invite = decodeURIComponent(fragment.slice(8));
+  const [invitation, networkField, ...extra] = fragment.split('&');
+  if (invitation.length > 659 || extra.length || networkField !== undefined && !networkField.startsWith('network='))
+    throw new Error('Invalid invitation');
+  let network = null;
+  if (networkField !== undefined) {
+    const label = decodeURIComponent(networkField.slice(8));
+    if (label.length > 80 || /[<>\p{Cc}\p{Cf}\p{Cs}]/u.test(label) || !label.trim())
+      throw new Error('Invalid network name');
+    network = label.trim();
+  }
+
+  const invite = decodeURIComponent(invitation.slice(8));
   const token = invite.slice(prefix.length);
   if (!invite.startsWith(prefix) || !/^[A-Za-z0-9_-]+$/.test(token))
     throw new Error('Invalid invitation');
@@ -23,9 +34,10 @@ export function readInvitation(fragment) {
   if (address.href !== endpoint || address.protocol !== 'https:' || address.pathname !== '/enrollment'
       || address.username || address.password || endpoint.includes('?') || endpoint.includes('#'))
     throw new Error('Invalid invitation');
-  return invite;
+  return {invite, network};
 }
 
-export function appLink(invite) {
-  return 'mavcontrol://enroll#invite=' + encodeURIComponent(invite);
+export function appLink(invite, network) {
+  const link = 'mavcontrol://enroll#invite=' + encodeURIComponent(invite);
+  return network ? link + '&network=' + encodeURIComponent(network) : link;
 }
