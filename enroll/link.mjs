@@ -11,7 +11,7 @@ export function readInvitation(fragment) {
   let network = null;
   if (networkField !== undefined) {
     const label = decodeURIComponent(networkField.slice(8));
-    if (label.length > 80 || /[<>\p{Cc}\p{Cf}\p{Cs}]/u.test(label) || !label.trim())
+    if (label.length > 80 || /[<>\p{Cc}\p{Cf}]/u.test(label) || /[\uD800-\uDFFF]/.test(label) || !label.trim())
       throw new Error('Invalid network name');
     network = label.trim();
   }
