@@ -8,13 +8,7 @@ export function readInvitation(fragment) {
   const [invitation, networkField, ...extra] = fragment.split('&');
   if (invitation.length > 659 || extra.length || networkField !== undefined && !networkField.startsWith('network='))
     throw new Error('Invalid invitation');
-  let network = null;
-  if (networkField !== undefined) {
-    const label = decodeURIComponent(networkField.slice(8));
-    if (label.length > 80 || /[<>\p{Cc}\p{Cf}]/u.test(label) || /[\uD800-\uDFFF]/.test(label) || !label.trim())
-      throw new Error('Invalid network name');
-    network = label.trim();
-  }
+  const network = networkField === undefined ? null : readNetworkName(networkField.slice(8));
 
   const invite = decodeURIComponent(invitation.slice(8));
   const token = invite.slice(prefix.length);
@@ -37,6 +31,13 @@ export function readInvitation(fragment) {
   return {invite, network};
 }
 
+function readNetworkName(value) {
+  const label = decodeURIComponent(value);
+  if (label.length > 80 || /[<>\p{Cc}\p{Cf}]/u.test(label) || /[\uD800-\uDFFF]/.test(label) || !label.trim())
+    throw new Error('Invalid network name');
+  return label.trim();
+}
+
 export function appLink(invite, network) {
   const link = 'mavcontrol://enroll#invite=' + encodeURIComponent(invite);
   return network ? link + '&network=' + encodeURIComponent(network) : link;
@@ -44,16 +45,17 @@ export function appLink(invite, network) {
 
 export function readRootSetup(fragment) {
   if (typeof fragment !== 'string' || fragment.length > 1600) throw new Error('Invalid Root Admin invitation');
-  const match = /^#root=([A-Za-z0-9_-]{43})&invite=([^&]+)(?:&android=([^&]+))?$/.exec(fragment);
+  const match = /^#root=([A-Za-z0-9_-]{43})&invite=([^&]+)(?:&network=([^&]+))?(?:&android=([^&]+))?$/.exec(fragment);
   if (!match) throw new Error('Invalid Root Admin invitation');
   const token = atob(match[1].replace(/-/g, '+').replace(/_/g, '/'));
   if (token.length !== 32 || btoa(token).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_') !== match[1])
     throw new Error('Invalid Root Admin invitation');
   const {invite} = readInvitation('#invite=' + match[2]);
-  const installerFragment = match[3] && decodeURIComponent(match[3]);
+  const network = match[3] ? readNetworkName(match[3]) : null;
+  const installerFragment = match[4] && decodeURIComponent(match[4]);
   const androidInstaller = installerFragment?.startsWith('setup=root-admin&') && !/[#\r\n]/.test(installerFragment)
     ? 'https://prublyda.com/install/#' + installerFragment : null;
-  return { app: 'https://prublyda.com/enroll/#root=' + match[1] + '&invite=' + encodeURIComponent(invite), androidInstaller };
+  return { app: 'https://prublyda.com/enroll/#root=' + match[1] + '&invite=' + encodeURIComponent(invite), androidInstaller, network };
 }
 
 export function universalTestFlightLink(catalog) {
@@ -61,4 +63,12 @@ export function universalTestFlightLink(catalog) {
   const matching = catalog.ios.filter(row => row?.division === 'Universal' && Number.isSafeInteger(row.version)
     && row.version >= 927 && typeof row.url === 'string' && /^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]{8}$/.test(row.url));
   return matching.sort((a, b) => b.version - a.version)[0]?.url ?? null;
+}
+
+export function universalAndroidLink(catalog) {
+  if (catalog?.schema !== 1 || !Array.isArray(catalog.packages)) return null;
+  const releases = catalog.packages.filter(row => row?.division === 'Universal' && row.platform === 'android-arm64'
+    && Number.isSafeInteger(row.version) && row.version >= 927 && typeof row.url === 'string'
+    && /^https:\/\/github\.com\/quizcanners\/mav-control-downloads\/releases\/download\/[A-Za-z0-9._-]+\/[A-Za-z0-9._%-]+\.apk$/i.test(row.url));
+  return releases.sort((a, b) => b.version - a.version)[0]?.url ?? null;
 }

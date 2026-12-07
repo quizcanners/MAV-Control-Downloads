@@ -1,22 +1,23 @@
-import {readInvitation, appLink, readRootSetup, universalTestFlightLink} from './link.mjs';
+import {readInvitation, appLink, readRootSetup, universalAndroidLink, universalTestFlightLink} from './link.mjs';
 
 try {
   const open = document.getElementById('open');
+  let network, androidInstaller;
   if (location.hash.startsWith('#root=')) {
-    const {app, androidInstaller} = readRootSetup(location.hash);
-    const target = new URL(app);
-    if (location.origin === target.origin) {
-      open.href = 'https://install.prublyda.com/root-admin/' + target.hash;
-      open.textContent = 'Continue Root Admin setup';
-    } else {
-      open.href = target.href;
-      void showInstaller(androidInstaller);
-    }
+    const setup = readRootSetup(location.hash);
+    ({network, androidInstaller} = setup);
+    const target = new URL(setup.app);
+    open.href = location.origin === target.origin
+      ? 'https://install.prublyda.com/root-admin/' + location.hash
+      : target.href;
   } else {
-    const {invite, network} = readInvitation(location.hash);
-    open.href = appLink(invite, network);
+    const member = readInvitation(location.hash);
+    network = member.network;
+    open.href = appLink(member.invite, network);
   }
+  open.textContent = network ? `Join ${network}` : 'Join network';
   open.hidden = false;
+  void showInstaller(androidInstaller);
 } catch {
   document.getElementById('invalid').hidden = false;
 }
@@ -26,16 +27,23 @@ async function showInstaller(androidInstaller) {
   const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent)
     || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
   if (!android && !ios) return;
+
   try {
-    let url = androidInstaller;
-    if (ios) {
-      const response = await fetch('./catalog.json', {credentials: 'omit', referrerPolicy: 'no-referrer'});
-      if (!response.ok) return;
-      url = universalTestFlightLink(await response.json());
+    let url = android && androidInstaller;
+    if (!url) {
+      const catalogPath = location.hostname === 'install.prublyda.com' ? './catalog.json' : '/catalog.json';
+      const response = await fetch(catalogPath, {credentials: 'omit', referrerPolicy: 'no-referrer'});
+      if (response.ok) {
+        const catalog = await response.json();
+        url = ios ? universalTestFlightLink(catalog) : universalAndroidLink(catalog);
+      }
     }
-    if (!url) return;
-    const install = document.getElementById('install');
-    install.href = url;
-    install.hidden = false;
-  } catch { /* An installed app can still open the invitation. */ }
+    if (url) {
+      const install = document.getElementById('install');
+      install.href = url;
+      install.hidden = false;
+      return;
+    }
+  } catch { /* The invitation remains usable when the catalog cannot be checked. */ }
+  document.getElementById('downloadUnavailable').hidden = false;
 }
