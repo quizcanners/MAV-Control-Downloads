@@ -43,26 +43,22 @@ export function appLink(invite, network) {
 }
 
 export function readRootSetup(fragment) {
-  if (typeof fragment !== 'string' || fragment.length > 710) throw new Error('Invalid Root Admin invitation');
-  const match = /^#root=([A-Za-z0-9_-]{43})&invite=([^&]+)$/.exec(fragment);
+  if (typeof fragment !== 'string' || fragment.length > 1600) throw new Error('Invalid Root Admin invitation');
+  const match = /^#root=([A-Za-z0-9_-]{43})&invite=([^&]+)(?:&android=([^&]+))?$/.exec(fragment);
   if (!match) throw new Error('Invalid Root Admin invitation');
   const token = atob(match[1].replace(/-/g, '+').replace(/_/g, '/'));
   if (token.length !== 32 || btoa(token).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_') !== match[1])
     throw new Error('Invalid Root Admin invitation');
   const {invite} = readInvitation('#invite=' + match[2]);
-  return 'https://prublyda.com/enroll/#root=' + match[1] + '&invite=' + encodeURIComponent(invite);
+  const installerFragment = match[3] && decodeURIComponent(match[3]);
+  const androidInstaller = installerFragment?.startsWith('setup=root-admin&') && !/[#\r\n]/.test(installerFragment)
+    ? 'https://prublyda.com/install/#' + installerFragment : null;
+  return { app: 'https://prublyda.com/enroll/#root=' + match[1] + '&invite=' + encodeURIComponent(invite), androidInstaller };
 }
 
-// Release selection takes public catalog metadata only. The claim stays in the original tab's fragment.
-export function universalInstallLink(catalog, platform) {
-  if (catalog?.schema !== 1 || !['ios', 'android'].includes(platform)) return null;
-  const rows = platform === 'ios' ? catalog.ios : catalog.packages;
-  if (!Array.isArray(rows)) return null;
-  const source = platform === 'ios'
-    ? /^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]{8}$/
-    : /^https:\/\/github\.com\/quizcanners\/MAV-Control-Downloads\/releases\/download\/[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+\.apk$/i;
-  // Build 926 was shipped before Root Admin QR support.
-  const matching = rows.filter(row => row?.division === 'Universal' && Number.isSafeInteger(row.version) && row.version >= 927
-    && (platform === 'ios' || row.platform === 'android-arm64') && typeof row.url === 'string' && source.test(row.url));
+export function universalTestFlightLink(catalog) {
+  if (catalog?.schema !== 1 || !Array.isArray(catalog.ios)) return null;
+  const matching = catalog.ios.filter(row => row?.division === 'Universal' && Number.isSafeInteger(row.version)
+    && row.version >= 927 && typeof row.url === 'string' && /^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]{8}$/.test(row.url));
   return matching.sort((a, b) => b.version - a.version)[0]?.url ?? null;
 }

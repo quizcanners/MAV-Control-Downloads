@@ -1,15 +1,16 @@
-import {readInvitation, appLink, readRootSetup, universalInstallLink} from './link.mjs';
+import {readInvitation, appLink, readRootSetup, universalTestFlightLink} from './link.mjs';
 
 try {
   const open = document.getElementById('open');
   if (location.hash.startsWith('#root=')) {
-    const target = new URL(readRootSetup(location.hash));
+    const {app, androidInstaller} = readRootSetup(location.hash);
+    const target = new URL(app);
     if (location.origin === target.origin) {
       open.href = 'https://install.prublyda.com/root-admin/' + target.hash;
       open.textContent = 'Continue Root Admin setup';
     } else {
       open.href = target.href;
-      void showInstaller();
+      void showInstaller(androidInstaller);
     }
   } else {
     const {invite, network} = readInvitation(location.hash);
@@ -20,14 +21,18 @@ try {
   document.getElementById('invalid').hidden = false;
 }
 
-async function showInstaller() {
-  const platform = /Android/i.test(navigator.userAgent) ? 'android'
-    : /iPhone|iPad|iPod/i.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1 ? 'ios' : null;
-  if (!platform) return;
+async function showInstaller(androidInstaller) {
+  const android = /Android/i.test(navigator.userAgent);
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+    || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  if (!android && !ios) return;
   try {
-    const response = await fetch('./catalog.json', {credentials: 'omit', referrerPolicy: 'no-referrer'});
-    if (!response.ok) return;
-    const url = universalInstallLink(await response.json(), platform);
+    let url = androidInstaller;
+    if (ios) {
+      const response = await fetch('./catalog.json', {credentials: 'omit', referrerPolicy: 'no-referrer'});
+      if (!response.ok) return;
+      url = universalTestFlightLink(await response.json());
+    }
     if (!url) return;
     const install = document.getElementById('install');
     install.href = url;

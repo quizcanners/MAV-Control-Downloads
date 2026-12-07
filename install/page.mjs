@@ -26,15 +26,19 @@ try {
   const entry = readHandoff(location.hash), name = node('name'), open = node('open');
   const supported = compatible(entry.descriptor.platform, navigator.userAgent);
   const label = entry.descriptor.platform === 'android-arm64' ? 'Android ARM64' : 'Windows x64';
-  node('inviter').textContent = 'Запрошує / Invited by: ' + entry.inviter;
+  if (entry.installOnly) {
+    node('inviter').hidden = true;
+    for (const element of [node('nameLabel'), name, node('nameIssue'), open.parentElement, node('joinHelp')]) element.hidden = true;
+    node('resume').textContent = 'Після встановлення поверніться до запрошення Root Admin. / After installing, return to the Root Admin invitation.';
+  } else node('inviter').textContent = 'Запрошує / Invited by: ' + entry.inviter;
   node('package').textContent = label + ' · ' + entry.descriptor.division + ' · ' + entry.descriptor.channel + ' · ' + entry.descriptor.version;
   node('journey').hidden = false;
   if (!supported) node('platformIssue').textContent = 'Інсталятор призначений для ' + label + '. Відкрийте цю сторінку на тому пристрої. / This installer requires ' + label + '. Open this page on that device.';
   name.value = entry.name;
   function refresh() {
-    const value = name.value.trim(), okay = validName(value);
+    const value = name.value.trim(), okay = entry.installOnly || validName(value);
     open.setAttribute('aria-disabled', String(!okay));
-    if (okay) open.href = appLink(entry, value); else open.removeAttribute('href');
+    if (okay && !entry.installOnly) open.href = appLink(entry, value); else open.removeAttribute('href');
     history.replaceState(null, '', location.pathname + handoffFragment(entry, value));
     node('nameIssue').textContent = okay ? '' : 'Введіть ім’я щонайменше з 5 символів / Enter a name of at least 5 characters';
     node('prepare').disabled = !okay || !supported || state === 'downloading' || state === 'cancelling';
@@ -48,7 +52,7 @@ try {
     node('status').textContent = 'Скасовуємо / Cancelling…';
   });
   node('prepare').addEventListener('click', () => {
-    if (!validName(name.value.trim()) || !supported || state === 'downloading' || state === 'cancelling') return;
+    if ((!entry.installOnly && !validName(name.value.trim())) || !supported || state === 'downloading' || state === 'cancelling') return;
     release(); state = 'downloading'; node('save').hidden = true; node('save').removeAttribute('href');
     node('cancel').hidden = false; node('cancel').disabled = false;
     node('status').textContent = 'Завантажуємо та перевіряємо / Downloading and verifying…'; refresh();

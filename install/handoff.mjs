@@ -1,6 +1,6 @@
 import {readInvitation, validName, openLink} from '../join/invitation.mjs';
 
-const fields = ['invite', 'name', 'build', 'platform', 'file', 'size', 'sha256'];
+const fields = ['invite', 'name', 'build', 'platform', 'file', 'size', 'sha256', 'setup'];
 const encoder = new TextEncoder();
 
 export function readHandoff(fragment) {
@@ -12,8 +12,11 @@ export function readHandoff(fragment) {
     if (equals < 1 || !fields.includes(field) || values.has(field)) throw Error('Invalid installation link');
     values.set(field, decodeURIComponent(pair.slice(equals + 1).replace(/\+/g, ' ')));
   }
-  for (const field of fields) if (field !== 'name' && !values.has(field)) throw Error('Incomplete installation link');
-  const entry = readInvitation('#invite=' + encodeURIComponent(values.get('invite'))
+  const installOnly = values.get('setup') === 'root-admin';
+  if (values.has('setup') && (!installOnly || values.has('invite') || values.has('name'))) throw Error('Invalid Root Admin installer');
+  for (const field of fields) if (field !== 'name' && field !== 'setup' && !(installOnly && field === 'invite')
+      && !values.has(field)) throw Error('Incomplete installation link');
+  const entry = installOnly ? {name: ''} : readInvitation('#invite=' + encodeURIComponent(values.get('invite'))
     + (values.has('name') ? '&name=' + encodeURIComponent(values.get('name')) : ''));
   const build = values.get('build');
   if (!build.startsWith('mavkey:1|')) throw Error('Invalid build identity');
@@ -33,12 +36,15 @@ export function readHandoff(fragment) {
       || !/^[a-fA-F0-9]{64}$/.test(sha256)) throw Error('Invalid installer identity');
   // Re-encoding is canonical and must retain the same small envelope, including Unicode names.
   if (encoder.encode(fragment).length > 4096) throw Error('Installation link exceeds its limit');
-  return {...entry, descriptor: {platform, filename, size: Number(sizeText), sha256: sha256.toLowerCase(),
+  if (installOnly && (parts[0] !== 'Universal' || Number(parts[2]) < 927 || platform !== 'android-arm64'))
+    throw Error('Root Admin setup requires a compatible Universal Android installer');
+  return {...entry, installOnly, descriptor: {platform, filename, size: Number(sizeText), sha256: sha256.toLowerCase(),
     division: parts[0], channel: parts[1], version: Number(parts[2]), source: parts[3]}, key, build};
 }
 
 export function handoffFragment(entry, name) {
-  const values = {invite: entry.invitation, ...(validName(name) ? {name} : {}), build: entry.build,
+  const invitation = entry.installOnly ? {setup: 'root-admin'} : {invite: entry.invitation, ...(validName(name) ? {name} : {})};
+  const values = {...invitation, build: entry.build,
     platform: entry.descriptor.platform, file: entry.descriptor.filename, size: String(entry.descriptor.size), sha256: entry.descriptor.sha256};
   const fragment = '#' + Object.entries(values).map(([key, value]) => key + '=' + encodeURIComponent(value)).join('&');
   readHandoff(fragment);
@@ -47,7 +53,7 @@ export function handoffFragment(entry, name) {
 
 export function appLink(entry, name) {
   // Package capability stays in the browser. The installed app receives only the existing named invitation.
-  return openLink(entry.invitation, name);
+  return entry.installOnly ? null : openLink(entry.invitation, name);
 }
 
 export function compatible(platform, userAgent) {
