@@ -211,7 +211,13 @@
      "x": false
     }
    ],
-   "notes": []
+   "notes": [
+    {
+     "by": "cloud-wireguard",
+     "at": "2026-12-05T14:55Z",
+     "text": "Legacy: Windows service tunnel in the SPEC section 1 of Network/WireGuard Only; it stays until the slot-less Windows tunnel is shown on a device. Belongs under goal 2997."
+    }
+   ]
   },
   {
    "n": 373,
@@ -870,11 +876,6 @@
    ],
    "notes": [
     {
-     "by": "CLAUDE_657",
-     "at": "2026-11-22T17:18Z",
-     "text": "Cause: Issue.Format (InvalidDataException on open: another format/map) fell to the generic line with the exception HResult -2146233087 shown as a code; TrueReason now answers Issue.Format with its own key, number only for SQLite errors (ec2"
-    },
-    {
      "by": "CODEX_WINDOWS_TILE_CLOSE",
      "at": "2026-11-25T08:47Z",
      "text": "Windows v879 Copy report: Ready map, NeedsRetry at attempt 0, job=Close, one 13,966-byte tile retained, zero SQLite failures. Main 77cd4f1abc reopens the same map after a late tile receipt. Unity compiled. Run TileAcceptedDuringCloseIsSaved"
@@ -883,6 +884,11 @@
      "by": "CLOUD_FABLE",
      "at": "2026-11-28T20:26Z",
      "text": "Code read: free space cannot raise this warning; only lifecycle Unavailable does (Status.cs:45), and nothing retries it by itself. Top theory for the Format screenshot: Editor and Player share Persistent Data, a newer build wrote store form"
+    },
+    {
+     "by": "GETAC_WORKER",
+     "at": "2026-12-07T01:46Z",
+     "text": "8af51990a8f: Unavailable now recovers by itself (retry after 15 s, doubling to 5 min, reset by a successful write; Format, NativeUnavailable and CodecUnavailable are not retried), and failed Retention upkeep no longer latches Unavailable (w"
     }
    ]
   },
@@ -1292,11 +1298,6 @@
    ],
    "notes": [
     {
-     "by": "CODEX_KENILWORTH_COMPARISON",
-     "at": "2026-11-27T22:30Z",
-     "text": "ecb384a506 recovers exact forecast evidence after a torn final JSONL row. On eight same-anchor and same-target admitted pairs, image-only median angle errors were 0.46 degrees for Optical Flow and 1.56 for bounded velocity; direction errors"
-    },
-    {
      "by": "CODEX_WINDOWS_3D",
      "at": "2026-11-28T20:04Z",
      "text": "Guided Agentic Stage 1 follows Coordination/Handoffs/3D_Model_Generation_Baseline.md. Kenilworth and Zurich repeated native depth identically. Zurich retained shutters 127/131/135/139 changed native focal length by 30.5\u201336.1% when context c"
@@ -1305,6 +1306,11 @@
      "by": "CODEX_MSI_BASELINE",
      "at": "2026-11-29T14:35Z",
      "text": "Published 8e93675fae. Fixed-shutter CPU Zurich: 8/4 refused at 16.4 s, 12/5 reached 24.8 s. Holding the lens lowered overlap error but worsened incoming-photo reprojection. Exact Kenilworth standalone D3D11 hashes matched without a watchdog"
+    },
+    {
+     "by": "codex-stitching",
+     "at": "2026-12-05T23:34Z",
+     "text": "Stitching on main 50ffa8d005 uses the preflight Synthetic drone Altitude to size the opening capture. Gimbal-guided Ground Fit levels without a heading jump near nadir. In the georeferenced Kenilworth control, automatic map-only placement w"
     }
    ]
   },
@@ -2292,8 +2298,8 @@
     },
     {
      "by": "GETAC_WORKER",
-     "at": "2026-11-28T19:31Z",
-     "text": "87fdae50e1 on main. The four receive types now live in Mavlink.Telemetry (Peer, Replay, Inbox and Capacity) and keep their existing Main assembly. Moved bodies match after renaming and indentation; callers and the receive SPEC point to the "
+     "at": "2026-12-05T23:26Z",
+     "text": "d623acf8813 Build.Secrets, d3a2bd05ad3 Peer.BlindSpots (both headless green). Blocked as planned, checked 2026-12-06: EncryptionManager -> Encryption needs a design, Planet.Encryption already exists as a static class in the separate MavCont"
     }
    ]
   },
@@ -2427,11 +2433,6 @@
    "steps": [],
    "notes": [
     {
-     "by": "GETAC_WORKER",
-     "at": "2026-11-28T22:03Z",
-     "text": "b98e6905ee on main records the Getac Test video SharedUI check. Cadence edit/restore reached Ready in 39.66/40.38 s. Both reused Main C# and paid 11 s Main IL post-processing. Four EditMode cases passed. Two 640x360 frames from the Test men"
-    },
-    {
      "by": "MSI",
      "at": "2026-11-29T03:10Z",
      "text": "MSI 84ef82ad0c: two warm Plays each, D3D11 TestRun. Native entry 9.503/11.857 s with reload vs 0.171/0.143 s without; Bootstrap Ready observed 11.649/14.487 vs 5.307/0.916 s. All four reopened 24 saved mask chunks and rendered raised roofs."
@@ -2440,6 +2441,11 @@
      "by": "mac",
      "at": "2026-12-03T05:44Z",
      "text": "19682ed94e on main resets Board polling and mouse/touch activity at Play startup. Mac Unity TestRun reproduced all six stale values twice with Domain Reload off, then cleared them on both repeat entries after the fix. Bootstrap Ready 0.619/"
+    },
+    {
+     "by": "GETAC_WORKER",
+     "at": "2026-12-07T03:14Z",
+     "text": "e110b3d6389 (folded 2643): Assets/_PROJECT/csc.rsp -skipanalyzers+ reaches Prublyda only. Main's diagnostic analyzers are Unity.Analyzers.Common and LongLiving; generators still run. Getac matched comment edit/restore: Main C# 29.0/29.8 s v"
     }
    ]
   },
@@ -2912,14 +2918,14 @@
    "steps": [],
    "notes": [
     {
-     "by": "GETAC_WORKER",
-     "at": "2026-11-28T13:02Z",
-     "text": "Quiz clarified Nov 28 that StarBoard taps fail on options under Menu > Settings in the Windows Development Player; the map itself was not the problem. The physical mouse opened options in the earlier control. After the active bake, use exis"
-    },
-    {
      "by": "CLOUD_FABLE",
      "at": "2026-11-28T20:26Z",
      "text": "Code read: Settings is IMGUI and only reads mouse events; Unity UI reads the Touchscreen directly. No project code feeds touch to IMGUI, so the tap either never reaches OnGUI as a mouse event, or its mouse-down arrives at the old cursor pos"
+    },
+    {
+     "by": "GETAC_WORKER",
+     "at": "2026-12-07T00:07Z",
+     "text": "cb328cd0eb6: SettingsInspectorGui.TouchTaps covers theories 1-4 without a trace: TouchDown/Up/Move become mouse edges; a mouse edge during or 0.25 s after a touch takes the Touchscreen position; a tap (within the scroll slop) with no IMGUI "
     }
    ]
   },
@@ -3037,26 +3043,6 @@
    "held": [],
    "steps": [],
    "notes": []
-  },
-  {
-   "n": 2488,
-   "name": "Encryption rekey only when something was sealed",
-   "done": "2026-12-04T20:21Z",
-   "goal": false,
-   "under": 429,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "legacy-review",
-     "at": "2026-12-04T20:19Z",
-     "text": "LEGACY 2026-12-04, for GETAC_WORKER: quiz dropped our own encryption and handshake (WireGuard alone). Stop work here, close this task with --done and drop the rekey change."
-    }
-   ]
   },
   {
    "n": 2490,
@@ -3672,8 +3658,8 @@
     },
     {
      "by": "GETAC_WORKER",
-     "at": "2026-12-04T10:29Z",
-     "text": "115754c5e1c: saved tombstones are no longer requeued for file cleanup at load and on index page reads; on 910 that queue (cleanup_exact_tiles 3074) held parent rebuilds ~2 min after every launch. Incoming tombstones still queued once. Clean"
+     "at": "2026-12-07T00:52Z",
+     "text": "f80ac4043cb kept source shard readers open (plan 70-230 ms, was 900-1400; parents ~21/s from ~3.5/s). 6e51dac0582: streaming index checkpoints every 4 s or 512 records instead of 1 s/128, since each stops parent composes until the tile queu"
     }
    ]
   },
@@ -3718,8 +3704,8 @@
     },
     {
      "by": "GETAC_WORKER",
-     "at": "2026-12-04T09:27Z",
-     "text": "Getac 2026-12-04: no MAV Control crash recorded since Nov 28 (WER ReportArchive/Queue and Application event 1000 checked; last AppCrash 2026-11-28 19:19). Installed Test 910 (55935c89f69) contains 6fe70229dc (DropTarget releases IDataObject"
+     "at": "2026-12-07T04:31Z",
+     "text": "Getac 2026-12-04: no MAV Control crash recorded since Nov 28; installed Test 910 (55935c89f69) contains 6fe70229dc (IDataObject released on the main thread, WER NO_UI). 2026-12-07: Computer Use is approved, but it grants File Explorer at cl"
     }
    ]
   },
@@ -3822,8 +3808,8 @@
     },
     {
      "by": "GETAC_WORKER",
-     "at": "2026-12-05T09:19Z",
-     "text": "Moved to catalog run methods (2026-12-04..05, 27256ebbf44..9bfbd1db91a): issues/server/checklist, agent, geotiff/fixtures, dji, logistics, network.discovery, camera, performance, app/power/usb, autel/controllers/sdc, vpn.geometry/situation,"
+     "at": "2026-12-05T18:42Z",
+     "text": "Through b6c355539c5: every runtime catalog entry now carries its run; RunCommand dispatches from the catalog and the old chain only answers ping. Table commands and debug controls (synthetic./performance./system./workflow./cfg./systems.stat"
     }
    ]
   },
@@ -3847,48 +3833,8 @@
     },
     {
      "by": "GETAC_WORKER",
-     "at": "2026-11-28T22:11Z",
-     "text": "9864dad8aa on main removes unused Record Vault loose-file import methods and the Logistics host stub. SQLite-only reads documented. Unity 6000.6.10f1 compiled; Record Vault 4/4, Logistics 4/4, Chat icons 22/22, OSM 8/8. Offline Logistics ho"
-    }
-   ]
-  },
-  {
-   "n": 2663,
-   "name": "Raspberry Pi WiFi scanner",
-   "done": "2026-12-04T12:21Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "cloud-intent",
-     "at": "2026-11-28T16:01Z",
-     "text": "Follow Bootstrap SPEC, Intent and fact: Want (saved, on the Manager) and fact (on the worker, never saved) are named as a pair only where both exist; buttons and Backdoor write the Want, the decision switch moves the fact."
-    }
-   ]
-  },
-  {
-   "n": 2664,
-   "name": "Motorola radio services",
-   "done": "2026-12-04T13:05Z",
-   "goal": false,
-   "under": 379,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "cloud-intent",
-     "at": "2026-11-28T16:01Z",
-     "text": "Follow Bootstrap SPEC, Intent and fact: Want (saved, on the Manager) and fact (on the worker, never saved) are named as a pair only where both exist; buttons and Backdoor write the Want, the decision switch moves the fact."
+     "at": "2026-12-05T20:51Z",
+     "text": "Store-by-store read on main 2026-12-05: Orthophoto_Sync_LegacyImport.cs is gone; OSM_TileVault, mask Files_Chunks, Distribution_Vault and peer icon VaultController have no old-format read left. What still says Legacy in Orthophoto_MGRS_Lega"
     }
    ]
   },
@@ -4067,36 +4013,6 @@
    "notes": []
   },
   {
-   "n": 2710,
-   "name": "Peers",
-   "done": "2026-12-04T13:54Z",
-   "goal": false,
-   "under": 2704,
-   "ticks": [],
-   "priority": "low",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "thread-dupes",
-     "at": "2026-11-28T17:06Z",
-     "text": "Looked, not changed: Peers ProfileReference/stamps is crypto-checked persistence (ReadProfile compares file vs reference), Hub Retired is a wire value in the hub receipt, Roadmap checkpoint rejects disagreeing rows, Data Sync Rejected block"
-    },
-    {
-     "by": "MAC_UI_CODEX",
-     "at": "2026-12-03T22:22Z",
-     "text": "On main: d6e5c523c2 reads the exact Hub receipt for Board edit delivery (8/8), 6dd2a1bde4 persists only Roadmap Stored (40/40), 4b9cf55f4a reopens legacy peer aliases against one verified profile (10/10). Directory discovery still needs ide"
-    },
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T13:54Z",
-     "text": "On main through 310c0cf1f3. Peer folders own their profiles (208 Unity checks). Hub drains remove the records and retries get fresh revisions (macOS Routing Server suite plus 31 Unity checks). Board and Roadmap use exact storage receipts an"
-    }
-   ]
-  },
-  {
    "n": 2711,
    "name": "Small collapses to DoesntExist that a cloud thread can do (Bootstrap SPEC",
    "done": "",
@@ -4161,8 +4077,8 @@
     },
     {
      "by": "GETAC_WORKER",
-     "at": "2026-12-04T11:09Z",
-     "text": "61a0baf54dc: the layers behind the map (Chat UI, Deferred Views, Overlays, Late UI) were requested at 5.75 s on 910, 2 s before first imagery; their activation (chat_ui_load 3.5 s, layers present 9.8 s) made the 2.4 s frame 145 and pushed f"
+     "at": "2026-12-07T04:49Z",
+     "text": "Build 927 (4a339a32bb5, Storage size scan stops at quit) timed 6 closes on the Getac: close to exit 2.2-3.6 s, window gone 1.6-3.1 s, process exits ~0.5 s after the window in every run; no 6-10 s native tail (926 had it in 2 of 6). Managed "
     }
    ]
   },
@@ -4183,36 +4099,6 @@
      "by": "MSI",
      "at": "2026-11-29T03:57Z",
      "text": "MSI checked the Android Test delivery helper in source: 7 offline release/retention tests passed. The Android Test cleanup workflow is active on main, but GitHub shows no runs yet and the repository runner inventory exposes no runner labele"
-    }
-   ]
-  },
-  {
-   "n": 2742,
-   "name": "Close names what took the time",
-   "done": "",
-   "goal": false,
-   "under": 429,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "MSI",
-     "at": "2026-11-29T00:46Z",
-     "text": "301f33a596 on main. Windows-target C# compiled. Both Unity fixtures passed 170/170. Normal MSI D3D11 Play exit emitted exactly one report: 385.780 ms managed, with Quit.SettingsCheckpoint 258.938 ms as the only stage above 100 ms. It includ"
-    },
-    {
-     "by": "GETAC",
-     "at": "2026-11-29T06:51Z",
-     "text": "Code path read (Nov 29): OnApplicationQuit and OnBeforeOnDisable both publish via PublishShutdownTimings, SaveBeforeNativeTermination too; nothing filters Info logs in Players. The installed 898 close log that lacked the line was overwritte"
-    },
-    {
-     "by": "GETAC_WORKER",
-     "at": "2026-12-04T07:28Z",
-     "text": "Cause of the missing Close line: release players filter Log below Warning (StartupOwners.cs:28), so PublishShutdownTimings' Debug.Log never reached Player.log; confirmed on Getac 905 and 907 closes (window gone 3.8 s, exit within 4.7 s). d9"
     }
    ]
   },
@@ -4430,31 +4316,6 @@
    ]
   },
   {
-   "n": 2813,
-   "name": "MAV Control Android and Windows Test updates need a separate offer for the Brigade 68 KSP Map Remote Sensors Tester Group Config. It shares both Brigade 68 catalog slots and package filenames with the",
-   "done": "2026-12-04T20:17Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex",
-     "at": "2026-12-02T00:37Z",
-     "text": "Build 902 KSP Map Remote Sensors APK and installer are verified in the existing Brigade 68 Android/Test and Windows/Test folders under distinct filenames. The standard 902 packages remain the live Cloud offers. A separate KSP offer still ne"
-    },
-    {
-     "by": "legacy-review",
-     "at": "2026-12-04T20:17Z",
-     "text": "Closed 2026-12-04: no separate offers per Tester Group config; one build serves all."
-    }
-   ]
-  },
-  {
    "n": 2816,
    "name": "Offline map startup shows green terrain before imagery arrives",
    "done": "",
@@ -4495,8 +4356,8 @@
     },
     {
      "by": "GETAC_WORKER",
-     "at": "2026-12-04T11:10Z",
-     "text": "Windows: store open fixed (55935c89f69). 61a0baf54dc holds the UI layer scenes until the first textured draw (max 3 s), removing the 2.4 s activation frame that sat between store open (6.6 s) and first tile (9.5 s) on Getac 910. Check the i"
+     "at": "2026-12-07T05:29Z",
+     "text": "Windows: store open fixed (55935c89f69); 61a0baf54dc holds the UI layer scenes until the first textured draw (max 3 s). Builds 927 Brigade 68 and Test Group 3 (published 2026-12-07) contain both. Getac 927 cold-start app.lifecycle not read "
     }
    ]
   },
@@ -4512,7 +4373,13 @@
    "flags": [],
    "held": [],
    "steps": [],
-   "notes": []
+   "notes": [
+    {
+     "by": "GETAC_WORKER",
+     "at": "2026-12-06T21:37Z",
+     "text": "Getac 2026-12-06: Program Files install is Test 910, newer than 902, so the 900->902 step is passed by. Future updates no longer need an Administrator: the per-user Setup (PrivilegesRequired=lowest, %LOCALAPPDATA%\\Programs) passed fresh ins"
+    }
+   ]
   },
   {
    "n": 2833,
@@ -4597,35 +4464,11 @@
      "by": "legacy-review",
      "at": "2026-12-04T20:17Z",
      "text": "2026-12-04 quiz: no Hello or build key; the web port answers only devices inside the VPN subnet through the tunnel address. Server features are non-critical."
-    }
-   ]
-  },
-  {
-   "n": 2854,
-   "name": "Routing Server",
-   "done": "2026-12-04T20:17Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Hello carries the build-key proof",
-     "x": false
     },
     {
-     "t": "Server keeps a verifier for each build of the last two months and drops older ones",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "legacy-review",
-     "at": "2026-12-04T20:17Z",
-     "text": "Closed 2026-12-04: Hello and build-key proof dropped; WireGuard alone is the lock."
+     "by": "cloud-wireguard",
+     "at": "2026-12-05T14:55Z",
+     "text": "Legacy: server access package and sheet-based Admin tasks are replaced by the signed peer list (section 5 of Network/WireGuard Only/SPEC.md). Check whether this task still applies after goal 2997."
     }
    ]
   },
@@ -4646,26 +4489,11 @@
      "by": "legacy-review",
      "at": "2026-12-04T20:17Z",
      "text": "2026-12-04 quiz: encryption and handshake are dropped, WireGuard alone. Gap: clients call over http:// on the public address; use the tunnel address, no Hello or build-key proof. Server is non-critical."
-    }
-   ]
-  },
-  {
-   "n": 2856,
-   "name": "Every Tester Group gets its own automatic update build, and a user holding a key for an older kept build can still update",
-   "done": "2026-12-04T20:18Z",
-   "goal": true,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
+    },
     {
-     "by": "legacy-review",
-     "at": "2026-12-04T20:18Z",
-     "text": "Closed 2026-12-04: quiz says Tester Groups need no separate builds; one build plus the signed Brigade configuration. App Update SPEC rewritten."
+     "by": "cloud-wireguard",
+     "at": "2026-12-05T14:55Z",
+     "text": "Same as 2853: part of the Legacy server path; recheck after goal 2997."
     }
    ]
   },
@@ -4779,26 +4607,6 @@
    "notes": []
   },
   {
-   "n": 2877,
-   "name": "Server access packages (Server list on the Servers page",
-   "done": "2026-12-04T20:17Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "legacy-review",
-     "at": "2026-12-04T20:17Z",
-     "text": "Closed 2026-12-04: server retired for old peers; server features non-critical."
-    }
-   ]
-  },
-  {
    "n": 2878,
    "name": "Safeguard UA login (Safeguard SPEC 'The client secret is not in the source')",
    "done": "",
@@ -4825,306 +4633,6 @@
    "held": [],
    "steps": [],
    "notes": []
-  },
-  {
-   "n": 2899,
-   "name": "MavChat foreground route recording accepts fresh Phone GPS and explicit manual points. Keep old",
-   "done": "2026-12-04T11:37Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T11:37Z",
-     "text": "33569c91e2 on main. Foreground recording only accepts fresh approved Phone GPS fixes. Starlink may supply My position without creating a route segment. Nearby manual points remain connected while waiting for Phone GPS, and the first returni"
-    }
-   ]
-  },
-  {
-   "n": 2900,
-   "name": "Keep a manual route point after older iPhone background GPS fixes",
-   "done": "2026-12-04T11:46Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T11:46Z",
-     "text": "5c4aa65fc7 on main. With iPhone replay pending, a manual point is written after older journal fixes, retains its chosen altitude, and replays before the next background interval. Native journal, managed replay and Pause/Save host checks pas"
-    }
-   ]
-  },
-  {
-   "n": 2901,
-   "name": "Cancel an Esri read that has left the visible view so a pan can fetch its new first tile without waiting for the old HTTP timeout. Follow-up to #2241.",
-   "done": "2026-12-04T11:52Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T11:52Z",
-     "text": "32ddb16ac2 on main. Pending off-screen Esri reads cancel the automatic batch so the new viewport replans after cancellation. A completed off-screen read skips publication and keeps ready tiles for the current viewport. No cancellation backo"
-    }
-   ]
-  },
-  {
-   "n": 2902,
-   "name": "Keep stale",
-   "done": "2026-12-04T11:56Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T11:56Z",
-     "text": "f6181c9328 on main. iPhone background recording rejects cached fixes from before the recording interval, duplicate/future timestamps and invalid samples, while preserving ordered fixes delivered in a delayed Core Location batch. A backwards"
-    }
-   ]
-  },
-  {
-   "n": 2903,
-   "name": "Write iPhone background route fixes in batches through one journal handle. Preserve complete records during a short write and retry only unwritten fixes. Follow-up to #2873.",
-   "done": "2026-12-04T11:59Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T11:59Z",
-     "text": "d52484a4ac on main. iPhone route journal reuses one handle and writes blocks of up to 64 fixes. A real file-size-limited short write preserved 65 whole records and retry restored all 140 without duplication. Native journal and managed repla"
-    }
-   ]
-  },
-  {
-   "n": 2904,
-   "name": "Show iPhone route journal storage failures on the Route Recording card while retaining the recording and pending Save. Keep an ordinary asynchronous journal read in progress distinct from a storage er",
-   "done": "2026-12-04T12:05Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T12:05Z",
-     "text": "0dd4b2f2bd on main. iPhone Route Recording reports journal storage failures while keeping Save pending. Asynchronous read waits continue to show Saving, and successful replay clears the error before Save retries. Native journal, managed rep"
-    }
-   ]
-  },
-  {
-   "n": 2905,
-   "name": "Keep GPS sharing timestamps and delayed-packet rejection current without invalidating peer presentation when the sharing state repeats.",
-   "done": "2026-12-04T12:10Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T12:10Z",
-     "text": "6c8c8555a8 on main. Repeated GPS sharing states advance their ordering watermark without refreshing peer presentation. Contradictory legacy heartbeat bits no longer transiently overwrite an accepted GPS Off state. Real state changes still r"
-    }
-   ]
-  },
-  {
-   "n": 2906,
-   "name": "Reject delayed Android GPS fixes acquired before route recording Start",
-   "done": "2026-12-04T12:18Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T12:18Z",
-     "text": "90286ace1c on main. Regression failed before the fix. Mac JVM ran 68 route recorder and 24 journal checks. Phone GPS and sharing Start/Pause/Resume device check is in Coordination/Device_Checklist.md."
-    }
-   ]
-  },
-  {
-   "n": 2907,
-   "name": "Restore a fresh enabled GPS source immediately when the operator clears a manual position",
-   "done": "2026-12-04T12:35Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T12:35Z",
-     "text": "6327058917 on main. Regression reproduced before the fix. Mac EditMode: 23 GPS, 54 Navigator, 37 blind-spot and 15 tracker checks pass. One initial tracker run failed a case and four isolated reruns all passed. Device Checklist records Phon"
-    }
-   ]
-  },
-  {
-   "n": 2908,
-   "name": "Keep an active Phone GPS provider when sharing changes and the accuracy demand is unchanged",
-   "done": "2026-12-04T12:37Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T12:37Z",
-     "text": "c6f6bf0ebb on main. 24 GPS, 54 Navigator, 37 blind-spot and 15 tracker EditMode checks pass. The tracker fixture intermittently failed in mixed order and passed alone. Device Checklist records the iPhone route/sharing walk."
-    }
-   ]
-  },
-  {
-   "n": 2909,
-   "name": "Audit the VPN blind-spot snapshot when policy changes within a frame",
-   "done": "2026-12-04T12:42Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T12:42Z",
-     "text": "6e6ed3e9f5 on main. Foreground permit retirement and native policy regressions reproduced before fix. 106 distinct Unity EditMode tests passed, including tracker before and after GPS/dynamic fixture runs. Android/iPhone handoff check record"
-    }
-   ]
-  },
-  {
-   "n": 2910,
-   "name": "Reject cached Phone GPS fixes from before the foreground provider restarted for route recording",
-   "done": "2026-12-04T12:46Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T12:46Z",
-     "text": "76709cf619 on main. Cached pre-restart fix regression reproduced, then 94 Unity EditMode checks and the iOS route journal host fixture passed. Foreground Pause/Resume and lock-screen replay still need the iPhone check in Coordination/Device"
-    }
-   ]
-  },
-  {
-   "n": 2911,
-   "name": "Recover local GPS and iPhone background acquisition from a saved fix dated after a backward device clock correction",
-   "done": "2026-12-04T12:53Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T12:53Z",
-     "text": "e82ce26871 on main. Foreground and iPhone native-owner regressions reproduced. After fix, 134 Unity EditMode checks and 29 iPhone worker host checks passed. Physical clock correction check is in Device Checklist. Android first-reference han"
-    }
-   ]
-  },
-  {
-   "n": 2912,
-   "name": "Complete GPS sharing recovery after a backward clock correction. Android background PositionReference still orders the first fix only by UTC. A receiving station can also reject corrected native backg",
-   "done": "2026-12-04T13:12Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T13:12Z",
-     "text": "Android acquisition ce1ca10b60 and foreground/native peer receipt 6ffd8cd2c1 are on main. Tested 77 Unity, 164 Android host assertions plus API 35 compile, and 29 iOS worker cases. Live handset and second-station verification are in Device_"
-    }
-   ]
-  },
-  {
-   "n": 2913,
-   "name": "Keep GPS sharing decisions ordered across a full app restart after a device clock correction. The publication revision is held in RAM and seeds from UTC on startup",
-   "done": "2026-12-04T13:17Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T13:17Z",
-     "text": "7d00f34fc5 on origin/main. Verified the actual Unity preferences reservation across two Editor processes with a simulated 60 s rollback, 81 Unity checks and 31 iOS host cases including a UDP Off assertion after restart and delayed-packet re"
-    }
-   ]
   },
   {
    "n": 2914,
@@ -5157,88 +4665,6 @@
    ]
   },
   {
-   "n": 2915,
-   "name": "Built-in WireGuard settings on Android can restrict the tunnel to MavControl with an opt-in allowlist.",
-   "done": "2026-12-04T14:23Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "codex-wg-app-scope",
-     "at": "2026-12-04T14:23Z",
-     "text": "Published b30a2440aa on main. Android app-only toggle persists locally, applies to imported and served profiles, and restores original rules when off. Android API 36/pinned library compile, C# compile comparison and host scope, recovery and"
-    }
-   ]
-  },
-  {
-   "n": 2916,
-   "name": "Verify slotless WireGuard using real MavControl Chat envelopes and interrupted links on an isolated host",
-   "done": "2026-12-04T14:41Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [
-    "verify-only"
-   ],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "MAC_WireGuard_Peer",
-     "at": "2026-12-04T14:41Z",
-     "text": "Main 455c0f084a. Three Mac loopback race runs exercised two userspace WireGuard peers, authenticated Android Chat text and receipt, link interruption, explicit resend and independent host UDP. Android arm64 cross-compile passed. Player inte"
-    }
-   ]
-  },
-  {
-   "n": 2917,
-   "name": "Keep Android's VPN slot untouched after MavControl Turn off",
-   "done": "2026-12-04T15:02Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "MAC_WireGuard_Off",
-     "at": "2026-12-04T15:02Z",
-     "text": "Main e9767ea4a2. Explicit Off survives status polling, queued recovery, an OS Always-on callback and late consent, with explicit Turn on still tested. Three managed methods, native service/watchdog/observation and pinned WireGuard config ch"
-    }
-   ]
-  },
-  {
-   "n": 2918,
-   "name": "Disable experimental peer DJI flight on send",
-   "done": "2026-12-04T15:24Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "MAC_PeerFlight_Off",
-     "at": "2026-12-04T15:24Z",
-     "text": "Main acb68d2566. Experimental DJI peer flight disabled on send, receive, capability and enable, including earlier clients. Runtime and tests compiled and the focused offline regression passed. R&D implementation retained. Updated DJI, contr"
-    }
-   ]
-  },
-  {
    "n": 2919,
    "name": "Position Sharing reports active while the blind-spot policy withholds the GPS fix. Use the publication state for the app notification and native notices while keeping sharing intent.",
    "done": "",
@@ -5255,66 +4681,6 @@
      "by": "CODEX_MAC_GPS",
      "at": "2026-12-04T15:25Z",
      "text": "d62f706834 made notices reflect withheld GPS (88 Unity tests; mobile C# compiles). 54d6f1af5d fixes both background owners misreading the unset (0,0) substitute as a position. Baseline failed on both platforms; current passes 33 iPhone loop"
-    }
-   ]
-  },
-  {
-   "n": 2920,
-   "name": "Run the slotless Chat fixture under an ordinary Android app UID on an isolated emulator",
-   "done": "2026-12-04T15:30Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "MAC_Slotless_Bench",
-     "at": "2026-12-04T15:30Z",
-     "text": "Main bed695282b. Android 11 arm64 AOSP emulator, ordinary app UID: 3 loopback WireGuard Chat text/receipt outage retries with zero visible VPNs and 3 with an independent VPN. Same connected network handle and owner UID before and after. Pub"
-    }
-   ]
-  },
-  {
-   "n": 2921,
-   "name": "iPhone background GPS must publish the sharing state separately to each recipient when a position send fails. Keep the existing send cadence and privacy checks.",
-   "done": "2026-12-04T15:28Z",
-   "goal": false,
-   "under": 383,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T15:28Z",
-     "text": "def56e5e43 on main. A failed position send for one iPhone peer no longer loses its due sharing status when another send succeeds. The worker attempts a coordinate-free status only for the affected recipient, with the existing cadence and pr"
-    }
-   ]
-  },
-  {
-   "n": 2922,
-   "name": "Android background GPS drops sharing-state updates when a position send fails and can duplicate them for Admin. Track the successful position sends per recipient and keep the normal cadence.",
-   "done": "2026-12-04T15:34Z",
-   "goal": false,
-   "under": 383,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T15:34Z",
-     "text": "9306f19fc5 on main. Android records which recipients got a position and sends the due sharing state only to the rest. A state fallback does not erase send errors from position diagnostics. SDK 35 compile and 214 host checks passed, includin"
     }
    ]
   },
@@ -5359,26 +4725,6 @@
    ]
   },
   {
-   "n": 2925,
-   "name": "Run the app-owned WireGuard Chat ground test against a second machine with a disposable peer and a verified delivery receipt.",
-   "done": "2026-12-04T16:03Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "MAC_WireGuard_Ground",
-     "at": "2026-12-04T16:03Z",
-     "text": "Delivered 063f2ef392 on main. Android 11 arm64 bound service to desktop Chat, 3/3 empty slot and 3/3 screen off with another VPN retaining handle and owner. An unreachable peer failed after 16 seconds; a fresh session succeeded. December 5 "
-    }
-   ]
-  },
-  {
    "n": 2926,
    "name": "Windows station + DJI RC Plus 2 over Ethernet",
    "done": "",
@@ -5395,86 +4741,6 @@
      "by": "GETAC_WORKER",
      "at": "2026-12-04T19:22Z",
      "text": "On main: binding record, cable bind, bound-only peer flight, takeoff/landing/RTH/motor unlock carried from the station (requestFlightAction uncompiled here), bound telemetry 10 Hz (ae3705d11d). Open: which station gesture/button takes off, "
-    }
-   ]
-  },
-  {
-   "n": 2927,
-   "name": "Keep background Chat and Tracker peer datagrams on the registered Android VPN during outage and rollback.",
-   "done": "2026-12-04T16:11Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "MAC_Slotless_Player",
-     "at": "2026-12-04T16:11Z",
-     "text": "2f92664052 on main. Both production Android background peer socket types bind a matching VPN or fail closed. Real Android SDK Java compile, 81 Chat receiver checks, 143 outbox checks, 14 service cycle checks and the Unity managed assembly c"
-    }
-   ]
-  },
-  {
-   "n": 2928,
-   "name": "Skip impossible crossing searches when saving dense GPS recordings. Preserve the 100 m loop cleanup for routes that can cross.",
-   "done": "2026-12-04T16:12Z",
-   "goal": false,
-   "under": 383,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T16:12Z",
-     "text": "3c3f49ef4b on main. Strict ordering on latitude or local longitude proves disjoint nonadjacent edges. Mac Unity 8192-fix jitter fixture: 2108.67 ms to 0.71 ms with the same saved vertex. 2000 sampled routes including repeated points, date-l"
-    }
-   ]
-  },
-  {
-   "n": 2929,
-   "name": "Implement an opt-in Android app-owned WireGuard path for ordinary peer Chat in the actual MavControl player",
-   "done": "2026-12-04T17:02Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "MAC_Slotless_Player",
-     "at": "2026-12-04T17:02Z",
-     "text": "Delivered 74e7043d6a and 6dda228878 on main. The app-owned candidate and the managed rollback Unity APKs built and passed the isolated Android emulator tests under the real app UID. Hardware acceptance remains in 2914."
-    }
-   ]
-  },
-  {
-   "n": 2930,
-   "name": "iPhone GPS route replay",
-   "done": "2026-12-04T16:19Z",
-   "goal": false,
-   "under": 383,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T16:19Z",
-     "text": "b1f065fbe1 on main. A 256-fix replay-page fixture on Mac Unity reproduced 512 elevation lookups on main and now observes 256. No provider work is created and all original altitudes survive cache misses. The 103 focused tests passed across e"
     }
    ]
   },
@@ -5535,26 +4801,6 @@
      "by": "CODEX_MAC_GPS",
      "at": "2026-12-04T16:34Z",
      "text": "4c2702ad9d on main. Start carries the accepted My position to Android independently of sharing, and persists it with the local recording intent. Tests prove rejection of a distant first fix, recovery with a nearby fix, pause plus service re"
-    }
-   ]
-  },
-  {
-   "n": 2934,
-   "name": "Starlink GPS can accept an expired reply if Unity misses the timeout frame. Apply the deadline to reply receipt time and keep recovery paced from the deadline.",
-   "done": "2026-12-04T16:38Z",
-   "goal": false,
-   "under": 383,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T16:38Z",
-     "text": "f052e4292e on main. The baseline accepted a late Starlink reply when no frame saw cancellation, rejected an on-time reply when a frame saw cancellation before completion, and restarted the retry interval after late cancellation. Four produc"
     }
    ]
   },
@@ -5639,46 +4885,6 @@
    ]
   },
   {
-   "n": 2939,
-   "name": "Clearing the manual My position must return a planned Navigator route to Waiting for origin when no replacement fix exists",
-   "done": "2026-12-04T17:02Z",
-   "goal": false,
-   "under": 383,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T17:02Z",
-     "text": "a222e072a1 on main. Clear GPS retires a planned implicit manual route when no fix remains, retaining destination and vias. An active navigation session keeps its route. All 172 Unity EditMode checks passed, including the new regression."
-    }
-   ]
-  },
-  {
-   "n": 2940,
-   "name": "Reject delayed compact peer GPS reports after explicit sharing Off or PrivacySuppressed",
-   "done": "2026-12-04T17:06Z",
-   "goal": false,
-   "under": 383,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T17:06Z",
-     "text": "1ddee6c01b on main. Compact peer GPS no longer updates the cached fix while sharing is Off or PrivacySuppressed. The playback fixture covers withdrawal, retained position and a later fix after sharing resumes. All 135 Unity peer GPS, native"
-    }
-   ]
-  },
-  {
    "n": 2941,
    "name": "iPhone GPS sharing must abandon an in-flight position batch when Phone GPS or the background location session is retired",
    "done": "",
@@ -5733,47 +4939,19 @@
    ],
    "notes": [
     {
-     "by": "legacy-review",
-     "at": "2026-12-04T20:17Z",
-     "text": "2026-12-04 quiz: encryption and handshake are dropped on enrolled VPNs, WireGuard alone; remove the Noise peer session requirement from the goal."
+     "by": "cloud-wireguard",
+     "at": "2026-12-05T14:55Z",
+     "text": "New: Network/WireGuard Only/SPEC.md section 5 (MavServer as control server). Legacy in this goal: the Noise XX peer session and the 'signed peer sessions' kept on 12-05 are replaced by quiz's 12-05 words: WireGuard alone protects peer traff"
     },
     {
-     "by": "LOCAL_MAC",
-     "at": "2026-12-05T08:44Z",
-     "text": "User confirmed signed peer sessions and selected the existing MavServer machine for the trial. Fresh deployments enable WireGuard, with Valhalla selectable and separate Brigade settings per tester group. Unity and 36 installer cases passed."
-    }
-   ]
-  },
-  {
-   "n": 2943,
-   "name": "Define signed MAV Control device membership for an enrolled MavServer VPN",
-   "done": "2026-12-04T17:20Z",
-   "goal": false,
-   "under": 2942,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Write the enrollment contract",
-     "x": false
+     "by": "MAC_UNIVERSAL",
+     "at": "2026-12-05T20:04Z",
+     "text": "Build 923 is available internally and Galera hosts 69e. Keep signed membership and end-to-end encrypted peer traffic. Enrolled iPhone mailbox transport and signed access checks are on main at b54f5283f4. Server and focused host checks passe"
     },
     {
-     "t": "Implement signed device credential issuance and verification",
-     "x": false
-    },
-    {
-     "t": "Run the focused credential regressions and push",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "LOCAL_MAC",
-     "at": "2026-12-04T17:20Z",
-     "text": "Pushed a03ba4ac20. Device Enrollment SPEC describes the reusable QR and signed Brigade configuration. Real Ed25519 checks pass for delegated roles, expiry, revoked ancestors, and key/deployment substitution. Legacy tunnel, Admin and Hello c"
+     "by": "MAC_WAKE",
+     "at": "2026-12-05T20:11Z",
+     "text": "Main 340ac398e0 scopes iPhone mailbox push references to the originating MavServer. The extension skips a different grant and a delayed tap stays pending for the matching profile. 37 push checks, 24 mailbox checks, 22 Unity tests and native"
     }
    ]
   },
@@ -5878,305 +5056,6 @@
    ]
   },
   {
-   "n": 2949,
-   "name": "Build the reusable MavServer enrollment QR and signed Brigade configuration deployment contract",
-   "done": "2026-12-04T17:31Z",
-   "goal": false,
-   "under": 2942,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Bind distinct enrollment and server service identities to the QR",
-     "x": false
-    },
-    {
-     "t": "Sign and verify versioned Brigade configuration for the same deployment",
-     "x": false
-    },
-    {
-     "t": "Run deployment contract and legacy routing checks",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "LOCAL_MAC",
-     "at": "2026-12-04T17:31Z",
-     "text": "Pushed 235851cdee. QR format and signed Brigade configuration bind the distinct enrollment root, service key and deployment. MavServer checks the staged file at startup. Enrollment and aggregate status checks passed; the two IP HTTP Specs f"
-    }
-   ]
-  },
-  {
-   "n": 2950,
-   "name": "Freeze iPhone route samples at Save while older fixes load",
-   "done": "2026-12-04T18:08Z",
-   "goal": false,
-   "under": 383,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T18:08Z",
-     "text": "5489305a23 on main. iPhone Save stops accepting new route points while the older journal finishes replaying. Managed Pause/Save, replay and native journal tests passed. Related route/waypoint fixtures passed in the 223-test Unity batch at 4"
-    }
-   ]
-  },
-  {
-   "n": 2951,
-   "name": "Authenticate the enrollment pairing to the QR root and bind the spoken number to the applicant device with Noise",
-   "done": "2026-12-04T17:35Z",
-   "goal": false,
-   "under": 2942,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Bind Admin Noise key to an authorized device credential",
-     "x": false
-    },
-    {
-     "t": "Keep the applicant keys and name inside the pairing and bind its displayed number to the session",
-     "x": false
-    },
-    {
-     "t": "Test role proof and wrong or replayed pairings",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "LOCAL_MAC",
-     "at": "2026-12-04T17:35Z",
-     "text": "Pushed 51006bbb98. Noise XX verifies the Admin under the QR root before sending the encrypted name and keys. One eight-digit comparison approves the bound device. Tests passed for wrong code, replay, tampering, revoked Admin and both approv"
-    }
-   ]
-  },
-  {
-   "n": 2952,
-   "name": "Keep Starlink GPS recovery active when Phone GPS is suspect or unavailable",
-   "done": "2026-12-04T18:08Z",
-   "goal": false,
-   "under": 383,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T18:08Z",
-     "text": "b4f0c45f33 on main. Starlink uses the fast comparison and retry cadence when Phone GPS is suspect, stale or unavailable. Host cadence checks and Roslyn passed. GpsSourceComparisonTests passed in the 223-test Unity batch at 4dc31eac89. Real "
-    }
-   ]
-  },
-  {
-   "n": 2953,
-   "name": "MAV Control applicants and Admins can exchange the encrypted enrollment frames through an expiring MavServer inbox",
-   "done": "2026-12-04T18:22Z",
-   "goal": false,
-   "under": 2942,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "LOCAL_MAC",
-     "at": "2026-12-04T18:22Z",
-     "text": "Pushed ef02a94ce6. Unity compilation and real loopback HTTP setup, request, signed approval, expiry, retry and legacy controls passed. Device UI verification is due under Settings/VPNs. The live MavServer is unchanged."
-    }
-   ]
-  },
-  {
-   "n": 2954,
-   "name": "Retire a revoked Phone GPS provider and restart when location access returns",
-   "done": "2026-12-04T18:08Z",
-   "goal": false,
-   "under": 383,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T18:08Z",
-     "text": "36efd2886e on main. Revocation stops live Phone GPS while retaining the last accepted position. A restored grant restarts acquisition. Eight host checks and Roslyn passed. GpsSourceComparisonTests passed in the 223-test Unity batch at 4dc31"
-    }
-   ]
-  },
-  {
-   "n": 2955,
-   "name": "Refresh Android GPS sharing handoff after a manual position change",
-   "done": "2026-12-04T17:49Z",
-   "goal": false,
-   "under": 383,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T17:49Z",
-     "text": "3eaff3d242 on main. Applying or clearing a manual position refreshes the background sharing reference immediately. Android stages the accepted Phone GPS observation with its matching timestamp. Seven focused handoff checks and clean Roslyn "
-    }
-   ]
-  },
-  {
-   "n": 2956,
-   "name": "Android Route Recording explains continuity rejection and resumes after a nearby fix",
-   "done": "2026-12-04T18:23Z",
-   "goal": false,
-   "under": 383,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T18:23Z",
-     "text": "Main 9cee234d8e reports Android recorder continuity rejection separately from waiting for a fix, including Phone GPS by itself. Native recorder 101, journal 24, service cycle 14 and Unity Navigator 56 checks passed. Android handset check st"
-    }
-   ]
-  },
-  {
-   "n": 2957,
-   "name": "Explain rejected foreground Phone GPS jumps in the Route Recording card",
-   "done": "2026-12-04T18:29Z",
-   "goal": false,
-   "under": 383,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T18:29Z",
-     "text": "Main c2c5b788c4 exposes foreground Phone-only continuity rejection to Route Recording. 87 Unity EditMode tests passed including the card, stale-callback distinction, and new segment after recovery. The iOS route journal host regression also"
-    }
-   ]
-  },
-  {
-   "n": 2958,
-   "name": "Preserve iPhone background Route Recording segment breaks across rejected GPS jumps and journal replay",
-   "done": "2026-12-04T18:32Z",
-   "goal": false,
-   "under": 383,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T18:32Z",
-     "text": "Main 44fc785b4a journals a segment break on rejected background Phone GPS travel, without the rejected coordinates. Replay preserves it before the next good fix even when the marker is the last journal entry. iPhoneOS arm64 native syntax ch"
-    }
-   ]
-  },
-  {
-   "n": 2959,
-   "name": "Fence iPhone background GPS acquisition after Core Location interruptions and preserve route breaks",
-   "done": "2026-12-04T18:36Z",
-   "goal": false,
-   "under": 383,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T18:36Z",
-     "text": "Main fff0c77798 excludes pre-recovery iPhone fixes from sharing and recording, replaying route breaks at denied or paused access. Follow-up 4c569533cf allows a new break after an intervening foreground recording interval. iPhoneOS arm64 nat"
-    }
-   ]
-  },
-  {
-   "n": 2960,
-   "name": "Retire in-flight Starlink reads when Set Manual records a new GPS position",
-   "done": "2026-12-04T18:41Z",
-   "goal": false,
-   "under": 383,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_GPS",
-     "at": "2026-12-04T18:41Z",
-     "text": "Main 1ed268bc3c retires a pending Starlink read at Set Manual and keeps the old fix for Clear GPS. The next plausible fresh reply can replace the manual position. 78 Unity EditMode cases passed. The physical dish did not respond from the Ma"
-    }
-   ]
-  },
-  {
-   "n": 2961,
-   "name": "Deliver the staged signed Brigade configuration to an approved MAV Control device and persist the verified version",
-   "done": "2026-12-04T19:55Z",
-   "goal": false,
-   "under": 2942,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Gate the configuration download with signed device membership",
-     "x": false
-    },
-    {
-     "t": "Verify the QR pin and version before persisting the downloaded configuration",
-     "x": false
-    },
-    {
-     "t": "Exercise real loopback approved and refused requests",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "LOCAL_MAC",
-     "at": "2026-12-04T19:55Z",
-     "text": "Pushed 06f714e9f4. Approved devices now retrieve the verified boot configuration and save its signed bytes and version. Loopback tests cover a real approved download, wrong signer, stale proof, revocation check and rollback. Unity save/relo"
-    }
-   ]
-  },
-  {
    "n": 2962,
    "name": "Validate manual MavServer standby recovery",
    "done": "",
@@ -6211,41 +5090,8 @@
    ]
   },
   {
-   "n": 2964,
-   "name": "Provision the test MavServer WireGuard peer from a signed device request and return a pinned tunnel offer",
-   "done": "2026-12-04T20:15Z",
-   "goal": false,
-   "under": 2942,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Verify the enrolled device proof and bind the offer to its request challenge",
-     "x": false
-    },
-    {
-     "t": "Reuse the WireGuard people table for durable idempotent allocation",
-     "x": false
-    },
-    {
-     "t": "Exercise the enrollment WireGuard offer with real signatures and fake wg",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "LOCAL_MAC",
-     "at": "2026-12-04T20:15Z",
-     "text": "Pushed b10fab4742. A signed enrollment request gets a challenge-bound WireGuard offer sealed to the approved device. Verified wrong signers and tunnel keys are refused, failure is retryable, and the persisted address survives restart. Clien"
-    }
-   ]
-  },
-  {
    "n": 2965,
-   "name": "App icon follows the active configuration",
+   "name": "On iPhone",
    "done": "",
    "goal": false,
    "under": 374,
@@ -6255,366 +5101,11 @@
    "flags": [],
    "held": [],
    "steps": [],
-   "notes": []
-  },
-  {
-   "n": 2966,
-   "name": "Serve a durable roster of signed enrollment credentials to approved devices",
-   "done": "2026-12-04T20:20Z",
-   "goal": false,
-   "under": 2942,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Persist verified credentials with enrolled tunnel allocations",
-     "x": false
-    },
-    {
-     "t": "Expose a bounded directory with certificate validation",
-     "x": false
-    },
-    {
-     "t": "Test that a WireGuard-only peer is excluded",
-     "x": false
-    }
-   ],
    "notes": [
     {
-     "by": "LOCAL_MAC",
-     "at": "2026-12-04T20:20Z",
-     "text": "Verified the durable roster with Member and Admin fixtures, exclusion of the WireGuard-only allocation, invalid credentials, removed allocations, and restart. Server build and legacy tunnel checks pass."
-    }
-   ]
-  },
-  {
-   "n": 2967,
-   "name": "Have MAV Control verify and save the enrolled WireGuard offer after approval",
-   "done": "2026-12-04T20:24Z",
-   "goal": false,
-   "under": 2942,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Reuse the signed provisioning request",
-     "x": false
-    },
-    {
-     "t": "Check the tunnel offer against the signed subnet",
-     "x": false
-    },
-    {
-     "t": "Verify saved public offer and retry behavior",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "LOCAL_MAC",
-     "at": "2026-12-04T20:24Z",
-     "text": "Verified the signed offer and exact subnet with the server fixture. Unity 6000.6.10f1 EditMode checkpoint test passed 1/1 on a disposable profile. Tunnel is staged for signed admission integration."
-    }
-   ]
-  },
-  {
-   "n": 2968,
-   "name": "Load and verify the MavServer directory on the enrolled device",
-   "done": "2026-12-04T20:28Z",
-   "goal": false,
-   "under": 2942,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Read the directory with the approved device proof",
-     "x": false
-    },
-    {
-     "t": "Verify each device certificate and routing address",
-     "x": false
-    },
-    {
-     "t": "Require a matching local credential and address before handoff",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "LOCAL_MAC",
-     "at": "2026-12-04T20:28Z",
-     "text": "Verified device-side directory signatures, matching local route and keys, duplicate identity rejection, reserved subnet and revocation fixtures. Server fixture and isolated Unity EditMode test pass. Enforcement is next."
-    }
-   ]
-  },
-  {
-   "n": 2969,
-   "name": "Require approved Noise identity and encrypted messages on a selected enrolled VPN",
-   "done": "2026-12-04T20:38Z",
-   "goal": false,
-   "under": 2942,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Scope admission to the local enrolled subnet",
-     "x": false
-    },
-    {
-     "t": "Pin the Noise handshake to approved keys and block unsealed traffic",
-     "x": false
-    },
-    {
-     "t": "Exercise bypass rejection and legacy behavior",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "LOCAL_MAC",
-     "at": "2026-12-04T20:38Z",
-     "text": "Unity 2/2 tested checkpoint and WireGuard-only, mismatched key, expired membership, confirmed link and legacy subnet cases. Server enrollment, 24 Noise route cases, and legacy tunnel checks passed. Hardware trial still pending."
-    }
-   ]
-  },
-  {
-   "n": 2970,
-   "name": "Activate the approved VPN and add the universal enrollment build entry",
-   "done": "2026-12-04T20:45Z",
-   "goal": false,
-   "under": 2942,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Save and select the verified Brigade configuration",
-     "x": false
-    },
-    {
-     "t": "Install WireGuard with the local device key",
-     "x": false
-    },
-    {
-     "t": "Open enrollment on a clean universal build",
-     "x": false
-    },
-    {
-     "t": "Run focused Unity checks",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "LOCAL_MAC",
-     "at": "2026-12-04T20:45Z",
-     "text": "Four isolated Unity EditMode checks pass. Full-tunnel Bridge activation and universal build entry are on main. Verified CLI staging, rollback rejection, server build and focused enrollment/tunnel cases. Platform pairing and the dedicated ho"
-    }
-   ]
-  },
-  {
-   "n": 2971,
-   "name": "Carry signed enrollment peer datagrams on the iOS WireGuard bridge",
-   "done": "2026-12-04T20:52Z",
-   "goal": false,
-   "under": 2942,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Bind the native WireGuard socket to the enrolled peer port",
-     "x": false
-    },
-    {
-     "t": "Use the existing signed UDP handlers on the iOS transport",
-     "x": false
-    },
-    {
-     "t": "Verify legacy Chat isolation and run focused tests",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "LOCAL_MAC",
-     "at": "2026-12-04T20:52Z",
-     "text": "Go loopback passed legacy and enrolled modes. Both iPhoneOS and simulator linked. Unity EditMode 4/4 and Python helper 10/10 passed. iOS worker 37/37 passed; cross-platform Java fixtures need Java. Live device test still open."
-    }
-   ]
-  },
-  {
-   "n": 2972,
-   "name": "Enforce durable signed peer pause",
-   "done": "2026-12-04T21:15Z",
-   "goal": false,
-   "under": 2942,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Bind changes to the signed target and authorized Admin",
-     "x": false
-    },
-    {
-     "t": "Preserve and enforce access state across server restarts",
-     "x": false
-    },
-    {
-     "t": "Verify pause, resume and terminal removal",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "LOCAL_MAC",
-     "at": "2026-12-04T21:15Z",
-     "text": "Signed pause and resume kept the same WireGuard address. Removal persists across restarts; a stale resume and expired or unrelated Admin cannot restore access. Server and 4 Unity checks passed. Android/iOS bench passed with Rider JDK."
-    }
-   ]
-  },
-  {
-   "n": 2973,
-   "name": "Exercise signed enrollment against a real Linux WireGuard kernel interface",
-   "done": "2026-12-04T21:24Z",
-   "goal": false,
-   "under": 2942,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Bring up an isolated Linux guest and WireGuard hub",
-     "x": false
-    },
-    {
-     "t": "Use real HTTP pairing and provision two kernel peers",
-     "x": false
-    },
-    {
-     "t": "Verify that a WireGuard-only peer and a paused member are refused",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "LOCAL_MAC",
-     "at": "2026-12-04T21:24Z",
-     "text": "Ubuntu 24.04 VM: fresh MavServer, two signed clients exchange Noise over real wg0. WireGuard-only client can ping but its copied credential and Noise key are refused. Pause, resume at same IP and deletion tested with real kernel packets; ph"
-    }
-   ]
-  },
-  {
-   "n": 2974,
-   "name": "Match an entered confirmation number to the right pending QR applicant",
-   "done": "2026-12-04T21:30Z",
-   "goal": false,
-   "under": 2942,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Keep separate encrypted exchanges for concurrent applicants",
-     "x": false
-    },
-    {
-     "t": "Match the number before showing a name or signing a role",
-     "x": false
-    },
-    {
-     "t": "Test independent and ambiguous requests",
-     "x": false
-    }
-   ],
-   "notes": [
-    {
-     "by": "LOCAL_MAC",
-     "at": "2026-12-04T21:30Z",
-     "text": "Verified two independent encrypted pending requests, unique number selection, and replay rejection in focused server tests. Unity EditMode compiled and enrollment fixtures passed 4/4. Hardware trial remains open."
-    }
-   ]
-  },
-  {
-   "n": 2975,
-   "name": "Show the enrolled device name in the signed Peers directory before first contact",
-   "done": "2026-12-04T21:36Z",
-   "goal": false,
-   "under": 2942,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "LOCAL_MAC",
-     "at": "2026-12-04T21:36Z",
-     "text": "Published 15e639e4e6. Enrolled names verify before first peer contact and appear in Admin Verification. Server pairing and inbox cases passed including restart, older directory requests and tamper rejection, plus Unity EditMode 4/4."
-    }
-   ]
-  },
-  {
-   "n": 2976,
-   "name": "Build and check the iOS WireGuard archive before universal export",
-   "done": "2026-12-04T21:52Z",
-   "goal": false,
-   "under": 2942,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "LOCAL_MAC",
-     "at": "2026-12-04T21:52Z",
-     "text": "Published b55d3b22eb. The universal iOS helper builds the iPhone archive from the checkout, validates the enrollment symbol before Unity and rejects the old bench archive. Verified a real iPhone arm64 build and 10/10 helper tests."
-    }
-   ]
-  },
-  {
-   "n": 2977,
-   "name": "Accept bounded streamed HTTPS enrollment replies in MAV Control",
-   "done": "2026-12-04T21:58Z",
-   "goal": false,
-   "under": 2942,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "LOCAL_MAC",
-     "at": "2026-12-04T21:58Z",
-     "text": "Published ada051a04b. The HTTPS fixture forwarded an actual signed request to a disposable MavServer and streamed its signed configuration. Exact-limit and oversize cases passed, along with Unity enrollment 4/4."
+     "by": "MAC_UNIVERSAL",
+     "at": "2026-12-05T20:04Z",
+     "text": "Implemented on main at b0a165946b. iPhone builds bundle Brigade68 and allow opt-in to the active profile. Xcode asset compiler and 27 focused Unity tests passed. Verify real icon changes and a failed profile switch on the next signed iPhone"
     }
    ]
   },
@@ -6713,26 +5204,6 @@
    ]
   },
   {
-   "n": 2983,
-   "name": "Read Android route journal pages in blocks without changing the durable record format",
-   "done": "2026-12-05T07:42Z",
-   "goal": false,
-   "under": 2981,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_NAV",
-     "at": "2026-12-05T07:42Z",
-     "text": "Published 6ca6301af2. Native Android journal (26) and recorder (101) checks passed, including interrupted writes, gap distance, paging, and restart."
-    }
-   ]
-  },
-  {
    "n": 2984,
    "name": "Coalesce iPhone journal catch-up checkpoints and keep the durable cursor paired with its points",
    "done": "",
@@ -6749,66 +5220,6 @@
      "by": "CODEX_MAC_NAV",
      "at": "2026-12-05T08:40Z",
      "text": "iPhone device check on a build containing 79c06ab2cd. Record beyond 8,192 fixes, lock and reopen during multi-page catch-up, then Pause or Save during replay. Relaunch to verify order, GPS gaps, and exactly one exported route. Inspect the l"
-    }
-   ]
-  },
-  {
-   "n": 2985,
-   "name": "Move iPhone and desktop active track points out of settings into a durable paged journal. Keep a bounded live preview",
-   "done": "2026-12-05T08:41Z",
-   "goal": false,
-   "under": 2981,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_NAV",
-     "at": "2026-12-05T08:41Z",
-     "text": "Published 79c06ab2cd. Recoverable paged storage and bounded live preview. 121 Unity tests passed including 24,000-point recovery. iPhone check stays on #2984."
-    }
-   ]
-  },
-  {
-   "n": 2986,
-   "name": "Remove whole-track work from Routes publication and Android restart",
-   "done": "2026-12-05T08:41Z",
-   "goal": false,
-   "under": 2981,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_NAV",
-     "at": "2026-12-05T08:41Z",
-     "text": "Published 79c06ab2cd. Route preparation and intersection cleanup run on a worker. Android restart uses durable distance metadata. Java journal and recorder hosts passed. Android check stays on #2982."
-    }
-   ]
-  },
-  {
-   "n": 2987,
-   "name": "Temporarily hide the warning button in the MavChat GPS panel (no goal fits)",
-   "done": "2026-12-05T07:46Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
-    {
-     "by": "CODEX_MAC_NAV",
-     "at": "2026-12-05T07:46Z",
-     "text": "Pushed 43e0c34833 to main. MavChat GPS hides its Drone warnings button. The GPS grid respects the hidden prefab control. All 17 NavigatorSharingControlTests passed."
     }
    ]
   },
@@ -6857,8 +5268,8 @@
     },
     {
      "by": "CODEX_MAC_WM_917",
-     "at": "2026-12-05T11:23Z",
-     "text": "iPhone 917 reproduced persistent gaps after the earlier cleanup fix. 2d9876d977 caps repeated legacy inventory scans and b48c52be4e preserves refinement through deleted parents. 7bc3ecdf91 adds webmercator.index and a paired iOS readout wit"
+     "at": "2026-12-05T12:12Z",
+     "text": "Physical iPhone 920: paired ios-map succeeded online and offline. Cached imagery stayed visible with Wi-Fi/cellular off (269 textured patches; SQLite Ready, zero read failures). Reconnection returned NoInternet to Active and batches rose 32"
     }
    ]
   },
@@ -6888,7 +5299,18 @@
    "flags": [],
    "held": [],
    "steps": [],
-   "notes": []
+   "notes": [
+    {
+     "by": "cloud-wireguard",
+     "at": "2026-12-05T14:55Z",
+     "text": "(retracted: wrong task)"
+    },
+    {
+     "by": "GETAC_WORKER",
+     "at": "2026-12-07T02:26Z",
+     "text": "5c129807a67: KeepAwake.Windows.Apply on Mac holds IOKit assertions from the same flags (PreventUserIdleSystemSleep for ES_SYSTEM_REQUIRED, PreventUserIdleDisplaySleep for ES_DISPLAY_REQUIRED, released when off and at shutdown); Keep screen "
+    }
+   ]
   },
   {
    "n": 2992,
@@ -6902,7 +5324,13 @@
    "flags": [],
    "held": [],
    "steps": [],
-   "notes": []
+   "notes": [
+    {
+     "by": "GETAC_WORKER",
+     "at": "2026-12-05T20:27Z",
+     "text": "ec88696fc98: StartRuntimePolicy no longer forces NeverSleep; KeepAwake.Windows.Apply sets Screen.sleepTimeout from PreventSleep on Android/iOS (on=NeverSleep, off=SystemSetting), OnDisable gives SystemSetting back, toggle shown on phones. D"
+    }
+   ]
   },
   {
    "n": 2993,
@@ -6930,6 +5358,551 @@
    "flags": [],
    "held": [],
    "steps": [],
+   "notes": [
+    {
+     "by": "GETAC_WORKER",
+     "at": "2026-12-05T19:46Z",
+     "text": "6338e5cf245: chat attachment row reads CodingScene.ShareCaption (Pending=Queued to send, link wait and every Failed reason named; Waiting only for peer offline/link/version/confirmation). Android permission revoked = GpsState.NoAccess (Perm"
+    }
+   ]
+  },
+  {
+   "n": 2995,
+   "name": "Web Mercator updates a visible stale parent from its newer finer tile",
+   "done": "",
+   "goal": true,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [
+    {
+     "t": "Measure the visible zoom-out on the iPhone build with the fix and confirm erased quadrants stay erased",
+     "x": false
+    }
+   ],
+   "notes": [
+    {
+     "by": "CODEX_MAC_WM_PARENT",
+     "at": "2026-12-05T12:22Z",
+     "text": "Qui\u0301z reports a visible old parent while its newer child is visible one zoom closer. All four saved iPhone 920 reports show parent-drill WaitingAfterError before, during and after reconnect; SQLite read failures stayed zero. The failure can"
+    },
+    {
+     "by": "GETAC_WORKER",
+     "at": "2026-12-07T03:55Z",
+     "text": "9b9206fa196: a failed parent (PlugCoarserTile failed) stayed plugged until store inputs changed (commit/accept sequence, epoch, cleanup walks); a quiet iPhone has none, so WaitingAfterError held the stale parent all session. Inputs.FailedRe"
+    },
+    {
+     "by": "MAC_VISIBLE_PARENTS",
+     "at": "2026-12-07T04:49Z",
+     "text": "Device check on paired iPhone. Required build iOS containing 9e20e5ab09. Invalidate all in Settings, zoom into four children and back out. Check how soon the visible parent updates and that erased quadrants stay erased. Checks already run. "
+    }
+   ]
+  },
+  {
+   "n": 2996,
+   "name": "Include SkyMap DevMode diagnostics in the next private MAV Control Windows Development build. Build from main containing 0407e22117 with the Windows Development configuration. On a bench",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "GETAC_WORKER",
+     "at": "2026-12-05T21:35Z",
+     "text": "Built 2026-12-05 from main 8041ff3085e (contains 0407e22117), Windows Development (-profileWindowsPlayer, Mono, Brigade 68, v923), Build Finished: Success. Player folder Builds/Profiling/Division_Brigade_68/Windows/20261205-212439-293; zip "
+    }
+   ]
+  },
+  {
+   "n": 2997,
+   "name": "One Universal MAV Control release per platform and channel preserves existing installs and can switch between saved Network profiles while keeping protected peer traffic end-to-end encrypted.",
+   "done": "",
+   "goal": true,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [
+    {
+     "t": "Verify slot-less WireGuard on each supported platform and preserve the external tunnel choice",
+     "x": false
+    },
+    {
+     "t": "Save baked Brigade settings and verify an in-place update from a real Brigade install",
+     "x": false
+    },
+    {
+     "t": "Verify a failed Network profile switch leaves the previous network selected",
+     "x": false
+    },
+    {
+     "t": "Verify enrolled devices exchange protected traffic through Galera while keeping their signed peer sessions",
+     "x": false
+    },
+    {
+     "t": "Verify the shared update offer, bundled alternate icon preference and locked-iPhone Chat flow",
+     "x": false
+    }
+   ],
+   "notes": [
+    {
+     "by": "MAC_69E_VERIFY",
+     "at": "2026-12-05T20:26Z",
+     "text": "Verified exact main 242bd7352c: Routing Server Chat push 37 and Chat mailbox 24 checks pass. Native notification extension compiled and linked against iPhoneOS SDK 27.2 for arm64 and iOS 16. The linked result is an unsigned host-side check."
+    },
+    {
+     "by": "MAC_MAVCHAT_SIGNING",
+     "at": "2026-12-06T12:44Z",
+     "text": "The MavChat App Group is now registered and assigned to the iOS app and notification extension. Installed matching Apple distribution profiles, plus renewed the macOS profile invalidated by the App ID change. iOS --require-mavchat and macOS"
+    },
+    {
+     "by": "GETAC_WORKER",
+     "at": "2026-12-07T06:29Z",
+     "text": "Universal 927 published on test for Android and Windows (source 8572c3dd8ce): test-r927-Universal-8572c3dd8ce8-3e2f033372e9, so Install on another device can offer it by QR. Key held in the Getac Editor (editor-key-imported). Fixed on the w"
+    }
+   ]
+  },
+  {
+   "n": 2998,
+   "name": "Sign the first MAV Control Windows release on the Windows build station after the publisher activates the code-signing certificate. Use an operator-approved signing session for the player and first-pa",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 2999,
+   "name": "App updates",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 3000,
+   "name": "Public downloads repo",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 3001,
+   "name": "MavServer",
+   "done": "",
+   "goal": false,
+   "under": 2942,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 3002,
+   "name": "Universal build migration",
+   "done": "",
+   "goal": false,
+   "under": 2997,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 3003,
+   "name": "MavServer keys",
+   "done": "",
+   "goal": false,
+   "under": 2942,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 3004,
+   "name": "Release feed",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 3005,
+   "name": "Finalizing a Positioned 3D Model Generation capture improves the map through Orthophoto, Elements and finer terrain",
+   "done": "",
+   "goal": true,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [
+    {
+     "t": "In the Editor, finalize a Positioned capture and confirm all saved photos are considered for Orthophoto publication",
+     "x": false
+    },
+    {
+     "t": "Classify the published Orthophoto coverage with the overhead Elements classifier and retain existing Elements outside the new imagery",
+     "x": false
+    },
+    {
+     "t": "Publish fine local terrain from paired frame depth with nominal Elements lift subtracted where measured trees or buildings supply the surface",
+     "x": false
+    },
+    {
+     "t": "Reopen a baked area and compare Orthophoto, Elements and base terrain against positioned photos and measured heights",
+     "x": false
+    }
+   ],
+   "notes": [
+    {
+     "by": "codex-finalize",
+     "at": "2026-12-05T23:12Z",
+     "text": "Main 8a69b76486 adds overhead Elements classification after the final Orthophoto writes. Only freshly covered pixels are eligible to edit Elements. Offline C# compilation passed. #3006 covers the live Finalize and reopen check. #3007 covers"
+    }
+   ]
+  },
+  {
+   "n": 3006,
+   "name": "Verify Finalize publishes the Orthophoto and derives Elements from its new coverage in the Editor",
+   "done": "",
+   "goal": false,
+   "under": 3005,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [
+    "verify-only"
+   ],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 3007,
+   "name": "Publish sparse local terrain from finalized frame depth with Elements lift removed",
+   "done": "",
+   "goal": false,
+   "under": 3005,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "codex-finalize",
+     "at": "2026-12-06T07:33Z",
+     "text": "Main 6ae3111829. TestRun Finalize baked all 4 positioned Kenilworth photos, classified their Orthophoto, saved 17,161 terrain posts and subtracted lift at 29 posts. On reopen the renderer built 9 pages using 1,560 saved height samples. Leve"
+    }
+   ]
+  },
+  {
+   "n": 3008,
+   "name": "Universal is the only build",
+   "done": "",
+   "goal": false,
+   "under": 2997,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [
+    {
+     "t": "SPECs updated: WireGuard Only, Data Sync, App Update, Nightly_Build (RemoteSensors build marked legacy)",
+     "x": true
+    },
+    {
+     "t": "Stop building and publishing the RemoteSensors variant (Build-Nightly.ps1 -TesterGroupConfig path, catalog entry)",
+     "x": false
+    },
+    {
+     "t": "Ship the RemoteSensors workflow set as a built-in default config of Universal",
+     "x": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "n": 3009,
+   "name": "Use slotless WireGuard in macOS and Linux MAV Control players. Reuse the current userspace netstack and wire profile import",
+   "done": "",
+   "goal": false,
+   "under": 2997,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "MAC_DESKTOP_WG",
+     "at": "2026-12-06T07:46Z",
+     "text": "Device check on Mac mini and SMOKER Linux player test station. Required build 29b6b953cc. On updated macOS and Linux players keep the legacy external WireGuard VPN connected, select enrolled 69e, exchange signed peer Chat, switch to Externa"
+    }
+   ]
+  },
+  {
+   "n": 3011,
+   "name": "Implement MavServer Docker ownership claim for 68r. Server Admin launches the reusable Compose bundle with a public owner record. Founding owner pastes a private one-time claim invitation in MAV Contr",
+   "done": "",
+   "goal": false,
+   "under": 2997,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "MAC_SERVER_OWNER",
+     "at": "2026-12-06T10:21Z",
+     "text": "Device check on MAV Control player and 68r Linux Docker host. Required build 511047e654. In an updated player copy the public owner record. Deploy a fresh 68r bundle on Linux, paste the private claim code on its owner device, publish the fi"
+    }
+   ]
+  },
+  {
+   "n": 3013,
+   "name": "Editor",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 3015,
+   "name": "Root Admin QR fresh install on iPhone and Android. Device Enrollment SPEC",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "root-admin-enrollment",
+     "at": "2026-12-07T03:56Z",
+     "text": "Galera Root Admin Trial verified through signed HTTPS and kernel WireGuard. iOS 927 remains in external beta review; public QR install link awaits approval. No iPhone/iPad is reachable. Android run 47744200191 waits for a Getac runner, whic"
+    },
+    {
+     "by": "corp3-root-admin",
+     "at": "2026-12-07T05:40Z",
+     "text": "Main e3c26a896a adds the black Root Admin confirmation and saves pending setup before closing. Use a new Universal build and a disposable install. Confirm offline, reopen MAV Control while offline, verify Networks shows the unregistered key"
+    }
+   ]
+  },
+  {
+   "n": 3017,
+   "name": "Verify Unity Console fixes in a fresh Android build and check the Depth Anything compute shader import in Edit Mode",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [
+    "verify-only"
+   ],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 3018,
+   "name": "Getac Universal Android release for invitation QR downloads. Ship a signed APK that a new user can download from the reusable Group 3 invitation.",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [
+    {
+     "t": "Build a signed Universal Android ARM64 APK from current main with no bundled Brigade configuration. Use the local Getac build if its Actions runner is unavailable, after checking for an active build.",
+     "x": false
+    },
+    {
+     "t": "Publish the build through the approved Android installer path and make Download app select it from the reusable Member invitation. Use the approved protected installer flow for any sealed package.",
+     "x": false
+    },
+    {
+     "t": "On a disposable Android device without MAV Control installed, scan the live Group 3 invitation, tap Download app, install, and reopen the same invitation. Verify the Third Corps join screen, enter a n",
+     "x": false
+    },
+    {
+     "t": "Record the build number, source commit, published download link, and end-to-end result. Use this Android build for the existing Root Admin QR check in task 3015.",
+     "x": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "n": 3019,
+   "name": "Street View Photo Suggestions on Windows Editor still refines only the selected photo. Implement view-local Automatic anchoring and Tension Solver from Street View SPEC",
+   "done": "2026-12-07T14:17Z",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "Codex",
+     "at": "2026-12-07T14:17Z",
+     "text": "On main at fe5d395547. Normal Windows Editor, Sheffield: 53 solved and saved, 12 Web Mercator corner matches across four photos, 0.525 px reprojection. Median horizontal error on five held-out survey points 22.32 m to 0.55 m. A second run r"
+    }
+   ]
+  },
+  {
+   "n": 3020,
+   "name": "Street View Suggestions > Processing",
+   "done": "2026-12-07T16:23Z",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "codex-sheffield",
+     "at": "2026-12-07T16:23Z",
+     "text": "Passed in the normal Windows Unity Editor with the anchoring code from 380457745b. Automatic Anchoring on and Tension Solver off. All 53 original Sheffield photos matched and saved, one Elements-guided map placement confirmed by two picture"
+    }
+   ]
+  },
+  {
+   "n": 3021,
+   "name": "Update MAV Control Test builds for Android and Windows and package the Linux player from current main",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "Codex",
+     "at": "2026-12-07T17:48Z",
+     "text": "The iOS and macOS build workflow is queued at 0a45d25959: https://github.com/quizcanners/MAV_Control/actions/runs/47882980496. Check its TestFlight delivery receipts and resume on the Mac only if it skips or fails to deliver."
+    }
+   ]
+  },
+  {
+   "n": 3022,
+   "name": "MavChat across Networks",
+   "done": "",
+   "goal": false,
+   "under": 2172,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 3023,
+   "name": "MavServer security hardened to the compromises in Tools/RoutingServer/SPEC.md 'Security': no public TCP listener on native servers, own enrollment slots and edge rate limit, signed road edits, pinned ",
+   "done": "",
+   "goal": true,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [
+    {
+     "t": "Bind the HTTP listener to hub address and loopback and drop ufw allow TCP in install.sh",
+     "x": false
+    },
+    {
+     "t": "Enrollment gets its own request slots; host HTTPS edge rate-limits per client address",
+     "x": false
+    },
+    {
+     "t": "Road blockers and roads need the member's signed session; deleting another's blocker needs an Admin",
+     "x": false
+    },
+    {
+     "t": "no-new-privileges and image digests in Compose",
+     "x": false
+    },
+    {
+     "t": "Drop legacy manifest path (3004), retire native root service (3003), replace ROOT_KEY_RUNBOOK",
+     "x": false
+    }
+   ],
    "notes": []
   }
  ],
@@ -6951,68 +5924,48 @@
    "since": "2026-12-03T08:27Z"
   },
   {
-   "screen": "Compass",
-   "since": "2026-12-05T10:43Z"
+   "screen": "Notifications / Clipboard",
+   "since": "2026-12-06"
   },
   {
-   "screen": "Main/PhotoProcessing",
-   "since": "2026-12-04T20:23Z"
+   "screen": "Settings/Network/Authentication",
+   "since": "2026-12-06"
   },
   {
-   "screen": "Settings/View",
-   "since": "2026-11-27T12:12Z"
+   "screen": "Settings/Share and Main/Peers",
+   "since": "2026-12-06"
   },
   {
-   "screen": "Processes",
-   "since": "2026-11-28T12:50Z"
-  },
-  {
-   "screen": "Chat/Peers",
-   "since": "2026-11-28T13:20Z"
-  },
-  {
-   "screen": "Chat/Home",
-   "since": "2026-11-28T13:20Z"
-  },
-  {
-   "screen": "Chat/Messages",
-   "since": "2026-11-28T13:20Z"
-  },
-  {
-   "screen": "Video/Processing",
-   "since": "2026-11-28T13:20Z"
+   "screen": "Main/Layers",
+   "since": "2026-12-06T06:05Z"
   },
   {
    "screen": "Main/Map",
-   "since": "2026-11-28T13:20Z"
-  },
-  {
-   "screen": "Main/Notifications",
-   "since": "2026-11-28T13:20Z"
-  },
-  {
-   "screen": "Mav Chat",
-   "since": "2026-11-28T13:35Z"
+   "since": "2026-12-05T18:44Z"
   },
   {
    "screen": "Web Mercator",
-   "since": "2026-11-28T13:35Z"
+   "since": "2026-12-05T15:41Z"
   },
   {
-   "screen": "Settings/Updates",
-   "since": "2026-11-28T13:35Z"
+   "screen": "Main/MapSource",
+   "since": "2026-12-05T14:46Z"
   },
   {
-   "screen": "Settings Motorola IP",
-   "since": "2026-11-28T13:35Z"
+   "screen": "Map/Painting",
+   "since": "2026-12-06T20:42Z"
   },
   {
-   "screen": "Orthophoto",
-   "since": "2026-11-28T13:35Z"
+   "screen": "Main/Menu",
+   "since": "2026-12-06T16:51Z"
   },
   {
-   "screen": "MGRS grid",
-   "since": "2026-11-28T13:35Z"
+   "screen": "Photo",
+   "since": "2026-12-05T13:35Z"
+  },
+  {
+   "screen": "Compass",
+   "since": "2026-12-05T10:43Z"
   },
   {
    "screen": "Video Capture",
@@ -7020,7 +5973,7 @@
   },
   {
    "screen": "Chat",
-   "since": "2026-11-28T17:05Z"
+   "since": "2026-12-07T06:37Z"
   },
   {
    "screen": "Screen Saver",
@@ -7032,7 +5985,7 @@
   },
   {
    "screen": "Pilot View",
-   "since": "2026-12-02T13:06Z"
+   "since": "2026-12-08T13:11Z"
   },
   {
    "screen": "Altitude scroller",
@@ -7104,7 +6057,7 @@
   },
   {
    "screen": "Suggestions",
-   "since": "2026-12-03T15:39Z"
+   "since": "2026-12-08"
   },
   {
    "screen": "Mav Chat Route",
@@ -7125,8 +6078,56 @@
   {
    "screen": "Settings/Data/SkyMap",
    "since": "2026-12-05T08:30Z"
+  },
+  {
+   "screen": "Install-Update",
+   "since": "2026-12-05T15:36Z"
+  },
+  {
+   "screen": "Photogrammetry/Processing",
+   "since": "2026-12-08T08:00Z"
+  },
+  {
+   "screen": "Data/KML-KMZ-Import",
+   "since": "2026-12-08"
+  },
+  {
+   "screen": "Waypoints/Route editor",
+   "since": "2026-12-08"
+  },
+  {
+   "screen": "Settings/Map",
+   "since": "2026-12-08T12:42Z"
+  },
+  {
+   "screen": "Settings/Map/Layers",
+   "since": "2026-12-08T12:42Z"
+  },
+  {
+   "screen": "Settings/Map/Advanced",
+   "since": "2026-12-08T12:42Z"
+  },
+  {
+   "screen": "Settings/Networks",
+   "since": "2026-12-08T12:42Z"
+  },
+  {
+   "screen": "Settings/Data",
+   "since": "2026-12-08T12:42Z"
+  },
+  {
+   "screen": "Settings/Video",
+   "since": "2026-12-08T12:42Z"
+  },
+  {
+   "screen": "Settings/System",
+   "since": "2026-12-08T12:42Z"
+  },
+  {
+   "screen": "Settings/Drones/SineLink",
+   "since": "2026-12-08T13:23Z"
   }
  ],
- "source_revision": "6ec345d535155587bfbdd363df2a21604b3b507a",
- "board_revision": "808c8f287ccd52ad3b44e3e658733e91fd833c91"
+ "source_revision": "0feb433e3e9a21a2e56032fabda524dc738a2ebb",
+ "board_revision": "0331585b11ec0e14e69122b97e7b69b3cb32a8e2"
 }
