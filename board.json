@@ -5903,7 +5903,13 @@
      "x": false
     }
    ],
-   "notes": []
+   "notes": [
+    {
+     "by": "cloud-security",
+     "at": "2026-12-08T13:53Z",
+     "text": "spec brief: Like Tailscale's control server, MavServer exposes only enrollment and the tunnel to the internet, and every write is tied to a member. Review 2026-12-08 on main: native install.sh publishes the TCP listener to the internet so /"
+    }
+   ]
   }
  ],
  "verify": [
@@ -6129,5 +6135,5 @@
   }
  ],
  "source_revision": "0feb433e3e9a21a2e56032fabda524dc738a2ebb",
- "board_revision": "0331585b11ec0e14e69122b97e7b69b3cb32a8e2"
+ "board_revision": "ca43c7ff8727e77c56a7cce9be62aca492e890f8"
 }
