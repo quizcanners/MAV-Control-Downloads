@@ -6056,25 +6056,22 @@
   {
    "n": 3032,
    "name": "Rename VPN to Network profile in code",
-   "done": "",
+   "done": "2026-12-09T19:39Z",
    "goal": false,
    "under": 2673,
    "ticks": [],
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [
-    {
-     "who": "pivot-renames",
-     "since": "2026-12-09T19:31Z",
-     "noted": "",
-     "progress": 0,
-     "ticked": 0,
-     "total": 0
-    }
-   ],
+   "held": [],
    "steps": [],
-   "notes": []
+   "notes": [
+    {
+     "by": "pivot-renames",
+     "at": "2026-12-09T19:39Z",
+     "text": "On main c770e1b6f6. Uncompiled. Kept stored names: Persistent.RoutingServer, Persistent.Vpns, TesterGroupConfig in passport, Loc keys. Tools/RoutingServer folder and binary unchanged. SPECs updated."
+    }
+   ]
   },
   {
    "n": 3033,
@@ -6596,5 +6593,5 @@
   }
  ],
  "source_revision": "c770e1b6f67a2fd81489e6f35ff164e60ec46ffd",
- "board_revision": "35ea3634f3b1615bcc597330f04646cad9e06f69"
+ "board_revision": "17c9c7ef3b1ca1498db5922239b547c94614509f"
 }
