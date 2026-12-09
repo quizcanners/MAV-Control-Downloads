@@ -3,9 +3,9 @@ import { relay } from './configuration.mjs';
 
 const requestOptions = signal => ({ method: 'GET', credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer', signal });
 
-async function admitCatalog(descriptor, signal) {
+async function admitCatalog(catalogBase, descriptor, signal) {
   let response;
-  try { response = await fetch(relay + 'catalog', requestOptions(signal)); }
+  try { response = await fetch(catalogBase + 'catalog', requestOptions(signal)); }
   catch { throw new UnsealError('catalog'); }
   if (!response.ok || !response.body) throw new UnsealError('catalog');
   const limit = 1024 * 1024, bytes = new Uint8Array(limit), reader = response.body.getReader();
@@ -73,13 +73,13 @@ async function run(message, controller) {
         || !Number.isSafeInteger(descriptor.version) || descriptor.version < 1
         || !['stable', 'test'].includes(descriptor.channel) || typeof descriptor.division !== 'string'
         || typeof descriptor.filename !== 'string' || !['android-arm64', 'windows-x64'].includes(descriptor.platform)) throw new UnsealError('descriptor');
-    if (message.url !== relay + descriptor.sha256) throw new UnsealError('source');
+    const catalogBase = message.fromUpdates === true ? relay + 'releases/' : relay;
     const directory = await (await navigator.storage.getDirectory()).getDirectoryHandle('mav-control-installer', { create: true });
     handle = await directory.getFileHandle('pending', { create: true });
     // The default readwrite mode is exclusive. Another tab/worker must fail busy, not queue ownership.
     try { access = await handle.createSyncAccessHandle(); }
     catch (error) { throw new UnsealError(error?.name === 'NoModificationAllowedError' ? 'busy' : 'storage'); }
-    await admitCatalog(descriptor, controller.signal);
+    await admitCatalog(catalogBase, descriptor, controller.signal);
     access.truncate(0); // Explicit new start may replace only this owner's fixed private pending file.
     let position = 0;
     const sink = { write(bytes) {
@@ -90,14 +90,15 @@ async function run(message, controller) {
         at += count; position += count;
       }
     } };
-    const response = await fetch(relay + descriptor.sha256, requestOptions(controller.signal));
+    const response = await fetch(catalogBase + descriptor.sha256, requestOptions(controller.signal));
     if (!response.ok || !response.body) throw new UnsealError('source');
-    await unseal(response.body, descriptor, key, sink, controller.signal,
+    const {written} = await unseal(response.body, descriptor, key, sink, controller.signal,
       value => self.postMessage({ type: 'progress', received: value.received, total: value.total }));
     if (controller.signal.aborted) throw new UnsealError('cancelled');
     access.flush();
     const file = await handle.getFile();
     if (controller.signal.aborted) throw new UnsealError('cancelled');
+    if (file.size !== written) throw new UnsealError('storage');
     // Only the authenticated completed private file becomes visible to the page.
     // Keep its exclusive handle while Save is available: another tab must not overwrite its backing file.
     self.postMessage({ type: 'ready', file });

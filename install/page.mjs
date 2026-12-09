@@ -1,6 +1,5 @@
 import {validName} from '../join/invitation.mjs';
 import {readHandoff, handoffFragment, appLink, compatible} from './handoff.mjs';
-import {relay} from './configuration.mjs';
 
 const node = id => document.getElementById(id);
 let worker, objectUrl, state = 'idle';
@@ -17,19 +16,24 @@ window.addEventListener('pagehide', () => {
   state = 'idle';
   node('save').hidden = true; node('save').removeAttribute('href');
   node('cancel').hidden = true;
-  node('status').textContent = 'Запрошення збережене. За потреби завантажте інсталятор знову. / Your invitation is retained. Download the installer again if needed.';
+  node('status').textContent = 'За потреби завантажте інсталятор знову. / Download the installer again if needed.';
   refreshControls?.();
 });
 window.addEventListener('pageshow', () => refreshControls?.());
 window.addEventListener('hashchange', () => { release(); location.reload(); });
 try {
   const entry = readHandoff(location.hash), name = node('name'), open = node('open');
+  const fromUpdates = entry.setup === 'install';
+  if (fromUpdates) document.title = 'MAV Control · Установити / Install';
   const supported = compatible(entry.descriptor.platform, navigator.userAgent);
   const label = entry.descriptor.platform === 'android-arm64' ? 'Android ARM64' : 'Windows x64';
   if (entry.installOnly) {
     node('inviter').hidden = true;
     for (const element of [node('nameLabel'), name, node('nameIssue'), open.parentElement, node('joinHelp')]) element.hidden = true;
-    node('resume').textContent = 'Після встановлення поверніться до запрошення Root Admin. / After installing, return to the Root Admin invitation.';
+    node('downloadHeading').hidden = true;
+    node('resume').hidden = fromUpdates;
+    if (!fromUpdates)
+      node('resume').textContent = 'Після встановлення поверніться до запрошення Root Admin. / After installing, return to the Root Admin invitation.';
   } else node('inviter').textContent = 'Запрошує / Invited by: ' + entry.inviter;
   node('package').textContent = label + ' · ' + entry.descriptor.division + ' · ' + entry.descriptor.channel + ' · ' + entry.descriptor.version;
   node('journey').hidden = false;
@@ -58,7 +62,7 @@ try {
     node('status').textContent = 'Завантажуємо та перевіряємо / Downloading and verifying…'; refresh();
     function fail(code) {
       release(); state = 'failed'; node('cancel').hidden = true;
-      node('status').textContent = code === 'cancelled' ? 'Скасовано. Запрошення збережене. / Cancelled. Your invitation is retained.'
+      node('status').textContent = code === 'cancelled' ? 'Скасовано / Cancelled'
         : 'Не вдалося перевірити інсталятор. Повторіть спробу або попросіть нове посилання. / The installer could not be verified. Retry or ask the inviter for a new link.';
       refresh();
     }
@@ -71,17 +75,17 @@ try {
           node('status').textContent = 'Завантажуємо та перевіряємо / Downloading and verifying: '
             + Math.min(100, Math.floor(100 * data.received / entry.descriptor.size)) + '%';
         } else if (data?.type === 'ready' && state === 'downloading' && data.file instanceof Blob
-            && data.file.size === entry.descriptor.size - 56) {
+            && data.file.size > 0 && data.file.size <= entry.descriptor.size - 56) {
           objectUrl = URL.createObjectURL(data.file); state = 'ready';
           const save = node('save'); save.href = objectUrl; save.download = entry.descriptor.filename; save.hidden = false;
           node('cancel').hidden = true;
-          node('status').textContent = 'Інсталятор перевірено. Збережіть і встановіть його, потім поверніться сюди. / Installer verified. Save and install it, then return here.';
+          node('status').textContent = 'Інсталятор перевірено. Збережіть і встановіть його. / Installer verified. Save and install it.';
           refresh(); // Keep the prepared file's exclusive owner until this page releases its Save URL.
         } else if (data?.type === 'error') fail(data.code);
         else if (data?.type === 'ready') fail(state === 'cancelling' ? 'cancelled' : 'integrity');
       };
       const key = entry.key.slice().buffer;
-      worker.postMessage({descriptor: entry.descriptor, key, url: relay + entry.descriptor.sha256}, [key]);
+      worker.postMessage({descriptor: entry.descriptor, key, fromUpdates}, [key]);
     } catch { fail('worker'); }
   });
   refresh();
