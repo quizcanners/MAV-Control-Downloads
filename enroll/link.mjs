@@ -65,10 +65,7 @@ export function universalTestFlightLink(catalog) {
   return matching.sort((a, b) => b.version - a.version)[0]?.url ?? null;
 }
 
-export function universalAndroidLink(catalog) {
-  if (catalog?.schema !== 1 || !Array.isArray(catalog.packages)) return null;
-  const releases = catalog.packages.filter(row => row?.division === 'Universal' && row.platform === 'android-arm64'
-    && Number.isSafeInteger(row.version) && row.version >= 927 && typeof row.url === 'string'
-    && /^https:\/\/github\.com\/quizcanners\/mav-control-downloads\/releases\/download\/[A-Za-z0-9._-]+\/[A-Za-z0-9._%-]+\.apk$/i.test(row.url));
-  return releases.sort((a, b) => b.version - a.version)[0]?.url ?? null;
+export function readDownloadGrant(fragment) {
+  const match = /&download=([A-Za-z0-9_-]{43})$/.exec(fragment);
+  return match ? {fragment: fragment.slice(0, match.index), grant: match[1]} : {fragment, grant: null};
 }
