@@ -6101,25 +6101,22 @@
   {
    "n": 3034,
    "name": "Rename ServerSpecs to the content of a Network profile and SO_TesterGroupConfig to SO_BakedNetworkProfile (the profile baked into a build); LegacyBrigadeBranding keeps its name until the Brigade-to-Un",
-   "done": "",
+   "done": "2026-12-09T19:39Z",
    "goal": false,
    "under": 2673,
    "ticks": [],
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [
-    {
-     "who": "pivot-renames",
-     "since": "2026-12-09T19:31Z",
-     "noted": "",
-     "progress": 0,
-     "ticked": 0,
-     "total": 0
-    }
-   ],
+   "held": [],
    "steps": [],
-   "notes": []
+   "notes": [
+    {
+     "by": "pivot-renames",
+     "at": "2026-12-09T19:39Z",
+     "text": "On main c770e1b6f6. Uncompiled. Kept stored names: Persistent.RoutingServer, Persistent.Vpns, TesterGroupConfig in passport, Loc keys. Tools/RoutingServer folder and binary unchanged. SPECs updated."
+    }
+   ]
   },
   {
    "n": 3035,
@@ -6589,5 +6586,5 @@
   }
  ],
  "source_revision": "c770e1b6f67a2fd81489e6f35ff164e60ec46ffd",
- "board_revision": "05d7ab3f3f5981c978262e6dc108a38c9bb0833f"
+ "board_revision": "a2a4c2d9541ebdf8fad65482b9e59ae3db2a5310"
 }
