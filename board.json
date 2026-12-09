@@ -5794,45 +5794,21 @@
      "x": false
     }
    ],
-   "notes": []
-  },
-  {
-   "n": 3019,
-   "name": "Street View Photo Suggestions on Windows Editor still refines only the selected photo. Implement view-local Automatic anchoring and Tension Solver from Street View SPEC",
-   "done": "2026-12-07T14:17Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
    "notes": [
     {
-     "by": "Codex",
-     "at": "2026-12-07T14:17Z",
-     "text": "On main at fe5d395547. Normal Windows Editor, Sheffield: 53 solved and saved, 12 Web Mercator corner matches across four photos, 0.525 px reprojection. Median horizontal error on five held-out survey points 22.32 m to 0.55 m. A second run r"
-    }
-   ]
-  },
-  {
-   "n": 3020,
-   "name": "Street View Suggestions > Processing",
-   "done": "2026-12-07T16:23Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [],
-   "notes": [
+     "by": "Motorola-QR",
+     "at": "2026-12-09T17:57Z",
+     "text": "Moto g15 power on Android 15 downloaded Universal Test 927 from the GitHub release. All 301089944 bytes match the sealed catalog SHA-256 and the file starts with MAVSEAL1. Main 35bbd52b74 removes the bad link. The live enrollment page still"
+    },
     {
-     "by": "codex-sheffield",
-     "at": "2026-12-07T16:23Z",
-     "text": "Passed in the normal Windows Unity Editor with the anchoring code from 380457745b. Automatic Anchoring on and Tension Solver off. All 53 original Sheffield photos matched and saved, one Elements-guided map placement confirmed by two picture"
+     "by": "MAC_RELEASE",
+     "at": "2026-12-09T18:36Z",
+     "text": "December 9: Getac has a clean Universal Android source checkout at C:/Builds/Daily/mavandroid, with LFS checkout complete. Current main has shared release 935 reserved. The earlier PowerShell prompt cleared. Getac is still occupied by the s"
+    },
+    {
+     "by": "codex",
+     "at": "2026-12-09T19:24Z",
+     "text": "Approved pivot: direct production-signed Universal APK from private storage. Main b696179831 and Downloads fcf01c4d add an expiring, revocable Android invitation download. Static page is live and local Caddy/JS/Python checks passed. Getac i"
     }
    ]
   },
@@ -5910,6 +5886,277 @@
      "text": "spec brief: Like Tailscale's control server, MavServer exposes only enrollment and the tunnel to the internet, and every write is tied to a member. Review 2026-12-08 on main: native install.sh publishes the TCP listener to the internet so /"
     }
    ]
+  },
+  {
+   "n": 3024,
+   "name": "Peer Video on the Strong Tablet",
+   "done": "",
+   "goal": false,
+   "under": 3026,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "VideoQA",
+     "at": "2026-12-08T20:33Z",
+     "text": "Matched three retained Windows and Android sessions: Windows counted 1,342/1,331/1,364 packets and 117/117/120 frames; Android received zero packets and had zero decode failures in each. A separate encoder failure is now reported before a v"
+    }
+   ]
+  },
+  {
+   "n": 3025,
+   "name": "WHIP Restream on Windows",
+   "done": "2026-12-08T20:32Z",
+   "goal": false,
+   "under": 3026,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "VideoQA",
+     "at": "2026-12-08T20:32Z",
+     "text": "On one WHIP receiver, pre-deadline pictures stayed blue, the late H.264 chart appeared, and the replacement appeared without a reconnect. Three focused runs passed for H.264 and three for VP8. The relay requests the first keyframe when the "
+    }
+   ]
+  },
+  {
+   "n": 3026,
+   "name": "Peer Video and Restream deliver a playing file to the receiving screen without avoidable waits, and report what actually stopped the picture.",
+   "done": "",
+   "goal": true,
+   "under": 431,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [
+    {
+     "t": "On matching Windows and Strong Tablet builds, establish why an accepted MAV video session delivered zero packets and verify the first moving picture in both directions.",
+     "x": false
+    },
+    {
+     "t": "Compare the fullscreen WebRTC delay to numbered frames during steady playback and a deliberate stall on the updated tablet.",
+     "x": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "n": 3027,
+   "name": "Peer Video",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 3028,
+   "name": "Roll out the hosted MAV Control install QR from the App Update feed. Source ad57e9c70f. Publish the installer page and deploy the signed installer relay release after rollout authorization. On a fresh",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "codex",
+     "at": "2026-12-09T19:02Z",
+     "text": "QR browser fallback is live (downloads a79370d68576). A matching sealed release can be downloaded directly and opened locally by the QR page. Chrome verified the fallback, corrupt-file rejection and Save. Main now creates QR links from the "
+    }
+   ]
+  },
+  {
+   "n": 3029,
+   "name": "Peer Video and Restream preserve the detail, motion and proportions of a shared file at the receiving screen at a comparable bitrate.",
+   "done": "",
+   "goal": true,
+   "under": 431,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [
+    {
+     "t": "On matched MAV Control builds on Windows and the Strong Tablet, repeat the same numbered file in both directions. Record the negotiated codec, unique frame rate, freezes, packet loss and receiver pict",
+     "x": false
+    }
+   ],
+   "notes": [
+    {
+     "by": "VideoQuality",
+     "at": "2026-12-09T09:57Z",
+     "text": "a7bdc1947d on main. A 640x360 numbered chart on the Strong Tablet improved from 0.623 to 0.943 luma SSIM at 836 kbit/s VP8. Android also encoded all 120 pictures in five seconds at each size. Four WHIP runs recovered every encoded picture b"
+    },
+    {
+     "by": "VideoPair",
+     "at": "2026-12-09T13:31Z",
+     "text": "Strong Tablet build 934 matched the Windows Editor at cca95c5c90. The maintainer placed the visible map markers for testing. USB delivered all 120 numbered frames in both directions with VP8 and H.264, including all frames after a 500 ms so"
+    },
+    {
+     "by": "OrthoBench",
+     "at": "2026-12-09T13:42Z",
+     "text": "The controller-to-PC use case is faster Orthophoto processing. With the Strong Tablet as the controller stand-in, compare a prerecorded calibration scene with known camera placement on both machines. Include transfer time on the PC path. Re"
+    }
+   ]
+  },
+  {
+   "n": 3030,
+   "name": "MAV Control Drones showed two rows with the same name and video. On the reporting device",
+   "done": "",
+   "goal": false,
+   "under": 431,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 3031,
+   "name": "Rename Network/Routing Server to MavServer",
+   "done": "",
+   "goal": false,
+   "under": 2673,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [
+    {
+     "who": "pivot-renames",
+     "since": "2026-12-09T19:31Z",
+     "noted": "",
+     "progress": 0,
+     "ticked": 0,
+     "total": 0
+    }
+   ],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 3032,
+   "name": "Rename VPN to Network profile in code",
+   "done": "",
+   "goal": false,
+   "under": 2673,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 3033,
+   "name": "Move Legacy server-access code into a Legacy folder",
+   "done": "",
+   "goal": false,
+   "under": 2673,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 3034,
+   "name": "Rename ServerSpecs to the content of a Network profile and SO_TesterGroupConfig to SO_BakedNetworkProfile (the profile baked into a build); LegacyBrigadeBranding keeps its name until the Brigade-to-Un",
+   "done": "",
+   "goal": false,
+   "under": 2673,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": []
+  },
+  {
+   "n": 3035,
+   "name": "Photogrammetry Finalize to the map",
+   "done": "",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "CODEX",
+     "at": "2026-12-09T19:22Z",
+     "text": "Device check on Windows Editor with Sheffield and Wards Hill fixtures. Required build db0032267f or newer main. Run the round trip in Coordination/Verification/2026-12-09-photogrammetry-orthophoto.md. Check Pano360, Orthophoto edges, Elemen"
+    }
+   ]
+  },
+  {
+   "n": 3036,
+   "name": "Navigation Scenes",
+   "done": "2026-12-09T18:45Z",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "codex-navigation-blockers",
+     "at": "2026-12-09T18:45Z",
+     "text": "Published ee71d1bb3d on main and confirmed remote tip. Removed only Road blockers row creation from Navigation Scenes; saved blockers, editing and server sync implementation retained. Navigator and Road Routing SPECs updated. Scoped source "
+    }
+   ]
+  },
+  {
+   "n": 3037,
+   "name": "Data Kropyva",
+   "done": "2026-12-09T19:20Z",
+   "goal": false,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [],
+   "notes": [
+    {
+     "by": "codex-kropyva-txt",
+     "at": "2026-12-09T19:20Z",
+     "text": "Published 58b8039ad8 on main, push verified. Kropyva requested a file but PickPath excluded the Editor from file dispatch and opened its folder-only panel. File intent now goes directly to PickFiles; mobile multi-file fallback and desktop f"
+    }
+   ]
   }
  ],
  "verify": [
@@ -5947,7 +6194,7 @@
   },
   {
    "screen": "Main/Map",
-   "since": "2026-12-05T18:44Z"
+   "since": "2026-12-08"
   },
   {
    "screen": "Web Mercator",
@@ -5967,7 +6214,7 @@
   },
   {
    "screen": "Photo",
-   "since": "2026-12-05T13:35Z"
+   "since": "2026-12-08"
   },
   {
    "screen": "Compass",
@@ -6091,7 +6338,7 @@
   },
   {
    "screen": "Photogrammetry/Processing",
-   "since": "2026-12-08T08:00Z"
+   "since": "2026-12-08"
   },
   {
    "screen": "Data/KML-KMZ-Import",
@@ -6132,8 +6379,80 @@
   {
    "screen": "Settings/Drones/SineLink",
    "since": "2026-12-08T13:23Z"
+  },
+  {
+   "screen": "Menu/Map",
+   "since": "2026-12-08"
+  },
+  {
+   "screen": "Street View/Anchors",
+   "since": "2026-12-08"
+  },
+  {
+   "screen": "Menu/Layers and Diagnostics",
+   "since": "2026-12-08"
+  },
+  {
+   "screen": "Menu/Layers/Photos",
+   "since": "2026-12-08"
+  },
+  {
+   "screen": "Menu",
+   "since": "2026-12-08"
+  },
+  {
+   "screen": "Street View/Open File",
+   "since": "2026-12-08"
+  },
+  {
+   "screen": "Photos",
+   "since": "2026-12-08"
+  },
+  {
+   "screen": "Street View",
+   "since": "2026-12-08"
+  },
+  {
+   "screen": "Menu/Map/Offline",
+   "since": "2026-12-08"
+  },
+  {
+   "screen": "Photo Editing",
+   "since": "2026-12-08"
+  },
+  {
+   "screen": "Map Editing/Landmarks",
+   "since": "2026-12-08"
+  },
+  {
+   "screen": "Chat/Send",
+   "since": "2026-12-08"
+  },
+  {
+   "screen": "Chat/Send and Waypoints/Routes",
+   "since": "2026-12-08"
+  },
+  {
+   "screen": "Menu/Map/Vectors",
+   "since": "2026-12-08"
+  },
+  {
+   "screen": "Photo Editing / Photogrammetry",
+   "since": "2026-12-08"
+  },
+  {
+   "screen": "Actions",
+   "since": "2026-12-08"
+  },
+  {
+   "screen": "Main/Notifications",
+   "since": "2026-12-08T22:01Z"
+  },
+  {
+   "screen": "List Picker",
+   "since": "2026-12-08T22:01Z"
   }
  ],
- "source_revision": "0feb433e3e9a21a2e56032fabda524dc738a2ebb",
- "board_revision": "ca43c7ff8727e77c56a7cce9be62aca492e890f8"
+ "source_revision": "f88b02495aeee17a6de00e3c1242ad87a7c88e87",
+ "board_revision": "dec5b975d699c7ad87002eb168e65daf7c9d439c"
 }
