@@ -6076,29 +6076,25 @@
   {
    "n": 3033,
    "name": "Move Legacy server-access code into a Legacy folder",
-   "done": "",
+   "done": "2026-12-09T19:39Z",
    "goal": false,
    "under": 2673,
    "ticks": [],
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [
-    {
-     "who": "pivot-renames",
-     "since": "2026-12-09T19:31Z",
-     "noted": "",
-     "progress": 0,
-     "ticked": 0,
-     "total": 0
-    }
-   ],
+   "held": [],
    "steps": [],
    "notes": [
     {
      "by": "thread",
      "at": "2026-12-09T19:32Z",
      "text": "Also Legacy by the same rule: GoogleVpnDirectory and MavLink_VpnDirectory (the Google Sheets directory of VPN admins, 3 files) belong in the Legacy folder with the Google Sheets admin code."
+    },
+    {
+     "by": "pivot-renames",
+     "at": "2026-12-09T19:39Z",
+     "text": "On main c770e1b6f6. Uncompiled. Kept stored names: Persistent.RoutingServer, Persistent.Vpns, TesterGroupConfig in passport, Loc keys. Tools/RoutingServer folder and binary unchanged. SPECs updated."
     }
    ]
   },
@@ -6593,5 +6589,5 @@
   }
  ],
  "source_revision": "c770e1b6f67a2fd81489e6f35ff164e60ec46ffd",
- "board_revision": "17c9c7ef3b1ca1498db5922239b547c94614509f"
+ "board_revision": "05d7ab3f3f5981c978262e6dc108a38c9bb0833f"
 }
