@@ -1,6 +1,7 @@
+import {appLink as memberAppLink, readInvitation as readMemberInvitation} from '../enroll/link.mjs';
 import {readInvitation, validName, openLink} from '../join/invitation.mjs';
 
-const fields = ['invite', 'name', 'build', 'platform', 'file', 'size', 'sha256', 'setup'];
+const fields = ['invite', 'name', 'network', 'build', 'platform', 'file', 'size', 'sha256', 'setup'];
 const encoder = new TextEncoder();
 
 export function readHandoff(fragment) {
@@ -13,16 +14,21 @@ export function readHandoff(fragment) {
     values.set(field, decodeURIComponent(pair.slice(equals + 1).replace(/\+/g, ' ')));
   }
   const setup = values.get('setup');
+  const member = setup === 'member';
   const installOnly = setup === 'root-admin' || setup === 'install';
-  if (values.has('setup') && (!installOnly || values.has('invite') || values.has('name'))) throw Error('Invalid installer setup');
-  for (const field of fields) if (field !== 'name' && field !== 'setup' && !(installOnly && field === 'invite')
-      && !values.has(field)) throw Error('Incomplete installation link');
-  const entry = installOnly ? {name: ''} : readInvitation('#invite=' + encodeURIComponent(values.get('invite'))
-    + (values.has('name') ? '&name=' + encodeURIComponent(values.get('name')) : ''));
+  if (setup !== undefined && !installOnly && !member || setup !== undefined && values.has('name')
+      || values.has('network') && !member || installOnly && values.has('invite')) throw Error('Invalid installer setup');
+  const required = ['build', 'platform', 'file', 'size', 'sha256'];
+  if (!installOnly) required.push('invite');
+  if (required.some(field => !values.has(field))) throw Error('Incomplete installation link');
+  const invite = '#invite=' + encodeURIComponent(values.get('invite'));
+  const entry = installOnly ? {name: ''} : member
+    ? readMemberInvitation(invite + (values.has('network') ? '&network=' + encodeURIComponent(values.get('network')) : ''))
+    : readInvitation(invite + (values.has('name') ? '&name=' + encodeURIComponent(values.get('name')) : ''));
   const build = values.get('build');
   const platform = values.get('platform'), filename = values.get('file'), sizeText = values.get('size');
   const [prefix, division, channel, version, source, ...capability] = build.split('|');
-  const scoped = setup === 'install';
+  const scoped = setup === 'install' || member;
   const keyText = capability.at(-1);
   if ((scoped ? prefix !== 'mavkey:2' || capability.length !== 2 || capability[0] !== platform
       : prefix !== 'mavkey:1' || capability.length !== 1)
@@ -42,12 +48,15 @@ export function readHandoff(fragment) {
   if (encoder.encode(fragment).length > 4096) throw Error('Installation link exceeds its limit');
   if (setup === 'root-admin' && (division !== 'Universal' || Number(version) < 927 || platform !== 'android-arm64'))
     throw Error('Root Admin setup requires a compatible Universal Android installer');
-  return {...entry, setup, installOnly, descriptor: {platform, filename, size: Number(sizeText), sha256: sha256.toLowerCase(),
+  if (member && platform !== 'windows-x64') throw Error('Member setup requires a Windows installer');
+  return {...entry, setup, installOnly, fromUpdates: scoped, descriptor: {platform, filename, size: Number(sizeText), sha256: sha256.toLowerCase(),
     division, channel, version: Number(version), source}, key, build};
 }
 
 export function handoffFragment(entry, name) {
-  const invitation = entry.installOnly ? {setup: entry.setup} : {invite: entry.invitation, ...(validName(name) ? {name} : {})};
+  const invitation = entry.installOnly ? {setup: entry.setup} : entry.setup === 'member'
+    ? {setup: entry.setup, invite: entry.invite, ...(entry.network ? {network: entry.network} : {})}
+    : {invite: entry.invitation, ...(validName(name) ? {name} : {})};
   const values = {...invitation, build: entry.build,
     platform: entry.descriptor.platform, file: entry.descriptor.filename, size: String(entry.descriptor.size), sha256: entry.descriptor.sha256};
   const fragment = '#' + Object.entries(values).map(([key, value]) => key + '=' + encodeURIComponent(value)).join('&');
@@ -56,8 +65,9 @@ export function handoffFragment(entry, name) {
 }
 
 export function appLink(entry, name) {
-  // Package capability stays in the browser. The installed app receives only the existing named invitation.
-  return entry.installOnly ? null : openLink(entry.invitation, name);
+  // Keep the installer capability in the browser. Hand the app only the enrollment link.
+  if (entry.installOnly) return null;
+  return entry.setup === 'member' ? memberAppLink(entry.invite, entry.network) : openLink(entry.invitation, name);
 }
 
 export function compatible(platform, userAgent) {

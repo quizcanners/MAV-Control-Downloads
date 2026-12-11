@@ -23,26 +23,30 @@ window.addEventListener('pageshow', () => refreshControls?.());
 window.addEventListener('hashchange', () => { release(); location.reload(); });
 try {
   const entry = readHandoff(location.hash), name = node('name'), open = node('open');
-  const fromUpdates = entry.setup === 'install';
+  const fromUpdates = entry.fromUpdates, member = entry.setup === 'member';
+  const needsName = !entry.installOnly && !member;
   const releaseDownload = node('releaseDownload'), filePicker = node('filePicker'), pick = node('pick');
-  if (fromUpdates) document.title = 'MAV Control · Установити / Install';
+  if (entry.setup === 'install') document.title = 'MAV Control · Установити / Install';
   const supported = compatible(entry.descriptor.platform, navigator.userAgent);
   pick.hidden = !fromUpdates || !supported;
   const label = entry.descriptor.platform === 'android-arm64' ? 'Android ARM64' : 'Windows x64';
+  if (!needsName) for (const element of [node('nameLabel'), name, node('nameIssue')]) element.hidden = true;
   if (entry.installOnly) {
     node('inviter').hidden = true;
-    for (const element of [node('nameLabel'), name, node('nameIssue'), open.parentElement, node('joinHelp')]) element.hidden = true;
+    open.parentElement.hidden = true;
+    node('joinHelp').hidden = true;
     node('downloadHeading').hidden = true;
     node('resume').hidden = fromUpdates;
     if (!fromUpdates)
       node('resume').textContent = 'Після встановлення поверніться до запрошення Root Admin. / After installing, return to the Root Admin invitation.';
-  } else node('inviter').textContent = 'Запрошує / Invited by: ' + entry.inviter;
+  } else if (member) node('inviter').textContent = entry.network ? `Приєднатися до ${entry.network} / Join ${entry.network}` : 'Приєднатися до мережі / Join network';
+  else node('inviter').textContent = 'Запрошує / Invited by: ' + entry.inviter;
   node('package').textContent = label + ' · ' + entry.descriptor.division + ' · ' + entry.descriptor.channel + ' · ' + entry.descriptor.version;
   node('journey').hidden = false;
   if (!supported) node('platformIssue').textContent = 'Інсталятор призначений для ' + label + '. Відкрийте цю сторінку на тому пристрої. / This installer requires ' + label + '. Open this page on that device.';
-  name.value = entry.name;
+  name.value = entry.name ?? '';
   function refresh() {
-    const value = name.value.trim(), okay = entry.installOnly || validName(value);
+    const value = name.value.trim(), okay = !needsName || validName(value);
     open.setAttribute('aria-disabled', String(!okay));
     if (okay && !entry.installOnly) open.href = appLink(entry, value); else open.removeAttribute('href');
     history.replaceState(null, '', location.pathname + handoffFragment(entry, value));
@@ -69,7 +73,7 @@ try {
   });
 
   function prepare(file) {
-    if ((!entry.installOnly && !validName(name.value.trim())) || !supported || state === 'downloading' || state === 'cancelling') return;
+    if ((needsName && !validName(name.value.trim())) || !supported || state === 'downloading' || state === 'cancelling') return;
     release(); state = 'downloading'; node('save').hidden = true; node('save').removeAttribute('href');
     node('cancel').hidden = false; node('cancel').disabled = false;
     node('status').textContent = file ? 'Перевіряємо файл / Verifying file…'
