@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self' https://install.prublyda.com; base-uri 'none'; form-action 'self' https://install.prublyda.com">
 <title>Join network · MAV Control</title>
 <style>
 :root{color-scheme:dark}
@@ -22,11 +22,12 @@ a:focus-visible,button:focus-visible{outline:2px solid white;outline-offset:4px}
 <main>
 <a id="open" hidden>Join network</a>
 <a id="install" target="_blank" rel="noopener noreferrer" hidden>Download app</a>
-<form id="directInstall" method="post" action="/android-install/request" target="_blank" rel="noopener noreferrer" hidden>
+<form id="directInstall" method="post" action="https://install.prublyda.com/android-install/request" target="_blank" rel="noopener noreferrer" hidden>
 <input id="downloadGrant" type="hidden" name="grant">
 <button type="submit">Download app</button>
 </form>
 <p id="downloadUnavailable" role="status" hidden>Download unavailable.</p>
+<button id="retryDownload" type="button" hidden>Try again</button>
 <p id="invalid" role="alert" hidden>Could not read the invitation link.</p>
 </main>
 <script type="module" src="page.mjs"></script>

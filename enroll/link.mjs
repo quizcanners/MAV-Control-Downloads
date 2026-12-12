@@ -25,6 +25,7 @@ export function readInvitation(fragment) {
   const network = networkField === undefined ? null : readNetworkName(networkField.slice(8));
 
   const invite = decode(invitation.slice(8), 'encoding');
+  if (/^MAVJOIN(?:[2-9]|[1-9][0-9]{1,2}):./.test(invite)) reject('upgrade');
   if (!invite.startsWith(prefix)) reject('format');
   const [identity, joinToken, ...extraParts] = invite.slice(prefix.length).split('.');
   if (extraParts.length || joinToken !== undefined && readBase64Url(joinToken, 'code').length !== 32)
@@ -78,14 +79,17 @@ export function readRootSetup(fragment) {
   return { app: 'https://prublyda.com/enroll/#root=' + match[1] + '&invite=' + encodeURIComponent(invite), androidInstaller, network };
 }
 
-export function universalTestFlightLink(catalog) {
+// 949 still read the entire MAVJOIN1 body as one base64url string. 950 reads the revocable token.
+export function universalTestFlightLink(catalog, requiresToken = false) {
   if (catalog?.schema !== 1 || !Array.isArray(catalog.ios)) return null;
   const matching = catalog.ios.filter(row => row?.division === 'Universal' && Number.isSafeInteger(row.version)
-    && row.version >= 927 && typeof row.url === 'string' && /^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]{8}$/.test(row.url));
+    && row.version >= (requiresToken ? 950 : 927) && typeof row.url === 'string' && /^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]{8}$/.test(row.url));
   return matching.sort((a, b) => b.version - a.version)[0]?.url ?? null;
 }
 
 export function readDownloadGrant(fragment) {
+  const standalone = /^#download=([A-Za-z0-9_-]{43})$/.exec(fragment);
+  if (standalone) return {fragment: '', grant: standalone[1]};
   const match = /&download=([A-Za-z0-9_-]{43})$/.exec(fragment);
   return match ? {fragment: fragment.slice(0, match.index), grant: match[1]} : {fragment, grant: null};
 }
