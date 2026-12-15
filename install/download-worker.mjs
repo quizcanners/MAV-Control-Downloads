@@ -54,6 +54,25 @@ async function releaseDownloadUrl(descriptor, signal) {
   return entry.url;
 }
 
+// The relay verifies one package at a time. A previous download can still
+// own the file briefly after the browser finishes reading its response.
+export async function fetchPackage(url, signal) {
+  for (let attempt = 0; ; ++attempt) {
+    const response = await fetch(url, requestOptions(signal));
+    if (response.status !== 429 || attempt >= 2) return response;
+    await response.body?.cancel();
+    await new Promise((resolve, reject) => {
+      signal.throwIfAborted();
+      const cancel = () => { clearTimeout(timer); reject(signal.reason); };
+      const timer = setTimeout(() => {
+        signal.removeEventListener('abort', cancel);
+        resolve();
+      }, 2000);
+      signal.addEventListener('abort', cancel, {once: true});
+    });
+  }
+}
+
 async function openPackage(message, descriptor, signal) {
   if (message.file !== undefined) {
     if (message.fromUpdates !== true || !(message.file instanceof Blob) || message.file.size !== descriptor.size)
@@ -63,7 +82,7 @@ async function openPackage(message, descriptor, signal) {
   const catalogBase = message.fromUpdates === true ? relay + 'releases/' : relay;
   await admitCatalog(catalogBase + 'catalog', descriptor, signal);
   let response;
-  try { response = await fetch(catalogBase + descriptor.sha256, requestOptions(signal)); }
+  try { response = await fetchPackage(catalogBase + descriptor.sha256, signal); }
   catch { throw new UnsealError('source'); }
   if (!response.ok || !response.body) throw new UnsealError('source');
   return response.body;
@@ -98,7 +117,7 @@ async function run(message, controller) {
         || !Number.isSafeInteger(descriptor.size) || descriptor.size < 57 || descriptor.size >= 2 ** 31
         || !Number.isSafeInteger(descriptor.version) || descriptor.version < 1
         || !['stable', 'test'].includes(descriptor.channel) || typeof descriptor.division !== 'string'
-        || typeof descriptor.filename !== 'string' || !['android-arm64', 'windows-x64'].includes(descriptor.platform)) throw new UnsealError('descriptor');
+        || typeof descriptor.filename !== 'string' || !['android-arm64', 'windows-x64', 'linux-x64'].includes(descriptor.platform)) throw new UnsealError('descriptor');
     const directory = await (await navigator.storage.getDirectory()).getDirectoryHandle('mav-control-installer', { create: true });
     handle = await directory.getFileHandle('pending', { create: true });
     // The default readwrite mode is exclusive. Another tab/worker must fail busy, not queue ownership.

@@ -29,7 +29,7 @@ try {
   if (entry.setup === 'install') document.title = 'MAV Control · Установити / Install';
   const supported = compatible(entry.descriptor.platform, navigator.userAgent);
   pick.hidden = !fromUpdates || !supported;
-  const label = entry.descriptor.platform === 'android-arm64' ? 'Android ARM64' : 'Windows x64';
+  const label = { 'android-arm64': 'Android ARM64', 'windows-x64': 'Windows x64', 'linux-x64': 'Linux x64' }[entry.descriptor.platform];
   if (!needsName) for (const element of [node('nameLabel'), name, node('nameIssue')]) element.hidden = true;
   if (entry.installOnly) {
     node('inviter').hidden = true;

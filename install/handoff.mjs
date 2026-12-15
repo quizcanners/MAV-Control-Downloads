@@ -39,9 +39,10 @@ export function readHandoff(fragment) {
   const key = Uint8Array.from(atob(keyText), c => c.charCodeAt(0));
   if (key.length !== 32 || btoa(String.fromCharCode(...key)) !== keyText) throw Error('Invalid build key');
   const sha256 = values.get('sha256');
-  if (!['android-arm64', 'windows-x64'].includes(platform)
+  if (!['android-arm64', 'windows-x64', 'linux-x64'].includes(platform)
       || !/^[A-Za-z0-9][A-Za-z0-9._ -]{0,159}$/.test(filename)
-      || !filename.toLowerCase().endsWith(platform === 'android-arm64' ? '.apk' : '.exe')
+      || platform === 'linux-x64' && setup !== 'install'
+      || !filename.toLowerCase().endsWith(platform === 'android-arm64' ? '.apk' : platform === 'linux-x64' ? '.tar.gz' : '.exe')
       || !/^[1-9][0-9]{0,9}$/.test(sizeText) || Number(sizeText) < 57 || Number(sizeText) >= 2147483648
       || !/^[a-fA-F0-9]{64}$/.test(sha256)) throw Error('Invalid installer identity');
   // Re-encoding is canonical and must retain the same small envelope, including Unicode names.
@@ -71,6 +72,7 @@ export function appLink(entry, name) {
 }
 
 export function compatible(platform, userAgent) {
+  if (platform === 'linux-x64') return /Linux (?:x86_64|amd64)\b/i.test(userAgent) && !/Android/i.test(userAgent);
   return platform === 'android-arm64' ? /Android/i.test(userAgent)
     : platform === 'windows-x64' && /Windows NT/i.test(userAgent) && !/Android/i.test(userAgent);
 }

@@ -55,7 +55,7 @@ async function unseal1(stream, descriptor, keyBytes, sink, signal, progress) {
   if (!descriptor || !Number.isSafeInteger(descriptor.size) || descriptor.size < 57 || descriptor.size >= 2 ** 31
       || typeof descriptor.sha256 !== 'string' || !/^[a-f0-9]{64}$/i.test(descriptor.sha256)
       || typeof descriptor.filename !== 'string' || descriptor.filename.length < 1 || descriptor.filename.length > 160
-      || !['android-arm64', 'windows-x64'].includes(descriptor.platform)) fail('descriptor');
+      || !['android-arm64', 'windows-x64', 'linux-x64'].includes(descriptor.platform)) fail('descriptor');
   if (!(keyBytes instanceof Uint8Array) || keyBytes.length !== 32) fail('key');
   if (!stream || typeof stream.getReader !== 'function' || !sink || typeof sink.write !== 'function') fail('source');
   if (!globalThis.crypto?.subtle) fail('unsupported');
@@ -150,7 +150,7 @@ async function unseal2(stream, descriptor, keyBytes, sink, signal, progress) {
   if (!descriptor || !Number.isSafeInteger(descriptor.size) || descriptor.size < 57 || descriptor.size >= 2 ** 31
       || typeof descriptor.sha256 !== 'string' || !/^[a-f0-9]{64}$/i.test(descriptor.sha256)
       || typeof descriptor.filename !== 'string' || descriptor.filename.length < 1 || descriptor.filename.length > 160
-      || !['android-arm64', 'windows-x64'].includes(descriptor.platform)) fail('descriptor');
+      || !['android-arm64', 'windows-x64', 'linux-x64'].includes(descriptor.platform)) fail('descriptor');
   if (!(keyBytes instanceof Uint8Array) || keyBytes.length !== 32) fail('key');
   if (!sink || typeof sink.write !== 'function') fail('source');
   if (!globalThis.crypto?.subtle) fail('unsupported');
