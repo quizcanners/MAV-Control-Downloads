@@ -79,6 +79,7 @@ window.addEventListener('hashchange', showInvitation);
 async function showInstaller(androidInstaller, grant, requestRevision, memberToken) {
   const android = /Android/i.test(navigator.userAgent);
   const windows = !android && /Windows NT/i.test(navigator.userAgent);
+  const linux = !android && !windows && /Linux (?:x86_64|amd64)\b/i.test(navigator.userAgent);
   // iPadOS can identify itself as a Mac when requesting a desktop page.
   if (!android && !windows && (/iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(navigator.userAgent)
       || /^Mac/.test(navigator.platform))) {
@@ -88,11 +89,12 @@ async function showInstaller(androidInstaller, grant, requestRevision, memberTok
     install.hidden = false;
     return;
   }
-  const platform = windows ? 'Windows' : 'Android';
+  const platform = windows ? 'Windows' : linux ? 'Linux' : 'Android';
   const endpoint = windows ? 'https://install.prublyda.com/windows-install/request'
+    : linux ? 'https://install.prublyda.com/linux-install/request'
     : 'https://install.prublyda.com/android-install/request';
-  // A manually attached recovery grant is Android-only. Windows uses the Member token when available.
-  if ((windows || android && !grant) && memberToken) {
+  // A manually attached recovery grant is Android-only. Desktop uses the Member token when available.
+  if ((windows || linux || android && !grant) && memberToken) {
     grant = null;
     try {
       const input = new TextEncoder().encode('MAV-LITE-1\n' + memberToken);
@@ -101,7 +103,7 @@ async function showInstaller(androidInstaller, grant, requestRevision, memberTok
       grant = btoa(String.fromCharCode(...new Uint8Array(bytes))).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
     } catch { /* The invitation still opens on an installed device. */ }
   }
-  if ((android || windows) && (grant || memberToken)) {
+  if ((android || windows || linux) && (grant || memberToken)) {
     // The grant leaves the browser only on click. Check and redeem on the same platform.
     let status = 0;
     try {
@@ -120,7 +122,7 @@ async function showInstaller(androidInstaller, grant, requestRevision, memberTok
       const form = byId('directInstall');
       form.action = endpoint;
       const button = form.querySelector('button');
-      button.textContent = windows ? (ukrainian ? 'Завантажити для Windows' : 'Download for Windows')
+      button.textContent = windows || linux ? (ukrainian ? `Завантажити для ${platform}` : `Download for ${platform}`)
         : (ukrainian ? 'Завантажити застосунок' : 'Download app');
       byId('downloadGrant').value = grant;
       form.hidden = false;
