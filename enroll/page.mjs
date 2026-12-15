@@ -1,4 +1,8 @@
-import {readInvitation, appLink, readRootSetup, universalTestFlightLink, readDownloadGrant} from './link.mjs';
+import {readInvitation, appLink, readRootSetup, readDownloadGrant} from './link.mjs';
+
+// The public Universal Enrollment group page contains both Get TestFlight and View MAV Control Beta.
+// Apple manages available builds. Never forward the invitation fragment or a network-specific group.
+const universalTestFlightPage = 'https://testflight.apple.com/join/Hy1mGHfw';
 
 const messages = {
   upgrade: ['This invitation needs a newer version of MAV Control.', 'Для цього запрошення потрібна новіша версія MAV Control.'],
@@ -20,22 +24,25 @@ let revision = 0;
 function showInvitation() {
   // A second scan can change only the fragment in an already open tab.
   revision++;
+  document.title = ukrainian ? 'Приєднатися до мережі · MAV Control' : 'Join network · MAV Control';
   const open = byId('open');
   const invalid = byId('invalid');
   for (const id of ['open', 'install', 'directInstall', 'downloadUnavailable', 'invalid']) byId(id).hidden = true;
   if (retry) retry.hidden = true;
   open.removeAttribute('href');
   byId('install').removeAttribute('href');
+  byId('directInstall').removeAttribute('action');
   byId('downloadGrant').value = '';
   try {
     const {fragment, grant} = location.origin === 'https://install.prublyda.com' && location.pathname === '/android/'
       ? readDownloadGrant(location.hash) : {fragment: location.hash, grant: null};
     // This separate installer can be opened in a browser even if an obsolete app intercepts /enroll/.
     if (!fragment && grant) {
-      void showInstaller(null, grant, revision, true);
+      document.title = ukrainian ? 'Завантажити MAV Control' : 'Download MAV Control';
+      void showInstaller(null, grant, revision);
       return;
     }
-    let network, androidInstaller, liteToken, requiresToken = false;
+    let network, androidInstaller, memberToken;
     if (fragment.startsWith('#root=')) {
       const setup = readRootSetup(fragment);
       ({network, androidInstaller} = setup);
@@ -46,14 +53,13 @@ function showInvitation() {
     } else {
       const member = readInvitation(fragment);
       network = member.network;
-      requiresToken = member.invite.includes('.');
-      if (requiresToken) liteToken = member.invite.split('.')[1];
+      memberToken = member.invite.split('.')[1];
       open.href = appLink(member.invite, network);
     }
     open.textContent = network ? (ukrainian ? 'Приєднатися до ' : 'Join ') + network
       : ukrainian ? 'Приєднатися до мережі' : 'Join network';
     open.hidden = false;
-    void showInstaller(androidInstaller, grant, revision, requiresToken, liteToken);
+    void showInstaller(androidInstaller, grant, revision, memberToken);
   } catch (error) {
     const message = messages[error.reason] ?? messages.unknown;
     invalid.textContent = message[ukrainian ? 1 : 0];
@@ -70,26 +76,40 @@ if (retry) {
 showInvitation();
 window.addEventListener('hashchange', showInvitation);
 
-async function showInstaller(androidInstaller, grant, requestRevision, requiresToken, liteToken) {
+async function showInstaller(androidInstaller, grant, requestRevision, memberToken) {
   const android = /Android/i.test(navigator.userAgent);
-  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent)
-    || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
-  if (android && !grant && liteToken) {
+  const windows = !android && /Windows NT/i.test(navigator.userAgent);
+  // iPadOS can identify itself as a Mac when requesting a desktop page.
+  if (!android && !windows && (/iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(navigator.userAgent)
+      || /^Mac/.test(navigator.platform))) {
+    const install = byId('install');
+    install.href = universalTestFlightPage;
+    install.textContent = ukrainian ? 'Завантажити через TestFlight' : 'Download via TestFlight';
+    install.hidden = false;
+    return;
+  }
+  const platform = windows ? 'Windows' : 'Android';
+  const endpoint = windows ? 'https://install.prublyda.com/windows-install/request'
+    : 'https://install.prublyda.com/android-install/request';
+  // A manually attached recovery grant is Android-only. Windows uses the Member token when available.
+  if ((windows || android && !grant) && memberToken) {
+    grant = null;
     try {
-      const input = new TextEncoder().encode('MAV-LITE-1\n' + liteToken);
+      const input = new TextEncoder().encode('MAV-LITE-1\n' + memberToken);
       const bytes = await crypto.subtle.digest('SHA-256', input);
       if (requestRevision !== revision) return;
       grant = btoa(String.fromCharCode(...new Uint8Array(bytes))).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
     } catch { /* The invitation still opens on an installed device. */ }
   }
-  if (android && grant) {
-    // An ordinary scan only checks availability. The grant leaves the browser on the user's click.
+  if ((android || windows) && (grant || memberToken)) {
+    // The grant leaves the browser only on click. Check and redeem on the same platform.
     let status = 0;
     try {
+      if (!grant) throw Error('Download permission unavailable');
       const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(grant));
       if (requestRevision !== revision) return;
       const digest = Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
-      const response = await fetch('https://install.prublyda.com/android-install/request', {
+      const response = await fetch(endpoint, {
         method: 'POST', body: new URLSearchParams({check: digest}), credentials: 'omit',
         cache: 'no-store', referrerPolicy: 'no-referrer', redirect: 'error', signal: AbortSignal.timeout(8000),
       });
@@ -97,41 +117,32 @@ async function showInstaller(androidInstaller, grant, requestRevision, requiresT
     } catch { /* Join remains available even when the release host is offline. */ }
     if (requestRevision !== revision) return;
     if (status === 204) {
+      const form = byId('directInstall');
+      form.action = endpoint;
+      const button = form.querySelector('button');
+      button.textContent = windows ? (ukrainian ? 'Завантажити для Windows' : 'Download for Windows')
+        : (ukrainian ? 'Завантажити застосунок' : 'Download app');
       byId('downloadGrant').value = grant;
-      byId('directInstall').hidden = false;
+      form.hidden = false;
     } else {
       const message = byId('downloadUnavailable');
       message.textContent = status === 404
-        ? (ukrainian ? 'Завантаження для Android за цим посиланням недоступне.' : 'Android download unavailable for this link.')
+        ? (ukrainian ? `Завантаження для ${platform} за цим посиланням недоступне.` : `${platform} download unavailable for this link.`)
         : status === 503
-          ? (ukrainian ? 'Версія для Android ще не готова.' : 'Android download isn’t ready yet.')
-          : (ukrainian ? 'Не вдалося перевірити доступність версії для Android.' : 'Couldn’t check the Android download.');
+          ? (ukrainian ? `Версія для ${platform} ще не готова.` : `${platform} download isn’t ready yet.`)
+          : (ukrainian ? `Не вдалося перевірити доступність версії для ${platform}.` : `Couldn’t check the ${platform} download.`);
       message.hidden = false;
       if (retry) retry.hidden = false;
     }
     return;
   }
-  if (!android && !ios && !grant) return;
-
-  try {
-    let url = android && androidInstaller;
-    if (ios) {
-      const catalogPath = location.hostname === 'install.prublyda.com' ? './catalog.json' : '/catalog.json';
-      const response = await fetch(catalogPath, {credentials: 'omit', referrerPolicy: 'no-referrer',
-        cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(8000)});
-      if (response.ok) {
-        url = universalTestFlightLink(await response.json(), requiresToken);
-      }
-    }
-    if (requestRevision !== revision) return;
-    if (url) {
-      const install = byId('install');
-      install.href = url;
-      install.hidden = false;
-      return;
-    }
-  } catch { /* The invitation remains usable when the catalog cannot be checked. */ }
-  if (requestRevision !== revision) return;
+  if (!android && !grant) return;
+  if (android && androidInstaller) {
+    const install = byId('install');
+    install.href = androidInstaller;
+    install.hidden = false;
+    return;
+  }
   const unavailable = byId('downloadUnavailable');
   unavailable.textContent = android
     ? (ukrainian ? 'Завантаження для Android за цим посиланням недоступне.' : 'Android download unavailable for this link.')
