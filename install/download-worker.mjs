@@ -56,9 +56,11 @@ async function releaseDownloadUrl(descriptor, signal) {
 
 // The relay verifies one package at a time. A previous download can still
 // own the file briefly after the browser finishes reading its response.
-export async function fetchPackage(url, signal) {
+export async function fetchPackage(url, signal, range) {
+  const options = requestOptions(signal);
+  if (range) options.headers = { Range: range };
   for (let attempt = 0; ; ++attempt) {
-    const response = await fetch(url, requestOptions(signal));
+    const response = await fetch(url, options);
     if (response.status !== 429 || attempt >= 2) return response;
     await response.body?.cancel();
     await new Promise((resolve, reject) => {
@@ -73,6 +75,38 @@ export async function fetchPackage(url, signal) {
   }
 }
 
+// Each relay response has a 30-second delivery budget. Reuse the verified
+// package on the relay and retry a broken range before passing it to unseal.
+export function packageStream(url, size, signal) {
+  let offset = 0;
+  return new ReadableStream({
+    async pull(controller) {
+      const count = Math.min(4 * 1024 * 1024, size - offset);
+      const range = `bytes=${offset}-${offset + count - 1}`;
+      for (let attempt = 0; attempt < 2; ++attempt) {
+        signal.throwIfAborted();
+        try {
+          const response = await fetchPackage(url, signal, range);
+          if (response.status !== 206 || response.headers.get('Content-Length') !== String(count)) {
+            await response.body?.cancel();
+            throw new UnsealError('source');
+          }
+          const bytes = new Uint8Array(await response.arrayBuffer());
+          signal.throwIfAborted();
+          if (bytes.length !== count) continue;
+          controller.enqueue(bytes);
+          offset += count;
+          if (offset === size) controller.close();
+          return;
+        } catch (error) {
+          if (error instanceof UnsealError || signal.aborted) throw error;
+        }
+      }
+      throw new UnsealError('source');
+    }
+  });
+}
+
 async function openPackage(message, descriptor, signal) {
   if (message.file !== undefined) {
     if (message.fromUpdates !== true || !(message.file instanceof Blob) || message.file.size !== descriptor.size)
@@ -81,11 +115,7 @@ async function openPackage(message, descriptor, signal) {
   }
   const catalogBase = message.fromUpdates === true ? relay + 'releases/' : relay;
   await admitCatalog(catalogBase + 'catalog', descriptor, signal);
-  let response;
-  try { response = await fetchPackage(catalogBase + descriptor.sha256, signal); }
-  catch { throw new UnsealError('source'); }
-  if (!response.ok || !response.body) throw new UnsealError('source');
-  return response.body;
+  return packageStream(catalogBase + descriptor.sha256, descriptor.size, signal);
 }
 
 let active = null;
@@ -100,11 +130,16 @@ self.onmessage = event => {
   }
   const controller = new AbortController();
   active = controller;
-  const deadline = setTimeout(() => controller.abort('deadline'), 180000);
-  run(message, controller).finally(() => { clearTimeout(deadline); active = null; });
+  let deadline;
+  const progress = () => {
+    clearTimeout(deadline);
+    deadline = setTimeout(() => controller.abort('deadline'), 180000);
+  };
+  progress();
+  run(message, controller, progress).finally(() => { clearTimeout(deadline); active = null; });
 };
 
-async function run(message, controller) {
+async function run(message, controller, progress) {
   let handle, access, success = false;
   const key = message?.key instanceof ArrayBuffer ? new Uint8Array(message.key) : null;
   try {
@@ -124,6 +159,7 @@ async function run(message, controller) {
     try { access = await handle.createSyncAccessHandle(); }
     catch (error) { throw new UnsealError(error?.name === 'NoModificationAllowedError' ? 'busy' : 'storage'); }
     const sealed = await openPackage(message, descriptor, controller.signal);
+    progress();
     access.truncate(0); // Explicit new start may replace only this owner's fixed private pending file.
     let position = 0;
     const sink = { write(bytes) {
@@ -133,6 +169,7 @@ async function run(message, controller) {
         if (!Number.isInteger(count) || count <= 0 || count > bytes.length - at) throw new UnsealError('storage');
         at += count; position += count;
       }
+      progress();
     } };
     const {written} = await unseal(sealed, descriptor, key, sink, controller.signal,
       value => self.postMessage({ type: 'progress', received: value.received, total: value.total }));
