@@ -2743,7 +2743,16 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [],
+   "held": [
+    {
+     "who": "Worker 1",
+     "since": "2026-12-23T19:44Z",
+     "noted": "",
+     "progress": 0,
+     "ticked": 0,
+     "total": 0
+    }
+   ],
    "steps": []
   },
   {
@@ -5663,19 +5672,6 @@
    "steps": []
   },
   {
-   "n": 3426,
-   "name": "Telemetry / Updates",
-   "done": "2026-12-22T19:43Z",
-   "goal": false,
-   "under": 2673,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": []
-  },
-  {
    "n": 3427,
    "name": "Chat",
    "done": "2026-12-22T19:55Z",
@@ -6922,5 +6918,5 @@
   }
  ],
  "source_revision": "d4b27daace8fb70fec2cb7c448acfcf127557e23",
- "board_revision": "summary-v1:787ce4f9f7e9a76c1d17409d63941a6e7a83c272"
+ "board_revision": "summary-v1:0779631b31262c8af46d87ea7e2854e83b0ec15a"
 }
