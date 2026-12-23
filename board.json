@@ -2572,16 +2572,7 @@
    "priority": "low",
    "parked": false,
    "flags": [],
-   "held": [
-    {
-     "who": "Worker 1",
-     "since": "2026-12-23T15:32Z",
-     "noted": "",
-     "progress": 0,
-     "ticked": 0,
-     "total": 0
-    }
-   ],
+   "held": [],
    "steps": []
   },
   {
@@ -4823,19 +4814,6 @@
    ]
   },
   {
-   "n": 3392,
-   "name": "MavServer / Network",
-   "done": "2026-12-22T15:44Z",
-   "goal": false,
-   "under": 3023,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": []
-  },
-  {
    "n": 3394,
    "name": "MavServer / macOS",
    "done": "2026-12-22T18:32Z",
@@ -6253,7 +6231,9 @@
    "done": "",
    "goal": false,
    "under": 3338,
-   "ticks": [],
+   "ticks": [
+    "2026-12-23T15:49Z"
+   ],
    "priority": "normal",
    "parked": false,
    "flags": [],
@@ -6261,7 +6241,7 @@
    "steps": [
     {
      "t": "Step 1",
-     "x": false
+     "x": true
     },
     {
      "t": "Step 2",
@@ -6279,7 +6259,10 @@
    "done": "",
    "goal": false,
    "under": 3338,
-   "ticks": [],
+   "ticks": [
+    "2026-12-23T15:49Z",
+    "2026-12-23T15:50Z"
+   ],
    "priority": "normal",
    "parked": false,
    "flags": [],
@@ -6287,11 +6270,11 @@
    "steps": [
     {
      "t": "Step 1",
-     "x": false
+     "x": true
     },
     {
      "t": "Step 2",
-     "x": false
+     "x": true
     },
     {
      "t": "Step 3",
@@ -6924,6 +6907,6 @@
    "since": "2026-12-20T14:10Z"
   }
  ],
- "source_revision": "4b1b6ade12c90d30e57a8a1d046362b482a05217",
- "board_revision": "summary-v1:9ff6795a14b61741a27858dbf4b5339966d9fa7c"
+ "source_revision": "41291ebae6a15eea69c513157798cf5b2ba13c41",
+ "board_revision": "summary-v1:f58bcc2635403d60955d2b1d092a786d0ff1c0d7"
 }
