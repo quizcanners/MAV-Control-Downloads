@@ -4424,16 +4424,7 @@
    "priority": "high",
    "parked": false,
    "flags": [],
-   "held": [
-    {
-     "who": "Worker 1",
-     "since": "2026-12-23T13:22Z",
-     "noted": "2026-12-23T13:22Z",
-     "progress": 0,
-     "ticked": 0,
-     "total": 7
-    }
-   ],
+   "held": [],
    "steps": [
     {
      "t": "Step 1",
@@ -5354,7 +5345,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 2",
+     "who": "Worker 1",
      "since": "2026-12-23T13:49Z",
      "noted": "",
      "progress": 60,
@@ -6048,7 +6039,16 @@
    "priority": "high",
    "parked": false,
    "flags": [],
-   "held": [],
+   "held": [
+    {
+     "who": "Worker 2",
+     "since": "2026-12-23T13:51Z",
+     "noted": "",
+     "progress": 0,
+     "ticked": 0,
+     "total": 4
+    }
+   ],
    "steps": [
     {
      "t": "Step 1",
@@ -6126,8 +6126,8 @@
   },
   {
    "n": 3439,
-   "name": "Build #3439",
-   "done": "",
+   "name": "Build",
+   "done": "2026-12-23T13:49Z",
    "goal": false,
    "under": 3338,
    "ticks": [
@@ -6138,16 +6138,7 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [
-    {
-     "who": "Worker 3",
-     "since": "2026-12-23T13:15Z",
-     "noted": "",
-     "progress": 100,
-     "ticked": 3,
-     "total": 3
-    }
-   ],
+   "held": [],
    "steps": [
     {
      "t": "Step 1",
@@ -6165,8 +6156,8 @@
   },
   {
    "n": 3440,
-   "name": "Build #3440",
-   "done": "",
+   "name": "Build",
+   "done": "2026-12-23T13:50Z",
    "goal": false,
    "under": 3338,
    "ticks": [
@@ -6177,16 +6168,7 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [
-    {
-     "who": "Worker 3",
-     "since": "2026-12-23T13:15Z",
-     "noted": "",
-     "progress": 100,
-     "ticked": 3,
-     "total": 3
-    }
-   ],
+   "held": [],
    "steps": [
     {
      "t": "Step 1",
@@ -6204,8 +6186,8 @@
   },
   {
    "n": 3441,
-   "name": "Build #3441",
-   "done": "",
+   "name": "Build",
+   "done": "2026-12-23T13:50Z",
    "goal": false,
    "under": 3338,
    "ticks": [
@@ -6216,16 +6198,7 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [
-    {
-     "who": "Worker 3",
-     "since": "2026-12-23T13:16Z",
-     "noted": "",
-     "progress": 100,
-     "ticked": 3,
-     "total": 3
-    }
-   ],
+   "held": [],
    "steps": [
     {
      "t": "Step 1",
@@ -6471,6 +6444,28 @@
     },
     {
      "t": "Step 3",
+     "x": false
+    }
+   ]
+  },
+  {
+   "n": 3452,
+   "name": "Task #3452",
+   "done": "",
+   "goal": false,
+   "under": 3277,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [
+    {
+     "t": "Step 1",
+     "x": false
+    },
+    {
+     "t": "Step 2",
      "x": false
     }
    ]
@@ -6911,5 +6906,5 @@
   }
  ],
  "source_revision": "4e59ee81bcb768fbb7da216bdbda6995054ebd87",
- "board_revision": "summary-v1:16983dc60110cb5d9562b6127b22158839fcfb99"
+ "board_revision": "summary-v1:50da5b751534150a092f453b13a6ed8037cf13d5"
 }
