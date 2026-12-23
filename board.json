@@ -5293,7 +5293,16 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [],
+   "held": [
+    {
+     "who": "Worker 1",
+     "since": "2026-12-23T18:01Z",
+     "noted": "",
+     "progress": 60,
+     "ticked": 3,
+     "total": 5
+    }
+   ],
    "steps": [
     {
      "t": "Step 1",
@@ -6975,5 +6984,5 @@
   }
  ],
  "source_revision": "0d364079b61198edaeb95ba8ba309452819abecb",
- "board_revision": "summary-v1:2544b5ed2da1f7ca4dd03d12e1b2a762a5386d8c"
+ "board_revision": "summary-v1:db636e3948d259331d65a8bc5009df3b307ebc8f"
 }
