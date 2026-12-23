@@ -20,6 +20,32 @@ const messages = {
 
 const byId = id => document.getElementById(id);
 const ukrainian = /^uk(-|$)/i.test(navigator.language);
+// Desktop mode on a tablet can send the same Linux x86_64 string as a PC.
+const desktopLinux = /Linux (?:x86_64|amd64)\b/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent);
+function suggestedPlatform() {
+  const {userAgent, userAgentData, platform, maxTouchPoints} = navigator;
+  if (/Android/i.test(userAgent) || userAgentData?.platform === 'Android') return 'Android';
+  if (/Windows NT/i.test(userAgent) || userAgentData?.platform === 'Windows' || /^Win/i.test(platform)) return 'Windows';
+  if (/iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(userAgent) || /^(Mac|iPhone|iPad|iPod)/i.test(platform)
+      || /^(macOS|iOS)$/i.test(userAgentData?.platform)) return 'Apple';
+  if (!desktopLinux) return '';
+  if (userAgentData?.mobile || /\b(?:MiuiBrowser|MiBrowser)\b/i.test(userAgent)) return 'Android';
+  if (maxTouchPoints > 0 || /arm|aarch64/i.test(platform) || window.matchMedia?.('(pointer: coarse)').matches) return '';
+  return 'Linux';
+}
+
+const picker = byId('platform');
+let platform = suggestedPlatform();
+if (picker) {
+  if (ukrainian) {
+    picker.setAttribute('aria-label', 'Завантажити для');
+    picker.options[0].textContent = 'Виберіть пристрій';
+  }
+  picker.onchange = () => {
+    platform = picker.value;
+    showInvitation();
+  };
+}
 let revision = 0;
 function showInvitation() {
   // A second scan can change only the fragment in an already open tab.
@@ -29,6 +55,7 @@ function showInvitation() {
   const invalid = byId('invalid');
   for (const id of ['open', 'install', 'directInstall', 'downloadUnavailable', 'invalid']) byId(id).hidden = true;
   if (retry) retry.hidden = true;
+  if (picker) picker.hidden = true;
   open.removeAttribute('href');
   byId('install').removeAttribute('href');
   byId('directInstall').removeAttribute('action');
@@ -77,19 +104,21 @@ showInvitation();
 window.addEventListener('hashchange', showInvitation);
 
 async function showInstaller(androidInstaller, grant, requestRevision, memberToken) {
-  const android = /Android/i.test(navigator.userAgent);
-  const windows = !android && /Windows NT/i.test(navigator.userAgent);
-  const linux = !android && !windows && /Linux (?:x86_64|amd64)\b/i.test(navigator.userAgent);
-  // iPadOS can identify itself as a Mac when requesting a desktop page.
-  if (!android && !windows && (/iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(navigator.userAgent)
-      || /^Mac/.test(navigator.platform))) {
+  if (picker && desktopLinux && (grant || memberToken || androidInstaller)) {
+    picker.value = platform;
+    picker.hidden = false;
+    if (!platform) return;
+  }
+  if (platform === 'Apple') {
     const install = byId('install');
     install.href = universalTestFlightPage;
     install.textContent = ukrainian ? 'Завантажити через TestFlight' : 'Download via TestFlight';
     install.hidden = false;
     return;
   }
-  const platform = windows ? 'Windows' : linux ? 'Linux' : 'Android';
+  const android = platform === 'Android';
+  const windows = platform === 'Windows';
+  const linux = platform === 'Linux';
   const endpoint = windows ? 'https://install.prublyda.com/windows-install/request'
     : linux ? 'https://install.prublyda.com/linux-install/request'
     : 'https://install.prublyda.com/android-install/request';
@@ -122,7 +151,7 @@ async function showInstaller(androidInstaller, grant, requestRevision, memberTok
       const form = byId('directInstall');
       form.action = endpoint;
       const button = form.querySelector('button');
-      button.textContent = windows || linux ? (ukrainian ? `Завантажити для ${platform}` : `Download for ${platform}`)
+      button.textContent = windows || linux || desktopLinux ? (ukrainian ? `Завантажити для ${platform}` : `Download for ${platform}`)
         : (ukrainian ? 'Завантажити застосунок' : 'Download app');
       byId('downloadGrant').value = grant;
       form.hidden = false;
@@ -141,6 +170,7 @@ async function showInstaller(androidInstaller, grant, requestRevision, memberTok
   if (!android && !grant) return;
   if (android && androidInstaller) {
     const install = byId('install');
+    install.textContent = ukrainian ? 'Завантажити застосунок' : 'Download app';
     install.href = androidInstaller;
     install.hidden = false;
     return;

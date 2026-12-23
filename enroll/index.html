@@ -14,13 +14,21 @@ a,button{display:inline-block;padding:.85rem 1.4rem;border-radius:.5rem;backgrou
 #install,button{background:transparent;box-shadow:inset 0 0 0 1px #888}
 button{width:100%;border:0;font:inherit;font-weight:600;cursor:pointer}
 #downloadUnavailable{margin:0;padding:.2rem;color:#ccc}
-a:focus-visible,button:focus-visible{outline:2px solid white;outline-offset:4px}
+select{background:#252525;color:inherit;border:1px solid #888;border-radius:.5rem;padding:.7rem;font:inherit;width:100%}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid white;outline-offset:4px}
 [hidden]{display:none}
 </style>
 </head>
 <body>
 <main>
 <a id="open" hidden>Join network</a>
+<select id="platform" aria-label="Download for" hidden>
+<option value="" disabled>Choose device</option>
+<option value="Android">Android</option>
+<option value="Windows">Windows</option>
+<option value="Apple">iPhone / iPad / Mac</option>
+<option value="Linux">Linux x64</option>
+</select>
 <a id="install" target="_blank" rel="noopener noreferrer" hidden>Download app</a>
 <form id="directInstall" method="post" action="https://install.prublyda.com/android-install/request" target="_self" rel="noreferrer" hidden>
 <input id="downloadGrant" type="hidden" name="grant">
