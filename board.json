@@ -4437,7 +4437,24 @@
    "priority": "high",
    "parked": false,
    "flags": [],
-   "held": [],
+   "held": [
+    {
+     "who": "Worker 1",
+     "since": "2026-12-23T13:22Z",
+     "noted": "2026-12-23T13:22Z",
+     "progress": 0,
+     "ticked": 0,
+     "total": 7
+    },
+    {
+     "who": "Worker 2",
+     "since": "2026-12-23T13:24Z",
+     "noted": "",
+     "progress": 0,
+     "ticked": 0,
+     "total": 7
+    }
+   ],
    "steps": [
     {
      "t": "Step 1",
@@ -6115,7 +6132,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 1",
+     "who": "Worker 3",
      "since": "2026-12-23T13:15Z",
      "noted": "",
      "progress": 0,
@@ -6150,7 +6167,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 1",
+     "who": "Worker 3",
      "since": "2026-12-23T13:15Z",
      "noted": "",
      "progress": 0,
@@ -6185,7 +6202,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 1",
+     "who": "Worker 3",
      "since": "2026-12-23T13:16Z",
      "noted": "",
      "progress": 0,
@@ -6670,5 +6687,5 @@
   }
  ],
  "source_revision": "92ad3f7d473e1933c06026ed92f823ce2bab6df8",
- "board_revision": "summary-v1:6d49540ef38a9daac4287003309900546992c902"
+ "board_revision": "summary-v1:d22438baaaabca5641114fa412abb388cbe73566"
 }
