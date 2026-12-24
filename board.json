@@ -5898,61 +5898,6 @@
    "steps": []
   },
   {
-   "n": 3444,
-   "name": "Network",
-   "done": "2026-12-23T14:27Z",
-   "goal": false,
-   "under": 3389,
-   "ticks": [
-    "2026-12-23T14:26Z",
-    "2026-12-23T14:26Z",
-    "2026-12-23T14:27Z"
-   ],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Step 1",
-     "x": true
-    },
-    {
-     "t": "Step 2",
-     "x": true
-    },
-    {
-     "t": "Step 3",
-     "x": true
-    }
-   ]
-  },
-  {
-   "n": 3445,
-   "name": "Mesh / Network",
-   "done": "2026-12-23T14:16Z",
-   "goal": false,
-   "under": 3389,
-   "ticks": [
-    "2026-12-23T14:15Z",
-    "2026-12-23T14:15Z"
-   ],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Step 1",
-     "x": true
-    },
-    {
-     "t": "Step 2",
-     "x": true
-    }
-   ]
-  },
-  {
    "n": 3446,
    "name": "Build #3446",
    "done": "",
@@ -6418,46 +6363,28 @@
   },
   {
    "n": 3466,
-   "name": "Diagnostics #3466",
-   "done": "",
+   "name": "Diagnostics",
+   "done": "2026-12-24T14:30Z",
    "goal": false,
    "under": 3465,
    "ticks": [],
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [
-    {
-     "who": "Worker 1",
-     "since": "2026-12-24T13:26Z",
-     "noted": "",
-     "progress": 0,
-     "ticked": 0,
-     "total": 0
-    }
-   ],
+   "held": [],
    "steps": []
   },
   {
    "n": 3467,
-   "name": "Network #3467",
-   "done": "",
+   "name": "Network",
+   "done": "2026-12-24T13:58Z",
    "goal": false,
    "under": 3465,
    "ticks": [],
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [
-    {
-     "who": "Worker 1",
-     "since": "2026-12-24T13:26Z",
-     "noted": "",
-     "progress": 0,
-     "ticked": 0,
-     "total": 0
-    }
-   ],
+   "held": [],
    "steps": []
   },
   {
@@ -6484,8 +6411,8 @@
   },
   {
    "n": 3469,
-   "name": "Telemetry #3469",
-   "done": "",
+   "name": "Telemetry",
+   "done": "2026-12-24T14:35Z",
    "goal": false,
    "under": 3465,
    "ticks": [],
@@ -6637,6 +6564,36 @@
    "flags": [],
    "held": [],
    "steps": []
+  },
+  {
+   "n": 3481,
+   "name": "Server / Data #3481",
+   "done": "",
+   "goal": true,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [
+    {
+     "t": "Step 1",
+     "x": false
+    },
+    {
+     "t": "Step 2",
+     "x": false
+    },
+    {
+     "t": "Step 3",
+     "x": false
+    },
+    {
+     "t": "Step 4",
+     "x": false
+    }
+   ]
   }
  ],
  "verify": [
@@ -7073,6 +7030,6 @@
    "since": "2026-12-20T14:10Z"
   }
  ],
- "source_revision": "a94808fcdb7e60ad043be89d05075977e3a23be0",
- "board_revision": "summary-v1:8a1a8d8666813c022ef03c624f54ba34b448c735"
+ "source_revision": "e542b71b05a48e11c92ae69156860191197176cd",
+ "board_revision": "summary-v1:562aab3cec8437d8e8df3d1d251b0285aa990f50"
 }
