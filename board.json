@@ -5822,11 +5822,14 @@
   },
   {
    "n": 3437,
-   "name": "Planet / iOS #3437",
-   "done": "",
+   "name": "Planet / iOS",
+   "done": "2026-12-24T07:06Z",
    "goal": false,
    "under": 3075,
-   "ticks": [],
+   "ticks": [
+    "2026-12-24T07:06Z",
+    "2026-12-24T07:06Z"
+   ],
    "priority": "normal",
    "parked": false,
    "flags": [],
@@ -5834,11 +5837,11 @@
    "steps": [
     {
      "t": "Step 1",
-     "x": false
+     "x": true
     },
     {
      "t": "Step 2",
-     "x": false
+     "x": true
     },
     {
      "t": "Step 3",
@@ -5848,11 +5851,16 @@
   },
   {
    "n": 3438,
-   "name": "Build #3438",
-   "done": "",
+   "name": "Build",
+   "done": "2026-12-24T06:55Z",
    "goal": false,
    "under": 3434,
-   "ticks": [],
+   "ticks": [
+    "2026-12-24T06:55Z",
+    "2026-12-24T06:55Z",
+    "2026-12-24T06:55Z",
+    "2026-12-24T06:55Z"
+   ],
    "priority": "normal",
    "parked": false,
    "flags": [],
@@ -5860,19 +5868,19 @@
    "steps": [
     {
      "t": "Step 1",
-     "x": false
+     "x": true
     },
     {
      "t": "Step 2",
-     "x": false
+     "x": true
     },
     {
      "t": "Step 3",
-     "x": false
+     "x": true
     },
     {
      "t": "Step 4",
-     "x": false
+     "x": true
     }
    ]
   },
@@ -6077,13 +6085,14 @@
   },
   {
    "n": 3447,
-   "name": "Build / Windows #3447",
-   "done": "",
+   "name": "Build / Windows",
+   "done": "2026-12-24T06:42Z",
    "goal": false,
    "under": 3338,
    "ticks": [
     "2026-12-23T15:49Z",
-    "2026-12-23T15:50Z"
+    "2026-12-23T15:50Z",
+    "2026-12-24T06:41Z"
    ],
    "priority": "normal",
    "parked": false,
@@ -6100,7 +6109,7 @@
     },
     {
      "t": "Step 3",
-     "x": false
+     "x": true
     }
    ]
   },
@@ -6170,7 +6179,16 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [],
+   "held": [
+    {
+     "who": "Worker 1",
+     "since": "2026-12-24T06:40Z",
+     "noted": "",
+     "progress": 0,
+     "ticked": 0,
+     "total": 3
+    }
+   ],
    "steps": [
     {
      "t": "Step 1",
@@ -6188,11 +6206,14 @@
   },
   {
    "n": 3451,
-   "name": "Map / Data #3451",
-   "done": "",
+   "name": "Map / Data",
+   "done": "2026-12-24T07:16Z",
    "goal": false,
    "under": 368,
-   "ticks": [],
+   "ticks": [
+    "2026-12-24T07:16Z",
+    "2026-12-24T07:16Z"
+   ],
    "priority": "normal",
    "parked": false,
    "flags": [],
@@ -6200,11 +6221,11 @@
    "steps": [
     {
      "t": "Step 1",
-     "x": false
+     "x": true
     },
     {
      "t": "Step 2",
-     "x": false
+     "x": true
     },
     {
      "t": "Step 3",
@@ -6296,8 +6317,8 @@
   },
   {
    "n": 3457,
-   "name": "Windows / Network #3457",
-   "done": "",
+   "name": "Windows / Network",
+   "done": "2026-12-24T06:50Z",
    "goal": false,
    "under": 3075,
    "ticks": [],
@@ -6309,8 +6330,8 @@
   },
   {
    "n": 3458,
-   "name": "Windows / Updates #3458",
-   "done": "",
+   "name": "Windows / Updates",
+   "done": "2026-12-24T06:34Z",
    "goal": false,
    "under": 0,
    "ticks": [],
@@ -6322,8 +6343,8 @@
   },
   {
    "n": 3459,
-   "name": "Windows / Telemetry #3459",
-   "done": "",
+   "name": "Windows / Telemetry",
+   "done": "2026-12-24T06:50Z",
    "goal": false,
    "under": 0,
    "ticks": [],
@@ -6380,7 +6401,7 @@
    "under": 431,
    "ticks": [],
    "priority": "normal",
-   "parked": false,
+   "parked": true,
    "flags": [],
    "held": [],
    "steps": [
@@ -6845,6 +6866,6 @@
    "since": "2026-12-20T14:10Z"
   }
  ],
- "source_revision": "87564937337e8100c24d07b9775c39bb55652226",
- "board_revision": "summary-v1:672659e2a75ffd6f6f51d10b91e6b53ca64b61fd"
+ "source_revision": "4929153f4b5a00c201364b2df9b7df03328516fc",
+ "board_revision": "summary-v1:1719ae1488c76248eb6644127b2624ee0a0c7780"
 }
