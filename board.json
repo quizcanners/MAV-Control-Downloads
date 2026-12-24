@@ -6175,31 +6175,33 @@
    "done": "",
    "goal": false,
    "under": 2172,
-   "ticks": [],
+   "ticks": [
+    "2026-12-24T07:35Z",
+    "2026-12-24T07:35Z"
+   ],
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [
-    {
-     "who": "Worker 1",
-     "since": "2026-12-24T06:40Z",
-     "noted": "",
-     "progress": 0,
-     "ticked": 0,
-     "total": 3
-    }
-   ],
+   "held": [],
    "steps": [
     {
      "t": "Step 1",
-     "x": false
+     "x": true
     },
     {
      "t": "Step 2",
-     "x": false
+     "x": true
     },
     {
      "t": "Step 3",
+     "x": false
+    },
+    {
+     "t": "Step 4",
+     "x": false
+    },
+    {
+     "t": "Step 5",
      "x": false
     }
    ]
@@ -6431,6 +6433,41 @@
     },
     {
      "t": "Step 7",
+     "x": false
+    }
+   ]
+  },
+  {
+   "n": 3464,
+   "name": "Video / VPN #3464",
+   "done": "",
+   "goal": false,
+   "under": 3362,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [
+    {
+     "who": "Worker 1",
+     "since": "2026-12-24T07:43Z",
+     "noted": "",
+     "progress": 0,
+     "ticked": 0,
+     "total": 3
+    }
+   ],
+   "steps": [
+    {
+     "t": "Step 1",
+     "x": false
+    },
+    {
+     "t": "Step 2",
+     "x": false
+    },
+    {
+     "t": "Step 3",
      "x": false
     }
    ]
@@ -6870,6 +6907,6 @@
    "since": "2026-12-20T14:10Z"
   }
  ],
- "source_revision": "36cb18e3c509087eada1f6ffc5a8935bfcb57264",
- "board_revision": "summary-v1:f28ec5fe720b8d7a43432c8d6c7463af5024a244"
+ "source_revision": "69c78cca5d422ca8a23f446ac8ad6be5f908c9d7",
+ "board_revision": "summary-v1:0bc3dc6886f49395cb5f01fbb1bb1cbe6639b80c"
 }
