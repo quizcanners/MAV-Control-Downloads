@@ -6536,16 +6536,7 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [
-    {
-     "who": "Worker 2",
-     "since": "2026-12-27T14:54Z",
-     "noted": "",
-     "progress": 0,
-     "ticked": 0,
-     "total": 6
-    }
-   ],
+   "held": [],
    "steps": [
     {
      "t": "Step 1",
@@ -6583,7 +6574,16 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [],
+   "held": [
+    {
+     "who": "Worker 2",
+     "since": "2026-12-27T15:30Z",
+     "noted": "",
+     "progress": 0,
+     "ticked": 0,
+     "total": 6
+    }
+   ],
    "steps": [
     {
      "t": "Step 1",
@@ -6610,6 +6610,19 @@
      "x": false
     }
    ]
+  },
+  {
+   "n": 3552,
+   "name": "Performance / iOS #3552",
+   "done": "",
+   "goal": false,
+   "under": 3487,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": []
   }
  ],
  "verify": [
@@ -7054,6 +7067,6 @@
    "since": "2026-12-26T20:28Z"
   }
  ],
- "source_revision": "6b18a5af6452566bd0b47fa0be0cdfd95bd33d81",
- "board_revision": "summary-v1:178a63ee6ab05c638d2159d437d220d6340dd001"
+ "source_revision": "0ff1dcef8457ac5a77f38b53a97c4a648cf7db34",
+ "board_revision": "summary-v1:5a8ab8c5e0d9b21a2863b8650cc09ef04903a58e"
 }
