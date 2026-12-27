@@ -4355,7 +4355,16 @@
    "priority": "high",
    "parked": false,
    "flags": [],
-   "held": [],
+   "held": [
+    {
+     "who": "Worker 1",
+     "since": "2026-12-27T16:57Z",
+     "noted": "",
+     "progress": 0,
+     "ticked": 0,
+     "total": 7
+    }
+   ],
    "steps": [
     {
      "t": "Step 1",
@@ -6440,19 +6449,6 @@
    ]
   },
   {
-   "n": 3544,
-   "name": "Task",
-   "done": "2026-12-26T16:57Z",
-   "goal": false,
-   "under": 3543,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": []
-  },
-  {
    "n": 3545,
    "name": "Store / Server",
    "done": "2026-12-26T17:09Z",
@@ -7052,5 +7048,5 @@
   }
  ],
  "source_revision": "0d88c7ad24156fae1faf81955807b31e242ae69e",
- "board_revision": "summary-v1:52931c86867460e78d85f7cf9a6318a860afe973"
+ "board_revision": "summary-v1:9f1d84a20984022a421b5a9abc1ef4e1d3eb7065"
 }
