@@ -6189,7 +6189,16 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [],
+   "held": [
+    {
+     "who": "Worker 1",
+     "since": "2026-12-27T10:02Z",
+     "noted": "",
+     "progress": 0,
+     "ticked": 0,
+     "total": 2
+    }
+   ],
    "steps": [
     {
      "t": "Step 1",
@@ -6487,19 +6496,6 @@
      "x": false
     }
    ]
-  },
-  {
-   "n": 3506,
-   "name": "Linux / Chat",
-   "done": "2026-12-26T10:01Z",
-   "goal": false,
-   "under": 3504,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": []
   },
   {
    "n": 3513,
@@ -7256,5 +7252,5 @@
   }
  ],
  "source_revision": "25a56df2cc6de16760367bd69ee4072bfca0ad37",
- "board_revision": "summary-v1:464f94180ac864a4329cc09f22d2bd395f34af7d"
+ "board_revision": "summary-v1:1c7da3913fbe91a9bc7bf4b91d5c135faf609a4d"
 }
