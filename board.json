@@ -2860,7 +2860,16 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [],
+   "held": [
+    {
+     "who": "Worker 1",
+     "since": "2026-12-28T07:00Z",
+     "noted": "",
+     "progress": 80,
+     "ticked": 4,
+     "total": 5
+    }
+   ],
    "steps": [
     {
      "t": "Step 1",
@@ -6440,32 +6449,6 @@
    ]
   },
   {
-   "n": 3548,
-   "name": "MavServer / Admin",
-   "done": "2026-12-26T22:09Z",
-   "goal": false,
-   "under": 3543,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": []
-  },
-  {
-   "n": 3549,
-   "name": "Server / Waypoints",
-   "done": "2026-12-26T22:09Z",
-   "goal": false,
-   "under": 3543,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": []
-  },
-  {
    "n": 3550,
    "name": "Photogrammetry #3550",
    "done": "",
@@ -6475,16 +6458,7 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [
-    {
-     "who": "Worker 1",
-     "since": "2026-12-27T21:04Z",
-     "noted": "2026-12-27T21:04Z",
-     "progress": 0,
-     "ticked": 0,
-     "total": 6
-    }
-   ],
+   "held": [],
    "steps": [
     {
      "t": "Step 1",
@@ -7008,6 +6982,6 @@
    "since": "2026-12-26T20:28Z"
   }
  ],
- "source_revision": "6f27e4ae58daa3cd101b4c1438663c3d4628b07f",
- "board_revision": "summary-v1:259a8bd04ba7e2b95213e0a3aaede523cbdfff94"
+ "source_revision": "14cd2c0b70c17a462d9c6a5e351ad9274dc75429",
+ "board_revision": "summary-v1:4382ee859dd3e1671450ef6c9ab1c02f543fb6a1"
 }
