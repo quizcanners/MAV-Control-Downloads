@@ -6389,7 +6389,16 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [],
+   "held": [
+    {
+     "who": "Worker 1",
+     "since": "2026-12-28T17:45Z",
+     "noted": "",
+     "progress": 0,
+     "ticked": 0,
+     "total": 6
+    }
+   ],
    "steps": [
     {
      "t": "Step 1",
@@ -6970,6 +6979,28 @@
    "flags": [],
    "held": [],
    "steps": []
+  },
+  {
+   "n": 3588,
+   "name": "Sync / Map #3588",
+   "done": "",
+   "goal": false,
+   "under": 3487,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [
+    {
+     "who": "Worker 2",
+     "since": "2026-12-28T17:45Z",
+     "noted": "",
+     "progress": 0,
+     "ticked": 0,
+     "total": 0
+    }
+   ],
+   "steps": []
   }
  ],
  "verify": [
@@ -7415,5 +7446,5 @@
   }
  ],
  "source_revision": "8b462a2ada25fbbf295906ad2476f510a2a61753",
- "board_revision": "summary-v1:cfb3f85eee414b5945ae3d34e92c9fe6a6c17926"
+ "board_revision": "summary-v1:cf9de4d394d9a70b2181593bfe3569710eaf469f"
 }
