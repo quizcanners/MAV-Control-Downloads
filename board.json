@@ -4351,7 +4351,16 @@
    "priority": "high",
    "parked": false,
    "flags": [],
-   "held": [],
+   "held": [
+    {
+     "who": "Worker 1",
+     "since": "2026-12-28T20:01Z",
+     "noted": "",
+     "progress": 0,
+     "ticked": 0,
+     "total": 7
+    }
+   ],
    "steps": [
     {
      "t": "Step 1",
@@ -6390,7 +6399,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 1",
+     "who": "Worker 2",
      "since": "2026-12-28T19:55Z",
      "noted": "2026-12-28T19:55Z",
      "progress": 0,
@@ -7189,9 +7198,9 @@
   },
   {
    "n": 3604,
-   "name": "Goal #3604",
+   "name": "Task #3604",
    "done": "",
-   "goal": true,
+   "goal": false,
    "under": 0,
    "ticks": [],
    "priority": "normal",
@@ -7304,6 +7313,84 @@
   {
    "n": 3609,
    "name": "Map #3609",
+   "done": "",
+   "goal": false,
+   "under": 3604,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": []
+  },
+  {
+   "n": 3610,
+   "name": "Network #3610",
+   "done": "",
+   "goal": false,
+   "under": 3604,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": []
+  },
+  {
+   "n": 3611,
+   "name": "Video / Build #3611",
+   "done": "",
+   "goal": false,
+   "under": 3604,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": []
+  },
+  {
+   "n": 3612,
+   "name": "Data #3612",
+   "done": "",
+   "goal": false,
+   "under": 3604,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": []
+  },
+  {
+   "n": 3613,
+   "name": "MavServer / Install #3613",
+   "done": "",
+   "goal": false,
+   "under": 3604,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": []
+  },
+  {
+   "n": 3614,
+   "name": "VPN / Network #3614",
+   "done": "",
+   "goal": false,
+   "under": 3604,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": []
+  },
+  {
+   "n": 3615,
+   "name": "Chat / MavServer #3615",
    "done": "",
    "goal": false,
    "under": 3604,
@@ -7758,5 +7845,5 @@
   }
  ],
  "source_revision": "5e3ad57dce40237801d132ac83d09ad1ea5c2b9d",
- "board_revision": "summary-v1:e1d411b96443ae6c3a271f95362cc596c7134a13"
+ "board_revision": "summary-v1:1d1a8d8eff124e6a868437f956ce831cab8bc09d"
 }
