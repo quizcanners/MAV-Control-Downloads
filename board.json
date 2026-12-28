@@ -5731,7 +5731,16 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [],
+   "held": [
+    {
+     "who": "Worker 1",
+     "since": "2026-12-28T09:25Z",
+     "noted": "",
+     "progress": 0,
+     "ticked": 0,
+     "total": 4
+    }
+   ],
    "steps": [
     {
      "t": "Step 1",
@@ -6323,19 +6332,6 @@
    "steps": []
   },
   {
-   "n": 3539,
-   "name": "MavServer / WireGuard",
-   "done": "2026-12-27T09:24Z",
-   "goal": false,
-   "under": 3023,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": []
-  },
-  {
    "n": 3540,
    "name": "MavServer / Server #3540",
    "done": "",
@@ -6412,7 +6408,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 1",
+     "who": "Worker 2",
      "since": "2026-12-28T09:17Z",
      "noted": "2026-12-28T09:17Z",
      "progress": 0,
@@ -6944,5 +6940,5 @@
   }
  ],
  "source_revision": "022504f7f0f003d05ebfff0aac04dcde93b73057",
- "board_revision": "summary-v1:ddb4a34fb9c0308646a5672403082f4513e92c48"
+ "board_revision": "summary-v1:9d64f27a751ab3450d2d3a04895836b65f136170"
 }
