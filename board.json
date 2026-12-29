@@ -7620,24 +7620,15 @@
   },
   {
    "n": 3633,
-   "name": "Video #3633",
-   "done": "",
+   "name": "Video",
+   "done": "2026-12-29T11:59Z",
    "goal": false,
    "under": 3604,
    "ticks": [],
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [
-    {
-     "who": "Worker 3",
-     "since": "2026-12-29T11:51Z",
-     "noted": "",
-     "progress": 0,
-     "ticked": 0,
-     "total": 0
-    }
-   ],
+   "held": [],
    "steps": []
   },
   {
@@ -7646,24 +7637,26 @@
    "done": "",
    "goal": true,
    "under": 0,
-   "ticks": [],
+   "ticks": [
+    "2026-12-29T11:59Z"
+   ],
    "priority": "normal",
    "parked": false,
    "flags": [],
    "held": [
     {
-     "who": "Worker 4",
+     "who": "Worker 3",
      "since": "2026-12-29T11:53Z",
      "noted": "",
-     "progress": 0,
-     "ticked": 0,
+     "progress": 17,
+     "ticked": 1,
      "total": 6
     }
    ],
    "steps": [
     {
      "t": "Step 1",
-     "x": false
+     "x": true
     },
     {
      "t": "Step 2",
@@ -7699,7 +7692,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 3",
+     "who": "Worker 4",
      "since": "2026-12-29T11:57Z",
      "noted": "",
      "progress": 0,
@@ -8152,6 +8145,6 @@
    "since": "2026-12-26T20:28Z"
   }
  ],
- "source_revision": "8fc0eff18d22acef012b62aa87fa739e8c180a3a",
- "board_revision": "summary-v1:ae079a19fcd523f3e9e4305a4a7c29a2a834ce08"
+ "source_revision": "0a22c81316e96ff64f3ed27424beadce22d663d4",
+ "board_revision": "summary-v1:e1b18da055519d144435fe300da54ea29e9aeddb"
 }
