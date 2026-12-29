@@ -4096,7 +4096,16 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [],
+   "held": [
+    {
+     "who": "Worker 1",
+     "since": "2026-12-29T10:48Z",
+     "noted": "",
+     "progress": 0,
+     "ticked": 0,
+     "total": 0
+    }
+   ],
    "steps": []
   },
   {
@@ -5710,36 +5719,6 @@
    ]
   },
   {
-   "n": 3448,
-   "name": "Task",
-   "done": "2026-12-28T10:48Z",
-   "goal": false,
-   "under": 407,
-   "ticks": [
-    "2026-12-28T10:47Z",
-    "2026-12-28T10:48Z",
-    "2026-12-28T10:48Z"
-   ],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Step 1",
-     "x": true
-    },
-    {
-     "t": "Step 2",
-     "x": true
-    },
-    {
-     "t": "Step 3",
-     "x": true
-    }
-   ]
-  },
-  {
    "n": 3453,
    "name": "Windows #3453",
    "done": "",
@@ -6381,7 +6360,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 1",
+     "who": "Worker 2",
      "since": "2026-12-29T10:44Z",
      "noted": "2026-12-29T10:44Z",
      "progress": 0,
@@ -7368,16 +7347,7 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [
-    {
-     "who": "Worker 2",
-     "since": "2026-12-29T10:28Z",
-     "noted": "",
-     "progress": 0,
-     "ticked": 0,
-     "total": 0
-    }
-   ],
+   "held": [],
    "steps": []
   },
   {
@@ -8013,6 +7983,6 @@
    "since": "2026-12-26T20:28Z"
   }
  ],
- "source_revision": "526ca20618982424e112ea30020be162095c5013",
- "board_revision": "summary-v1:69fb8b1c4284cb53a62d41ff0c7aebf52e2266a9"
+ "source_revision": "e423c15515af714f27b2f04e97ab990f8afcb0c7",
+ "board_revision": "summary-v1:0afb1dc273b2812bd6678dad91c5fcf8d2645674"
 }
