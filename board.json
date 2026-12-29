@@ -5282,7 +5282,16 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [],
+   "held": [
+    {
+     "who": "Worker 1",
+     "since": "2026-12-29T17:23Z",
+     "noted": "",
+     "progress": 50,
+     "ticked": 3,
+     "total": 6
+    }
+   ],
    "steps": [
     {
      "t": "Step 1",
@@ -6605,19 +6614,6 @@
    "steps": []
   },
   {
-   "n": 3582,
-   "name": "Android / GPS",
-   "done": "2026-12-28T17:23Z",
-   "goal": false,
-   "under": 3350,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": []
-  },
-  {
    "n": 3583,
    "name": "Android / GPS",
    "done": "2026-12-28T17:26Z",
@@ -6978,7 +6974,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 1",
+     "who": "Worker 2",
      "since": "2026-12-29T17:07Z",
      "noted": "",
      "progress": 0,
@@ -8610,5 +8606,5 @@
   }
  ],
  "source_revision": "1eb986b4cc0caea1b29894df48284d501b1653c5",
- "board_revision": "summary-v1:fb63551de4ce3a2340867a3f5764ce93cf72cf27"
+ "board_revision": "summary-v1:9d49d46ba6894dd18dde759156afaa4ded377665"
 }
