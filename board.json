@@ -2701,16 +2701,7 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [
-    {
-     "who": "Worker 1",
-     "since": "2026-12-29T15:58Z",
-     "noted": "",
-     "progress": 0,
-     "ticked": 0,
-     "total": 0
-    }
-   ],
+   "held": [],
    "steps": []
   },
   {
@@ -4596,7 +4587,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 2",
+     "who": "Worker 1",
      "since": "2026-12-29T15:58Z",
      "noted": "",
      "progress": 0,
@@ -5889,7 +5880,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 3",
+     "who": "Worker 2",
      "since": "2026-12-29T15:58Z",
      "noted": "",
      "progress": 0,
@@ -7220,7 +7211,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 4",
+     "who": "Worker 3",
      "since": "2026-12-29T15:32Z",
      "noted": "",
      "progress": 0,
@@ -7346,7 +7337,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 5",
+     "who": "Worker 4",
      "since": "2026-12-29T15:55Z",
      "noted": "2026-12-29T15:55Z",
      "progress": 25,
@@ -8276,24 +8267,26 @@
    "done": "",
    "goal": false,
    "under": 0,
-   "ticks": [],
+   "ticks": [
+    "2026-12-29T16:04Z"
+   ],
    "priority": "normal",
    "parked": false,
    "flags": [],
    "held": [
     {
-     "who": "Worker 6",
+     "who": "Worker 5",
      "since": "2026-12-29T15:49Z",
      "noted": "",
-     "progress": 0,
-     "ticked": 0,
+     "progress": 33,
+     "ticked": 1,
      "total": 3
     }
    ],
    "steps": [
     {
      "t": "Step 1",
-     "x": false
+     "x": true
     },
     {
      "t": "Step 2",
@@ -8317,7 +8310,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 7",
+     "who": "Worker 6",
      "since": "2026-12-29T15:55Z",
      "noted": "",
      "progress": 0,
@@ -8783,6 +8776,6 @@
    "since": "2026-12-26T20:28Z"
   }
  ],
- "source_revision": "69b8d24a049919e763b3e899085e80ef35e1a42b",
- "board_revision": "summary-v1:c6f6e8096f889011879a6adf8efb50fe5831f876"
+ "source_revision": "dbccdc1c2f9f63220600f9dff4c4cb3efc537407",
+ "board_revision": "summary-v1:2e0f85c3d6054e7acdf7f5824e087dd7caf56efb"
 }
