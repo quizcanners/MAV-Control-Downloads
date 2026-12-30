@@ -5270,16 +5270,7 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [
-    {
-     "who": "Worker 1",
-     "since": "2026-12-30T07:52Z",
-     "noted": "",
-     "progress": 67,
-     "ticked": 4,
-     "total": 6
-    }
-   ],
+   "held": [],
    "steps": [
     {
      "t": "Step 1",
@@ -6489,7 +6480,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 2",
+     "who": "Worker 1",
      "since": "2026-12-30T07:29Z",
      "noted": "",
      "progress": 0,
@@ -6678,7 +6669,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 3",
+     "who": "Worker 2",
      "since": "2026-12-30T07:30Z",
      "noted": "",
      "progress": 0,
@@ -7064,7 +7055,16 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [],
+   "held": [
+    {
+     "who": "Worker 3",
+     "since": "2026-12-30T08:00Z",
+     "noted": "",
+     "progress": 17,
+     "ticked": 1,
+     "total": 6
+    }
+   ],
    "steps": [
     {
      "t": "Step 1",
@@ -8143,6 +8143,19 @@
     }
    ],
    "steps": []
+  },
+  {
+   "n": 3710,
+   "name": "Admin / Settings #3710",
+   "done": "",
+   "goal": false,
+   "under": 3634,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": []
   }
  ],
  "verify": [
@@ -8587,6 +8600,6 @@
    "since": "2026-12-26T20:28Z"
   }
  ],
- "source_revision": "8f1e47075e440fe12cdd8d810ed41516748ee257",
- "board_revision": "summary-v1:56a90f597e35cfe36abf878888c994e4981e12c0"
+ "source_revision": "46536ecd9df7f65abdff1a7a6c72dea8cd0546aa",
+ "board_revision": "summary-v1:78a9edd4a286dfe6c4c76eed014f7b46d37b251f"
 }
