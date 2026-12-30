@@ -6814,16 +6814,7 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [
-    {
-     "who": "Worker 1",
-     "since": "2026-12-30T14:09Z",
-     "noted": "",
-     "progress": 22,
-     "ticked": 2,
-     "total": 9
-    }
-   ],
+   "held": [],
    "steps": [
     {
      "t": "Step 1",
@@ -6835,7 +6826,7 @@
     },
     {
      "t": "Step 3",
-     "x": false
+     "x": true
     },
     {
      "t": "Step 4",
@@ -6859,6 +6850,10 @@
     },
     {
      "t": "Step 9",
+     "x": false
+    },
+    {
+     "t": "Step 10",
      "x": false
     }
    ]
@@ -6905,7 +6900,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 2",
+     "who": "Worker 1",
      "since": "2026-12-30T13:59Z",
      "noted": "",
      "progress": 0,
@@ -6979,45 +6974,6 @@
    "done": "",
    "goal": false,
    "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": []
-  },
-  {
-   "n": 3662,
-   "name": "MavServer / Mesh",
-   "done": "2026-12-29T14:20Z",
-   "goal": false,
-   "under": 3634,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": []
-  },
-  {
-   "n": 3663,
-   "name": "macOS / Chat",
-   "done": "2026-12-29T14:20Z",
-   "goal": false,
-   "under": 2172,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": []
-  },
-  {
-   "n": 3664,
-   "name": "macOS",
-   "done": "2026-12-29T14:20Z",
-   "goal": false,
-   "under": 3075,
    "ticks": [],
    "priority": "normal",
    "parked": false,
@@ -7223,7 +7179,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 3",
+     "who": "Worker 2",
      "since": "2026-12-29T17:36Z",
      "noted": "2026-12-30T14:11Z",
      "progress": 25,
@@ -8437,7 +8393,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 4",
+     "who": "Worker 3",
      "since": "2026-12-30T13:56Z",
      "noted": "2026-12-30T14:07Z",
      "progress": 25,
@@ -8505,23 +8461,27 @@
    "since": "2026-12-03T08:27Z"
   },
   {
-   "screen": "Page #5",
+   "screen": "Settings / VPN #5",
+   "since": "2026-12-15T20:42Z"
+  },
+  {
+   "screen": "Page #6",
    "since": ""
   },
   {
-   "screen": "Search #6",
+   "screen": "Search #7",
    "since": ""
   },
   {
-   "screen": "MavChat / Fullscreen #7",
+   "screen": "MavChat / Fullscreen #8",
    "since": ""
   },
   {
-   "screen": "Map #8",
+   "screen": "Map #9",
    "since": ""
   },
   {
-   "screen": "Telemetry #9",
+   "screen": "Telemetry #10",
    "since": ""
   },
   {
@@ -8533,24 +8493,20 @@
    "since": ""
   },
   {
-   "screen": "Notifications #12",
+   "screen": "Notifications #13",
    "since": ""
   },
   {
-   "screen": "MapSource #13",
+   "screen": "MapSource #14",
    "since": "2026-12-05T14:46Z"
   },
   {
-   "screen": "Server #14",
+   "screen": "Server #15",
    "since": "2026-12-10T17:30Z"
   },
   {
    "screen": "Menu",
    "since": ""
-  },
-  {
-   "screen": "Settings / VPN #16",
-   "since": "2026-12-15T20:42Z"
   },
   {
    "screen": "Layers #17",
@@ -8933,6 +8889,6 @@
    "since": "2026-12-26T20:28Z"
   }
  ],
- "source_revision": "10886dd3daa06a4cd8c1dc54ffaa9e5e603e1884",
- "board_revision": "summary-v1:5453e89e99735bb08424079268255ab9ee487944"
+ "source_revision": "910c721c6b0248c71ce78306c6042545fe3fb52e",
+ "board_revision": "summary-v1:aefde535475ed106e113d4c8c1f487e07e616a6f"
 }
