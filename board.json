@@ -8383,24 +8383,15 @@
   },
   {
    "n": 3791,
-   "name": "MavServer / Network #3791",
-   "done": "",
+   "name": "MavServer / Network",
+   "done": "2026-12-30T18:16Z",
    "goal": false,
    "under": 3634,
    "ticks": [],
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [
-    {
-     "who": "Worker 5",
-     "since": "2026-12-30T18:10Z",
-     "noted": "",
-     "progress": 0,
-     "ticked": 0,
-     "total": 0
-    }
-   ],
+   "held": [],
    "steps": []
   },
   {
@@ -8428,7 +8419,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 6",
+     "who": "Worker 5",
      "since": "2026-12-30T18:11Z",
      "noted": "",
      "progress": 0,
@@ -8736,6 +8727,36 @@
    "flags": [],
    "held": [],
    "steps": []
+  },
+  {
+   "n": 3817,
+   "name": "Network / Controls #3817",
+   "done": "",
+   "goal": true,
+   "under": 0,
+   "ticks": [],
+   "priority": "normal",
+   "parked": false,
+   "flags": [],
+   "held": [],
+   "steps": [
+    {
+     "t": "Step 1",
+     "x": false
+    },
+    {
+     "t": "Step 2",
+     "x": false
+    },
+    {
+     "t": "Step 3",
+     "x": false
+    },
+    {
+     "t": "Step 4",
+     "x": false
+    }
+   ]
   }
  ],
  "verify": [
@@ -9184,6 +9205,6 @@
    "since": "2026-12-26T20:28Z"
   }
  ],
- "source_revision": "fd1fbaa7d79c9c5d6498e1af3e1c020440fcb190",
- "board_revision": "summary-v1:a4a5c3b865ff8d82a01452be8130f6b30d486c66"
+ "source_revision": "12d6b9238e53c91d1d835e62474801c122a3cf91",
+ "board_revision": "summary-v1:678d75801189a94ccf39f0ec4e45318423044886"
 }
