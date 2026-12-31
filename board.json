@@ -6975,19 +6975,6 @@
    "steps": []
   },
   {
-   "n": 3750,
-   "name": "MavServer",
-   "done": "2026-12-30T11:39Z",
-   "goal": false,
-   "under": 3634,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": []
-  },
-  {
    "n": 3751,
    "name": "Server / Settings",
    "done": "2026-12-30T11:46Z",
@@ -9219,7 +9206,16 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [],
+   "held": [
+    {
+     "who": "Worker 5",
+     "since": "2026-12-31T11:40Z",
+     "noted": "",
+     "progress": 0,
+     "ticked": 0,
+     "total": 6
+    }
+   ],
    "steps": [
     {
      "t": "Step 1",
@@ -9699,7 +9695,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 5",
+     "who": "Worker 6",
      "since": "2026-12-31T11:34Z",
      "noted": "",
      "progress": 0,
@@ -10173,6 +10169,6 @@
    "since": "2026-12-26T20:28Z"
   }
  ],
- "source_revision": "ae6a3ad56ed44f5a1eecd7f1d3b362bcf4c6f350",
- "board_revision": "summary-v1:9f3fc8bed4267fc9d14b25b67031936273218b6e"
+ "source_revision": "19727b66a9ec8b46a32409c3187e6f73f9aa30b4",
+ "board_revision": "summary-v1:88bfd5bfdbf4ab2bbe608219aa970fefee28898d"
 }
