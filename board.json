@@ -6962,19 +6962,6 @@
    "steps": []
   },
   {
-   "n": 3739,
-   "name": "Linux",
-   "done": "2026-12-30T10:52Z",
-   "goal": false,
-   "under": 3634,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": []
-  },
-  {
    "n": 3740,
    "name": "Linux",
    "done": "2026-12-30T11:01Z",
@@ -9478,7 +9465,11 @@
    "done": "",
    "goal": false,
    "under": 3889,
-   "ticks": [],
+   "ticks": [
+    "2026-12-31T10:52Z",
+    "2026-12-31T10:52Z",
+    "2026-12-31T10:52Z"
+   ],
    "priority": "normal",
    "parked": false,
    "flags": [],
@@ -9487,23 +9478,23 @@
      "who": "Worker 4",
      "since": "2026-12-31T10:45Z",
      "noted": "",
-     "progress": 0,
-     "ticked": 0,
+     "progress": 100,
+     "ticked": 3,
      "total": 3
     }
    ],
    "steps": [
     {
      "t": "Step 1",
-     "x": false
+     "x": true
     },
     {
      "t": "Step 2",
-     "x": false
+     "x": true
     },
     {
      "t": "Step 3",
-     "x": false
+     "x": true
     }
    ]
   },
@@ -10178,6 +10169,6 @@
    "since": "2026-12-26T20:28Z"
   }
  ],
- "source_revision": "8cbd91042f8309d3cbcfe50d1c250f8f117c8f54",
- "board_revision": "summary-v1:68b5469d782ea7e742cd1857b8a39945b1d97135"
+ "source_revision": "d948ff7b6417656c96cf38fd951f077dbe6e0576",
+ "board_revision": "summary-v1:e90a3e954760e1476e1196575f296911b809d140"
 }
