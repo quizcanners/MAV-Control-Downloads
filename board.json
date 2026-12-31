@@ -6962,19 +6962,6 @@
    "steps": []
   },
   {
-   "n": 3740,
-   "name": "Linux",
-   "done": "2026-12-30T11:01Z",
-   "goal": false,
-   "under": 3634,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": []
-  },
-  {
    "n": 3741,
    "name": "WireGuard",
    "done": "2026-12-30T11:09Z",
@@ -9537,7 +9524,11 @@
    "done": "",
    "goal": false,
    "under": 3889,
-   "ticks": [],
+   "ticks": [
+    "2026-12-31T11:02Z",
+    "2026-12-31T11:02Z",
+    "2026-12-31T11:02Z"
+   ],
    "priority": "normal",
    "parked": false,
    "flags": [],
@@ -9546,23 +9537,23 @@
      "who": "Worker 4",
      "since": "2026-12-31T10:46Z",
      "noted": "",
-     "progress": 0,
-     "ticked": 0,
+     "progress": 100,
+     "ticked": 3,
      "total": 3
     }
    ],
    "steps": [
     {
      "t": "Step 1",
-     "x": false
+     "x": true
     },
     {
      "t": "Step 2",
-     "x": false
+     "x": true
     },
     {
      "t": "Step 3",
-     "x": false
+     "x": true
     }
    ]
   },
@@ -10250,6 +10241,6 @@
    "since": "2026-12-26T20:28Z"
   }
  ],
- "source_revision": "d948ff7b6417656c96cf38fd951f077dbe6e0576",
- "board_revision": "summary-v1:fb09033a50ab1c5b79a80aa05e8e407c1f88e5e1"
+ "source_revision": "b81c6f2c6f36756ccbfee95cc7022875bb1eecec",
+ "board_revision": "summary-v1:02a563c841da1db0c1736e97b081f8b73edf2441"
 }
