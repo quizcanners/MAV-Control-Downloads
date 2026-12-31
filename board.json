@@ -6993,19 +6993,6 @@
    "steps": []
   },
   {
-   "n": 3751,
-   "name": "Server / Settings",
-   "done": "2026-12-30T11:46Z",
-   "goal": false,
-   "under": 3634,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": []
-  },
-  {
    "n": 3752,
    "name": "Settings",
    "done": "2026-12-30T11:59Z",
@@ -9756,7 +9743,16 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [],
+   "held": [
+    {
+     "who": "Worker 7",
+     "since": "2026-12-31T11:46Z",
+     "noted": "",
+     "progress": 0,
+     "ticked": 0,
+     "total": 3
+    }
+   ],
    "steps": [
     {
      "t": "Step 1",
@@ -10220,5 +10216,5 @@
   }
  ],
  "source_revision": "ede1ccae244b1484874dccf497fbf12458364e92",
- "board_revision": "summary-v1:90a964d7fe2e077ea1ade6fe04c786a5876d596c"
+ "board_revision": "summary-v1:a3e537ad57019b10ac79eac9af1dfd779d490b48"
 }
