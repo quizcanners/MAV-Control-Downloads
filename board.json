@@ -1627,40 +1627,6 @@
    ]
   },
   {
-   "n": 2510,
-   "name": "MavServer / Network",
-   "done": "2026-12-30T21:32Z",
-   "goal": false,
-   "under": 2533,
-   "ticks": [
-    "2026-11-27T19:42Z",
-    "2026-11-27T21:45Z",
-    "2026-11-27T21:47Z"
-   ],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Step 1",
-     "x": true
-    },
-    {
-     "t": "Step 2",
-     "x": true
-    },
-    {
-     "t": "Step 3",
-     "x": true
-    },
-    {
-     "t": "Step 4",
-     "x": true
-    }
-   ]
-  },
-  {
    "n": 2511,
    "name": "Android / Updates #2511",
    "done": "",
@@ -3546,40 +3512,6 @@
    ]
   },
   {
-   "n": 3279,
-   "name": "Map / Windows",
-   "done": "2026-12-30T23:24Z",
-   "goal": false,
-   "under": 430,
-   "ticks": [
-    "2026-12-17T08:28Z",
-    "2026-12-17T08:36Z",
-    "2026-12-30T23:00Z"
-   ],
-   "priority": "high",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Step 1",
-     "x": true
-    },
-    {
-     "t": "Step 2",
-     "x": true
-    },
-    {
-     "t": "Step 3",
-     "x": true
-    },
-    {
-     "t": "Step 4",
-     "x": true
-    }
-   ]
-  },
-  {
    "n": 3283,
    "name": "Updates / QR #3283",
    "done": "",
@@ -5448,7 +5380,16 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [],
+   "held": [
+    {
+     "who": "Worker 1",
+     "since": "2027-01-01T08:32Z",
+     "noted": "",
+     "progress": 12,
+     "ticked": 1,
+     "total": 8
+    }
+   ],
    "steps": [
     {
      "t": "Step 1",
@@ -6331,32 +6272,6 @@
    "steps": []
   },
   {
-   "n": 3608,
-   "name": "Tools",
-   "done": "2026-12-31T00:14Z",
-   "goal": false,
-   "under": 3604,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": []
-  },
-  {
-   "n": 3609,
-   "name": "Task",
-   "done": "2026-12-30T22:45Z",
-   "goal": false,
-   "under": 3604,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": []
-  },
-  {
    "n": 3610,
    "name": "Sync #3610",
    "done": "",
@@ -6975,46 +6890,6 @@
    "steps": []
   },
   {
-   "n": 3843,
-   "name": "Photogrammetry / Photo",
-   "done": "2026-12-31T01:26Z",
-   "goal": false,
-   "under": 3212,
-   "ticks": [
-    "2026-12-30T21:01Z",
-    "2026-12-30T21:01Z",
-    "2026-12-30T21:01Z",
-    "2026-12-30T21:02Z",
-    "2026-12-31T01:26Z"
-   ],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Step 1",
-     "x": true
-    },
-    {
-     "t": "Step 2",
-     "x": true
-    },
-    {
-     "t": "Step 3",
-     "x": true
-    },
-    {
-     "t": "Step 4",
-     "x": true
-    },
-    {
-     "t": "Step 5",
-     "x": true
-    }
-   ]
-  },
-  {
    "n": 3844,
    "name": "Photogrammetry / Tools #3844",
    "done": "",
@@ -7043,41 +6918,6 @@
     {
      "t": "Step 4",
      "x": false
-    }
-   ]
-  },
-  {
-   "n": 3845,
-   "name": "Photogrammetry / Video",
-   "done": "2026-12-31T01:26Z",
-   "goal": false,
-   "under": 3212,
-   "ticks": [
-    "2026-12-30T21:02Z",
-    "2026-12-30T21:02Z",
-    "2026-12-31T00:56Z",
-    "2026-12-31T01:26Z"
-   ],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Step 1",
-     "x": true
-    },
-    {
-     "t": "Step 2",
-     "x": true
-    },
-    {
-     "t": "Step 3",
-     "x": true
-    },
-    {
-     "t": "Step 4",
-     "x": true
     }
    ]
   },
@@ -7238,19 +7078,6 @@
    ]
   },
   {
-   "n": 3862,
-   "name": "Updates",
-   "done": "2026-12-30T22:07Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": []
-  },
-  {
    "n": 3863,
    "name": "Windows / macOS #3863",
    "done": "",
@@ -7363,54 +7190,6 @@
    "ticks": [],
    "priority": "normal",
    "parked": true,
-   "flags": [],
-   "held": [],
-   "steps": []
-  },
-  {
-   "n": 3872,
-   "name": "Photo",
-   "done": "2026-12-30T22:10Z",
-   "goal": false,
-   "under": 3364,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": []
-  },
-  {
-   "n": 3873,
-   "name": "Video",
-   "done": "2026-12-30T22:45Z",
-   "goal": true,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Step 1",
-     "x": true
-    },
-    {
-     "t": "Step 2",
-     "x": true
-    }
-   ]
-  },
-  {
-   "n": 3874,
-   "name": "macOS",
-   "done": "2026-12-30T23:24Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
    "flags": [],
    "held": [],
    "steps": []
@@ -7584,19 +7363,6 @@
    "done": "",
    "goal": false,
    "under": 3876,
-   "ticks": [],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": []
-  },
-  {
-   "n": 3885,
-   "name": "Storage",
-   "done": "2026-12-31T08:09Z",
-   "goal": false,
-   "under": 0,
    "ticks": [],
    "priority": "normal",
    "parked": false,
@@ -8694,6 +8460,6 @@
    "since": "2026-12-31T20:58Z"
   }
  ],
- "source_revision": "5d58b6f03027b0056efb4ee25dd3fb1bf1893237",
- "board_revision": "summary-v1:b626e84d74bf676faa23b4d7f410f7c29817a95b"
+ "source_revision": "26408b3494fe44de7bb8234cf37872f39f9aea2e",
+ "board_revision": "summary-v1:6fecfd5fb52bb29ee1751cc7ae57212a2c4257f8"
 }
