@@ -7212,7 +7212,16 @@
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [],
+   "held": [
+    {
+     "who": "Worker 3",
+     "since": "2027-01-01T11:27Z",
+     "noted": "",
+     "progress": 0,
+     "ticked": 0,
+     "total": 1
+    }
+   ],
    "steps": [
     {
      "t": "Step 1",
@@ -7413,46 +7422,6 @@
     {
      "t": "Step 6",
      "x": false
-    }
-   ]
-  },
-  {
-   "n": 3899,
-   "name": "Windows / Android",
-   "done": "2026-12-31T11:27Z",
-   "goal": false,
-   "under": 0,
-   "ticks": [
-    "2026-12-31T11:08Z",
-    "2026-12-31T11:17Z",
-    "2026-12-31T11:17Z",
-    "2026-12-31T11:18Z",
-    "2026-12-31T11:27Z"
-   ],
-   "priority": "normal",
-   "parked": false,
-   "flags": [],
-   "held": [],
-   "steps": [
-    {
-     "t": "Step 1",
-     "x": true
-    },
-    {
-     "t": "Step 2",
-     "x": true
-    },
-    {
-     "t": "Step 3",
-     "x": true
-    },
-    {
-     "t": "Step 4",
-     "x": true
-    },
-    {
-     "t": "Step 5",
-     "x": true
     }
    ]
   },
@@ -7666,7 +7635,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 3",
+     "who": "Worker 4",
      "since": "2027-01-01T11:23Z",
      "noted": "",
      "progress": 0,
@@ -7713,7 +7682,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 4",
+     "who": "Worker 5",
      "since": "2027-01-01T11:18Z",
      "noted": "",
      "progress": 0,
@@ -7861,7 +7830,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 5",
+     "who": "Worker 6",
      "since": "2027-01-01T11:06Z",
      "noted": "",
      "progress": 0,
@@ -7925,24 +7894,15 @@
   },
   {
    "n": 3923,
-   "name": "Data / Store #3923",
-   "done": "",
+   "name": "Data / Store",
+   "done": "2027-01-01T11:25Z",
    "goal": false,
    "under": 3912,
    "ticks": [],
    "priority": "normal",
    "parked": false,
    "flags": [],
-   "held": [
-    {
-     "who": "Worker 4",
-     "since": "2027-01-01T11:13Z",
-     "noted": "",
-     "progress": 0,
-     "ticked": 0,
-     "total": 0
-    }
-   ],
+   "held": [],
    "steps": []
   },
   {
@@ -7957,7 +7917,7 @@
    "flags": [],
    "held": [
     {
-     "who": "Worker 4",
+     "who": "Worker 5",
      "since": "2027-01-01T11:19Z",
      "noted": "",
      "progress": 0,
@@ -8431,5 +8391,5 @@
   }
  ],
  "source_revision": "4d232227880baa05778a8234e6f930d71f426e78",
- "board_revision": "summary-v1:b17a9f6bb2d106a31e83908af8d24b41928c2062"
+ "board_revision": "summary-v1:ceb5f60295cc78d95ba89bee1637773166d00b9e"
 }
